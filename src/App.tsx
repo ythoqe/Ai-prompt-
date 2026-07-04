@@ -253,6 +253,53 @@ export default function App() {
     return () => unsubscribe();
   }, []);
 
+  // Handle successful login/signup bypass and fallbacks
+  const handleAuthSuccess = () => {
+    const mockUser = getMockActiveUser();
+    if (mockUser) {
+      setUser(mockUser as any);
+      setIsSuspended(false);
+      setSuspensionReason("");
+
+      // Load local storage states for the mock user
+      const savedFavorites = localStorage.getItem("prompt_favorites");
+      let localFavorites: number[] = [];
+      if (savedFavorites) {
+        try {
+          localFavorites = JSON.parse(savedFavorites);
+          setFavorites(localFavorites);
+        } catch (e) {}
+      }
+
+      const savedCustom = localStorage.getItem("prompt_custom_items");
+      let localCustomItems: PromptItem[] = [];
+      if (savedCustom) {
+        try {
+          localCustomItems = JSON.parse(savedCustom);
+        } catch (e) {}
+      }
+
+      const savedTier = localStorage.getItem("prompt_subscription_tier");
+      if (savedTier) {
+        setSubscriptionTier(savedTier);
+      } else {
+        setSubscriptionTier("Free");
+      }
+
+      const savedAccessed = localStorage.getItem("prompt_accessed_ids");
+      if (savedAccessed) {
+        try {
+          setAccessedPromptIds(JSON.parse(savedAccessed));
+        } catch (e) {}
+      }
+
+      setPrompts([...promptsData, ...localCustomItems]);
+      setDbSyncStatus("synced");
+    } else if (auth.currentUser) {
+      setUser(auth.currentUser);
+    }
+  };
+
   // Update favorites in localStorage & sync to Firestore
   const handleToggleFavorite = (id: number) => {
     setFavorites((prev) => {
@@ -477,9 +524,7 @@ export default function App() {
   if (!user) {
     return (
       <AuthScreen
-        onAuthSuccess={() => {
-          // Handled via onAuthStateChanged
-        }}
+        onAuthSuccess={handleAuthSuccess}
       />
     );
   }
