@@ -342,29 +342,40 @@ export default function PromptModal({
                     </span>
                   </div>
 
-                  {prompt.placeholders.map((placeholder) => (
-                    <div key={placeholder.key} className="space-y-1.5">
-                      <label className="block text-sm font-semibold text-slate-700">
-                        {placeholder.labelBangla}
-                      </label>
-                      <input
-                        type="text"
-                        id={`input-${placeholder.key}`}
-                        value={formValues[placeholder.key] || ""}
-                        onChange={(e) => handleInputChange(placeholder.key, e.target.value)}
-                        placeholder={placeholder.defaultValue}
-                        className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 bg-white shadow-xs focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all"
-                      />
-                      <div className="flex items-center gap-1 text-slate-400 text-xs pl-1">
-                        <span className="font-medium text-[10px] bg-slate-100 text-slate-500 px-1 rounded">
-                          Default
-                        </span>
-                        <span className="italic truncate max-w-[200px]" title={placeholder.defaultValue}>
-                          {placeholder.defaultValue}
-                        </span>
-                      </div>
+                  {prompt.placeholders.length === 0 ? (
+                    <div className="bg-slate-50 border border-slate-100 rounded-2xl p-4 text-xs text-slate-650 space-y-1.5 leading-relaxed">
+                      <p className="font-bold text-slate-800 flex items-center gap-1">
+                        <span className="text-emerald-500">✓</span> প্রম্পটটি সরাসরি ব্যবহারের জন্য প্রস্তুত
+                      </p>
+                      <p>
+                        এই বিশেষ মাইন্ডসেট প্রম্পটটির কোনো নির্দিষ্ট ইনপুট বা প্যারামিটার পরিবর্তনের প্রয়োজন নেই। ডানপাশের বক্স থেকে প্রম্পটটি কপি করে সরাসরি চ্যাটজিপিটি বা জেমিনি-তে ব্যবহার করুন।
+                      </p>
                     </div>
-                  ))}
+                  ) : (
+                    prompt.placeholders.map((placeholder) => (
+                      <div key={placeholder.key} className="space-y-1.5">
+                        <label className="block text-sm font-semibold text-slate-700">
+                          {placeholder.labelBangla}
+                        </label>
+                        <input
+                          type="text"
+                          id={`input-${placeholder.key}`}
+                          value={formValues[placeholder.key] || ""}
+                          onChange={(e) => handleInputChange(placeholder.key, e.target.value)}
+                          placeholder={placeholder.defaultValue}
+                          className="w-full px-4 py-2.5 text-sm rounded-xl border border-slate-200 bg-white shadow-xs focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all"
+                        />
+                        <div className="flex items-center gap-1 text-slate-400 text-xs pl-1">
+                          <span className="font-medium text-[10px] bg-slate-100 text-slate-500 px-1 rounded">
+                            Default
+                          </span>
+                          <span className="italic truncate max-w-[200px]" title={placeholder.defaultValue}>
+                            {placeholder.defaultValue}
+                          </span>
+                        </div>
+                      </div>
+                    ))
+                  )}
 
                   {/* Quick tips list */}
                   {prompt.quickTipsBangla && prompt.quickTipsBangla.length > 0 && (

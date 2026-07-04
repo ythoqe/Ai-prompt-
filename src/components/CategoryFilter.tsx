@@ -17,7 +17,9 @@ import {
   TrendingUp,
   Link2,
   Languages,
-  FileSpreadsheet
+  FileSpreadsheet,
+  Zap,
+  Briefcase
 } from "lucide-react";
 
 interface CategoryFilterProps {
@@ -42,6 +44,12 @@ export default function CategoryFilter({
         return <Lightbulb className={className} />;
       case "MessageSquareDiff":
         return <MessageSquareCode className={className} />;
+      case "Zap":
+        return <Zap className={className} />;
+      case "Languages":
+        return <Languages className={className} />;
+      case "FileSpreadsheet":
+        return <FileSpreadsheet className={className} />;
       case "FileText":
         return <FileText className={className} />;
       case "Palette":
@@ -50,6 +58,8 @@ export default function CategoryFilter({
         return <ImageIcon className={className} />;
       case "TrendingUp":
         return <TrendingUp className={className} />;
+      case "Briefcase":
+        return <Briefcase className={className} />;
       case "Link2":
         return <Link2 className={className} />;
       default:
@@ -63,6 +73,7 @@ export default function CategoryFilter({
       case "decision-risk": return "text-rose-500";
       case "problem-innovation": return "text-indigo-500";
       case "debate-perspectives": return "text-amber-500";
+      case "elite-mindset": return "text-violet-500";
       case "critical-life": return "text-fuchsia-500";
       case "english-learning": return "text-sky-500";
       case "excel-mastery": return "text-emerald-500";
