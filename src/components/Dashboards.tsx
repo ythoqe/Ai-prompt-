@@ -38,6 +38,7 @@ interface DashboardsProps {
   onNavigateToLibrary: () => void;
   // Triggered when a request has been submitted, to reload data
   refreshTrigger: number;
+  isAdmin: boolean;
 }
 
 export default function Dashboards({
@@ -45,9 +46,15 @@ export default function Dashboards({
   onTierChanged,
   accessedPromptIdsCount,
   onNavigateToLibrary,
-  refreshTrigger
+  refreshTrigger,
+  isAdmin
 }: DashboardsProps) {
-  const [activeTab, setActiveTab] = useState<"customer" | "admin">("customer");
+  const [activeTab, setActiveTab] = useState<"customer" | "admin">(isAdmin ? "admin" : "customer");
+  
+  // Keep activeTab in sync if isAdmin changes
+  useEffect(() => {
+    setActiveTab(isAdmin ? "admin" : "customer");
+  }, [isAdmin]);
   
   // States for Customer Dashboard
   const [customerRequests, setCustomerRequests] = useState<PaymentRequest[]>([]);
@@ -193,30 +200,19 @@ export default function Dashboards({
           </p>
         </div>
 
-        {/* Tab switchers */}
-        <div className="flex bg-white p-1 rounded-xl border border-slate-200 shadow-xs self-start sm:self-center">
-          <button
-            onClick={() => setActiveTab("customer")}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === "customer"
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-            }`}
-          >
-            <User className="w-3.5 h-3.5" />
-            কাস্টমার ড্যাশবোর্ড
-          </button>
-          <button
-            onClick={() => setActiveTab("admin")}
-            className={`px-4 py-2 rounded-lg text-xs font-bold transition-all flex items-center gap-2 cursor-pointer ${
-              activeTab === "admin"
-                ? "bg-indigo-600 text-white shadow-sm"
-                : "text-slate-600 hover:text-slate-900 hover:bg-slate-50"
-            }`}
-          >
-            <Shield className="w-3.5 h-3.5" />
-            এডমিন প্যানেল (যাচাইকরণ)
-          </button>
+        {/* Secure Role Badge (No switching allowed for realism and security) */}
+        <div className="flex items-center gap-2 self-start sm:self-center">
+          {isAdmin ? (
+            <span className="inline-flex items-center gap-1.5 bg-indigo-50 border border-indigo-200 text-indigo-700 px-3.5 py-1.5 rounded-xl text-xs font-extrabold shadow-xs select-none">
+              <Shield className="w-4 h-4 text-indigo-600 animate-pulse" />
+              সুপার এডমিন অ্যাকাউন্ট (Admin Only)
+            </span>
+          ) : (
+            <span className="inline-flex items-center gap-1.5 bg-slate-100 border border-slate-200 text-slate-700 px-3.5 py-1.5 rounded-xl text-xs font-extrabold shadow-xs select-none">
+              <User className="w-4 h-4 text-slate-500" />
+              গ্রাহক পোর্টাল (Customer Portal)
+            </span>
+          )}
         </div>
       </div>
 

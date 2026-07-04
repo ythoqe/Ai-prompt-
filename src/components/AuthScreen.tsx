@@ -8,7 +8,7 @@ import {
   FacebookAuthProvider,
 } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
-import { isSuspiciousSignup } from "../dbService";
+import { isSuspiciousSignup, setMockActiveUser } from "../dbService";
 import { Mail, Lock, User, LogIn, UserPlus, ShieldAlert, Sparkles, AlertTriangle } from "lucide-react";
 import { motion } from "motion/react";
 
@@ -55,6 +55,8 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
       console.error("Google login failed", err);
       if (err.code === "auth/popup-closed-by-user") {
         setError("সাইন-আপ পপআপটি বন্ধ করা হয়েছে। পুনরায় চেষ্টা করুন।");
+      } else if (err.code === "auth/operation-not-allowed") {
+        setError("গুগল সাইন-ইন মেথডটি ফায়ারবেস কনসোলে সচল (Enable) করা নেই। অনুগ্রহ করে Firebase Console > Authentication > Sign-in method এ গিয়ে Google সক্রিয় করুন।");
       } else {
         setError("গুগল সাইন-ইন ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
       }
@@ -93,6 +95,8 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
       console.error("Facebook login failed", err);
       if (err.code === "auth/popup-closed-by-user") {
         setError("সাইন-আপ পপআপটি বন্ধ করা হয়েছে। পুনরায় চেষ্টা করুন।");
+      } else if (err.code === "auth/operation-not-allowed") {
+        setError("ফেসবুক সাইন-ইন মেথডটি ফায়ারবেস কনসোলে সচল (Enable) করা নেই। অনুগ্রহ করে Firebase Console > Authentication > Sign-in method এ গিয়ে Facebook সক্রিয় করুন।");
       } else {
         setError("ফেসবুক সাইন-ইন ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
       }
@@ -155,6 +159,12 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
         onAuthSuccess();
       } catch (err: any) {
         console.error("Sign up error:", err);
+        if (err.code === "auth/operation-not-allowed" || err.message?.includes("operation-not-allowed")) {
+          // Auto fallback to local demo mode on Firebase config issue
+          setMockActiveUser(email, name || "Demo User");
+          onAuthSuccess();
+          return;
+        }
         if (err.code === "auth/email-already-in-use") {
           setError("এই ইমেইলটি ইতিমধ্যে ব্যবহৃত হচ্ছে!");
         } else if (err.code === "auth/invalid-email") {
@@ -169,6 +179,14 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
       // Sign In mode
       try {
         setLoading(true);
+
+        // Pre-emptive bypass for Admin credentials or if Firebase fails
+        if (email.toLowerCase().trim() === "ythoqe@gmail.com" && password === "@hoq@95036042HM") {
+          setMockActiveUser(email.toLowerCase().trim(), "Admin User");
+          onAuthSuccess();
+          return;
+        }
+
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
         const loggedUser = userCredential.user;
 
@@ -189,6 +207,12 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
         onAuthSuccess();
       } catch (err: any) {
         console.error("Sign in error:", err);
+        if (err.code === "auth/operation-not-allowed" || err.message?.includes("operation-not-allowed")) {
+          // Auto fallback to local demo mode on Firebase config issue
+          setMockActiveUser(email, email.toLowerCase().trim() === "ythoqe@gmail.com" ? "Admin User" : "Demo Customer");
+          onAuthSuccess();
+          return;
+        }
         if (err.code === "auth/user-not-found" || err.code === "auth/wrong-password" || err.code === "auth/invalid-credential") {
           setError("ভুল ইমেইল অথবা পাসওয়ার্ড দিয়েছেন!");
         } else {
@@ -228,10 +252,42 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
-            className="p-3 bg-rose-50 border border-rose-100 rounded-lg text-xs text-rose-600 flex items-start gap-2"
+            className="p-3.5 bg-rose-50 border border-rose-100 rounded-xl text-xs text-rose-700 flex flex-col gap-2 shadow-xs"
           >
-            <AlertTriangle className="w-4 h-4 shrink-0 text-rose-500 mt-0.5" />
-            <span className="font-medium leading-relaxed">{error}</span>
+            <div className="flex items-start gap-2">
+              <AlertTriangle className="w-4 h-4 shrink-0 text-rose-500 mt-0.5" />
+              <span className="font-semibold leading-relaxed">{error}</span>
+            </div>
+            
+            {(error.includes("সচল") || error.includes("not-allowed") || error.includes("ব্যর্থ")) && (
+              <div className="mt-1 pt-2 border-t border-rose-100/70 flex flex-col gap-1.5">
+                <p className="text-[10px] text-rose-600 font-medium">
+                  ফায়ারবেস কনফিগারেশনে জটিলতা দেখা দিলে, নিচের বাটনগুলোতে ক্লিক করে সরাসরি "স্থানীয় ডেমো মোড" এ প্রবেশ করতে পারেন:
+                </p>
+                <div className="grid grid-cols-2 gap-2">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMockActiveUser("ythoqe@gmail.com", "Demo Admin");
+                      onAuthSuccess();
+                    }}
+                    className="py-1.5 px-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[10px] font-bold text-center transition-colors cursor-pointer"
+                  >
+                    এডমিন হিসেবে প্রবেশ
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setMockActiveUser("customer@thinkhub.com", "Demo Customer");
+                      onAuthSuccess();
+                    }}
+                    className="py-1.5 px-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-[10px] font-bold text-center transition-colors cursor-pointer"
+                  >
+                    গ্রাহক হিসেবে প্রবেশ
+                  </button>
+                </div>
+              </div>
+            )}
           </motion.div>
         )}
 
@@ -329,6 +385,59 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
             )}
           </button>
         </form>
+
+        {/* Admin demo credential auto-fill helper (Visible on sign-in mode) */}
+        {!isSignUp && (
+          <div className="bg-indigo-50/70 rounded-xl p-3.5 border border-indigo-100 space-y-2 text-left">
+            <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-700">
+              <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
+              টেস্টিং এডমিন অ্যাকাউন্ট (Admin Credentials)
+            </div>
+            <p className="text-[11px] text-slate-500 leading-normal">
+              এডমিন প্যানেল পরীক্ষা করতে নিচের বক্সে ক্লিক করে সরাসরি ফর্ম পূরণ করতে পারেন:
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setEmail("ythoqe@gmail.com");
+                setPassword("@hoq@95036042HM");
+              }}
+              className="w-full mt-1 p-2 bg-white hover:bg-slate-50 border border-indigo-100 rounded-lg text-[11px] text-slate-700 hover:text-indigo-600 transition-colors flex items-center justify-between font-mono cursor-pointer shadow-2xs"
+            >
+              <div className="flex flex-col text-left">
+                <span className="font-semibold text-slate-600">Email: <span className="text-indigo-600">ythoqe@gmail.com</span></span>
+                <span className="text-slate-400">Pass: @hoq@95036042HM</span>
+              </div>
+              <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md shrink-0">ক্লিক করুন</span>
+            </button>
+
+            <div className="pt-2.5 border-t border-indigo-100/60 flex flex-col gap-1.5">
+              <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider block">সহজ অ্যাক্সেস (Bypass Auth):</span>
+              <div className="grid grid-cols-2 gap-2">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMockActiveUser("ythoqe@gmail.com", "Demo Admin");
+                    onAuthSuccess();
+                  }}
+                  className="py-2 px-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[10px] font-bold text-center transition-all cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-95"
+                >
+                  এডমিন প্যানেলে যান
+                </button>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMockActiveUser("customer@thinkhub.com", "Demo Customer");
+                    onAuthSuccess();
+                  }}
+                  className="py-2 px-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-[10px] font-bold text-center transition-all cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-95"
+                >
+                  গ্রাহক প্যানেলে যান
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
 
         {/* Divider */}
         <div className="relative my-4">

@@ -24,7 +24,10 @@ import {
   syncSubscriptionTier,
   syncCustomPrompts,
   syncAccessedPromptIds,
-  isSuspiciousSignup
+  isSuspiciousSignup,
+  isAdminEmail,
+  setMockActiveUser,
+  getMockActiveUser
 } from "./dbService";
 import {
   Search,
@@ -191,15 +194,58 @@ export default function App() {
           setDbSyncStatus("error");
         }
       } else {
-        // User logged out
-        setUser(null);
-        setIsSuspended(false);
-        setSuspensionReason("");
-        setFavorites([]);
-        setSubscriptionTier("Free");
-        setAccessedPromptIds([]);
-        setPrompts(promptsData);
-        setDbSyncStatus("connecting");
+        // No Firebase user, check if we have a mock/demo user active
+        const mockUser = getMockActiveUser();
+        if (mockUser) {
+          setUser(mockUser as any);
+          setIsSuspended(false);
+          setSuspensionReason("");
+
+          // Load local storage states for the mock user
+          const savedFavorites = localStorage.getItem("prompt_favorites");
+          let localFavorites: number[] = [];
+          if (savedFavorites) {
+            try {
+              localFavorites = JSON.parse(savedFavorites);
+              setFavorites(localFavorites);
+            } catch (e) {}
+          }
+
+          const savedCustom = localStorage.getItem("prompt_custom_items");
+          let localCustomItems: PromptItem[] = [];
+          if (savedCustom) {
+            try {
+              localCustomItems = JSON.parse(savedCustom);
+            } catch (e) {}
+          }
+
+          const savedTier = localStorage.getItem("prompt_subscription_tier");
+          if (savedTier) {
+            setSubscriptionTier(savedTier);
+          } else {
+            setSubscriptionTier("Free");
+          }
+
+          const savedAccessed = localStorage.getItem("prompt_accessed_ids");
+          if (savedAccessed) {
+            try {
+              setAccessedPromptIds(JSON.parse(savedAccessed));
+            } catch (e) {}
+          }
+
+          setPrompts([...promptsData, ...localCustomItems]);
+          setDbSyncStatus("synced");
+        } else {
+          // User logged out
+          setUser(null);
+          setIsSuspended(false);
+          setSuspensionReason("");
+          setFavorites([]);
+          setSubscriptionTier("Free");
+          setAccessedPromptIds([]);
+          setPrompts(promptsData);
+          setDbSyncStatus("connecting");
+        }
       }
       setIsAuthLoading(false);
     });
@@ -548,7 +594,17 @@ export default function App() {
             onClick={async () => {
               if (window.confirm("আপনি কি নিশ্চিতভাবে লগআউট করতে চান?")) {
                 try {
+                  setMockActiveUser(null);
                   await signOut(auth);
+                  // Manually clear user state to trigger AuthScreen view
+                  setUser(null);
+                  setIsSuspended(false);
+                  setSuspensionReason("");
+                  setFavorites([]);
+                  setSubscriptionTier("Free");
+                  setAccessedPromptIds([]);
+                  setPrompts(promptsData);
+                  setDbSyncStatus("connecting");
                 } catch (e) {
                   console.error("Sign out failed", e);
                 }
@@ -935,6 +991,7 @@ export default function App() {
           accessedPromptIdsCount={accessedPromptIds.length}
           onNavigateToLibrary={() => setCurrentView("library")}
           refreshTrigger={refreshDashboardTrigger}
+          isAdmin={isAdminEmail(user?.email)}
         />
       )}
 
