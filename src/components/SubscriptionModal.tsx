@@ -150,22 +150,21 @@ export default function SubscriptionModal({
       });
     }
 
+    let currentStep = 0;
     const timer = setInterval(() => {
-      setProcessingStep((prev) => {
-        if (prev < steps.length - 2) {
-          return prev + 1;
-        } else {
-          clearInterval(timer);
-          setIsProcessing(false);
-          setIsSuccess(true);
-          setSubmittedStatus("pending");
-          // Trigger callbacks in parent to refresh customer dashboards
-          if (onPaymentSubmitted) {
-            onPaymentSubmitted();
-          }
-          return prev + 1;
+      if (currentStep < steps.length - 2) {
+        currentStep += 1;
+        setProcessingStep(currentStep);
+      } else {
+        clearInterval(timer);
+        setIsProcessing(false);
+        setIsSuccess(true);
+        setSubmittedStatus("pending");
+        // Trigger callbacks in parent to refresh customer dashboards
+        if (onPaymentSubmitted) {
+          onPaymentSubmitted();
         }
-      });
+      }
     }, 1500);
   };
 
