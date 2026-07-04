@@ -4,12 +4,18 @@
  */
 
 import { doc, getDoc, setDoc, updateDoc, collection, getDocs, query, where } from "firebase/firestore";
-import { db } from "./firebase";
+import { db, auth } from "./firebase";
 import { PromptItem } from "./types";
 
-// Unique identifier based on user email or a generated anonymous ID
-const USER_EMAIL = "ythoqe@gmail.com";
-const USER_DOC_ID = USER_EMAIL.replace(/[^a-zA-Z0-9]/g, "_");
+// Dynamic helpers to get current active authenticated user
+export function getCurrentUserEmail(): string {
+  return auth.currentUser?.email || "ythoqe@gmail.com";
+}
+
+export function getCurrentUserDocId(): string {
+  const email = getCurrentUserEmail();
+  return email.replace(/[^a-zA-Z0-9]/g, "_");
+}
 
 export interface UserData {
   subscriptionTier: string;
@@ -17,6 +23,11 @@ export interface UserData {
   customPrompts: PromptItem[];
   accessedPromptIds?: number[];
   lastSyncedAt: string;
+  isSuspended?: boolean;
+  suspensionReason?: string;
+  email?: string;
+  displayName?: string;
+  photoURL?: string;
 }
 
 export enum OperationType {
@@ -70,9 +81,10 @@ function handleFirestoreError(error: unknown, operationType: OperationType, path
  * Fetch all synchronized user data from Firestore
  */
 export async function fetchUserData(): Promise<UserData | null> {
-  const path = `users/${USER_DOC_ID}`;
+  const userDocId = getCurrentUserDocId();
+  const path = `users/${userDocId}`;
   try {
-    const docRef = doc(db, "users", USER_DOC_ID);
+    const docRef = doc(db, "users", userDocId);
     const docSnap = await getDoc(docRef);
 
     if (docSnap.exists()) {
@@ -92,9 +104,10 @@ export async function fetchUserData(): Promise<UserData | null> {
  * Save / update the full set of user states in Firestore
  */
 export async function saveUserData(data: Partial<UserData>): Promise<boolean> {
-  const path = `users/${USER_DOC_ID}`;
+  const userDocId = getCurrentUserDocId();
+  const path = `users/${userDocId}`;
   try {
-    const docRef = doc(db, "users", USER_DOC_ID);
+    const docRef = doc(db, "users", userDocId);
     const currentDataSnap = await getDoc(docRef);
     const timestamp = new Date().toISOString();
 
@@ -168,13 +181,15 @@ export interface PaymentRequest {
  * Save manual payment request to Firestore
  */
 export async function savePaymentRequest(request: Omit<PaymentRequest, "timestamp">): Promise<boolean> {
-  const docId = `${USER_DOC_ID}_${Date.now()}`;
+  const userDocId = getCurrentUserDocId();
+  const userEmail = getCurrentUserEmail();
+  const docId = `${userDocId}_${Date.now()}`;
   const path = `payment_requests/${docId}`;
   try {
     const docRef = doc(db, "payment_requests", docId);
     await setDoc(docRef, {
       ...request,
-      email: USER_EMAIL,
+      email: userEmail,
       timestamp: new Date().toISOString(),
     });
     return true;
@@ -191,11 +206,12 @@ export async function savePaymentRequest(request: Omit<PaymentRequest, "timestam
  * Fetch current user's payment requests
  */
 export async function fetchUserPaymentRequests(): Promise<PaymentRequest[]> {
+  const userEmail = getCurrentUserEmail();
   const path = "payment_requests";
   try {
     const q = query(
       collection(db, "payment_requests"),
-      where("email", "==", USER_EMAIL)
+      where("email", "==", userEmail)
     );
     const querySnapshot = await getDocs(q);
     const requests: PaymentRequest[] = [];
@@ -214,6 +230,64 @@ export async function fetchUserPaymentRequests(): Promise<PaymentRequest[]> {
     console.error("Error fetching user payment requests:", error);
     return [];
   }
+}
+
+/**
+ * Detect disposable/temporary email provider domains
+ */
+export function isDisposableEmail(email: string): boolean {
+  if (!email) return false;
+  const cleanEmail = email.trim().toLowerCase();
+  const domain = cleanEmail.split("@")[1];
+  if (!domain) return false;
+
+  const disposableDomains = [
+    "yopmail.com", "tempmail.com", "mailinator.com", "guerrillamail.com", 
+    "temp-mail.org", "10minutemail.com", "dispostable.com", "sharklasers.com",
+    "getairmail.com", "maildrop.cc", "mintemail.com", "getnada.com", 
+    "boun.cr", "temp-mail.ru", "crazymailing.com", "fakeinbox.com", 
+    "throwawaymail.com", "mailnesia.com", "mailcatch.com", "odgcb.com", 
+    "disposable.com", "disposable.org", "disposable.co", "tempmailaddress.com", 
+    "tempinbox.com", "generator.email", "tempail.com", "guerrillamailblock.com", 
+    "guerrillamail.net", "guerrillamail.org", "guerrillamail.biz", "grr.la",
+    "trashmail.com", "tempmail.net", "dispostable.com", "disposable.com"
+  ];
+
+  if (disposableDomains.some(dis => domain === dis || domain.endsWith("." + dis))) {
+    return true;
+  }
+
+  // Suspicious keywords matching typical temp emails
+  const suspiciousKeywords = ["temp", "disposable", "fake", "throwaway", "mailinator", "yopmail", "sharklasers", "guerrilla"];
+  if (suspiciousKeywords.some(keyword => domain.includes(keyword))) {
+    return true;
+  }
+
+  return false;
+}
+
+/**
+ * Detect bot/automation tool characteristics or temp-mails during signup/login
+ */
+export function isSuspiciousSignup(email: string): { suspicious: boolean; reason: string } {
+  if (isDisposableEmail(email)) {
+    return { suspicious: true, reason: "disposable_email_detected" };
+  }
+
+  // 1. Detect if webdriver automation tool is active
+  if (typeof window !== "undefined" && window.navigator && window.navigator.webdriver) {
+    return { suspicious: true, reason: "automation_tool_webdriver_detected" };
+  }
+
+  // 2. Detect high-entropy numeric/bot emails
+  const username = email.split("@")[0] || "";
+  const hasTooManyNumbers = (username.match(/\d/g) || []).length > 6;
+  const isTooRandom = /^[a-z0-9]{12,}$/.test(username) && hasTooManyNumbers;
+  if (isTooRandom) {
+    return { suspicious: true, reason: "high_entropy_bot_pattern" };
+  }
+
+  return { suspicious: false, reason: "" };
 }
 
 /**

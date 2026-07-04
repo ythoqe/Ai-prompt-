@@ -5,6 +5,7 @@
 
 import { initializeApp, getApps, getApp } from "firebase/app";
 import { initializeFirestore } from "firebase/firestore";
+import { getAuth } from "firebase/auth";
 
 const firebaseConfig = {
   apiKey: "AIzaSyANnSIWiJOFMpx-P9xseIS8mkDkzTjvZa0",
@@ -22,3 +23,6 @@ const app = getApps().length === 0 ? initializeApp(firebaseConfig) : getApp();
 export const db = initializeFirestore(app, {
   experimentalForceLongPolling: true
 }, "ai-studio-criticalthinking-4485b563-92f9-47dd-9786-8d7ea5d082c9");
+
+// Initialize Auth
+export const auth = getAuth(app);

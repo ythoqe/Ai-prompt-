@@ -12,14 +12,19 @@ import CategoryFilter from "./components/CategoryFilter";
 import AddCustomPrompt from "./components/AddCustomPrompt";
 import SubscriptionModal from "./components/SubscriptionModal";
 import Dashboards from "./components/Dashboards";
+import AuthScreen from "./components/AuthScreen";
+import SuspensionScreen from "./components/SuspensionScreen";
 import { CATEGORY_TYPES } from "./resourceUtils";
+import { auth } from "./firebase";
+import { onAuthStateChanged, signOut, User } from "firebase/auth";
 import {
   fetchUserData,
   saveUserData,
   syncFavorites,
   syncSubscriptionTier,
   syncCustomPrompts,
-  syncAccessedPromptIds
+  syncAccessedPromptIds,
+  isSuspiciousSignup
 } from "./dbService";
 import {
   Search,
@@ -44,7 +49,8 @@ import {
   Crown,
   Lock,
   CloudLightning,
-  LayoutDashboard
+  LayoutDashboard,
+  LogOut
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -63,95 +69,142 @@ export default function App() {
   const [currentView, setCurrentView] = useState<"library" | "dashboard">("library");
   const [refreshDashboardTrigger, setRefreshDashboardTrigger] = useState(0);
 
-  // Initialize data on load and sync with Firestore
+  // Authentication & Suspension States
+  const [user, setUser] = useState<User | null>(null);
+  const [isAuthLoading, setIsAuthLoading] = useState(true);
+  const [isSuspended, setIsSuspended] = useState(false);
+  const [suspensionReason, setSuspensionReason] = useState("");
+
+  // Listen to Firebase Auth state changes
   useEffect(() => {
-    // 1. Load Local Storage for instant UI response
-    const savedFavorites = localStorage.getItem("prompt_favorites");
-    let localFavorites: number[] = [];
-    if (savedFavorites) {
-      try {
-        localFavorites = JSON.parse(savedFavorites);
-        setFavorites(localFavorites);
-      } catch (e) {
-        console.error("Failed to parse favorites", e);
-      }
-    }
+    const unsubscribe = onAuthStateChanged(auth, async (currentUser) => {
+      if (currentUser) {
+        setUser(currentUser);
+        setIsSuspended(false);
+        setSuspensionReason("");
 
-    const savedCustom = localStorage.getItem("prompt_custom_items");
-    let localCustomItems: PromptItem[] = [];
-    if (savedCustom) {
-      try {
-        localCustomItems = JSON.parse(savedCustom);
-      } catch (e) {
-        console.error("Failed to parse custom prompts", e);
-      }
-    }
-
-    const savedTier = localStorage.getItem("prompt_subscription_tier");
-    let localTier = "Free";
-    if (savedTier) {
-      localTier = savedTier;
-      setSubscriptionTier(localTier);
-    }
-
-    const savedAccessed = localStorage.getItem("prompt_accessed_ids");
-    let localAccessed: number[] = [];
-    if (savedAccessed) {
-      try {
-        localAccessed = JSON.parse(savedAccessed);
-        setAccessedPromptIds(localAccessed);
-      } catch (e) {
-        console.error("Failed to parse accessed IDs", e);
-      }
-    }
-
-    setPrompts([...promptsData, ...localCustomItems]);
-
-    // 2. Fetch and synchronize with Cloud Firestore
-    async function syncWithCloud() {
-      try {
-        setDbSyncStatus("connecting");
-        const cloudData = await fetchUserData();
-
-        if (cloudData) {
-          // Sync Favorites: Merge or prefer Cloud data
-          if (cloudData.favorites) {
-            setFavorites(cloudData.favorites);
-            localStorage.setItem("prompt_favorites", JSON.stringify(cloudData.favorites));
-          }
-          // Sync Subscription Tier
-          if (cloudData.subscriptionTier) {
-            setSubscriptionTier(cloudData.subscriptionTier);
-            localStorage.setItem("prompt_subscription_tier", cloudData.subscriptionTier);
-          }
-          // Sync Accessed Prompt IDs
-          if (cloudData.accessedPromptIds) {
-            setAccessedPromptIds(cloudData.accessedPromptIds);
-            localStorage.setItem("prompt_accessed_ids", JSON.stringify(cloudData.accessedPromptIds));
-          }
-          // Sync Custom Prompts
-          if (cloudData.customPrompts) {
-            localStorage.setItem("prompt_custom_items", JSON.stringify(cloudData.customPrompts));
-            setPrompts([...promptsData, ...cloudData.customPrompts]);
-          }
-          setDbSyncStatus("synced");
-        } else {
-          // No cloud record yet, upload local data to provision cloud user doc
-          await saveUserData({
-            subscriptionTier: localTier,
-            favorites: localFavorites,
-            customPrompts: localCustomItems,
-            accessedPromptIds: localAccessed,
-          });
-          setDbSyncStatus("synced");
+        // 1. Check for temporary emails or automated signup attempts
+        const detection = isSuspiciousSignup(currentUser.email || "");
+        if (detection.suspicious) {
+          setIsSuspended(true);
+          setSuspensionReason(detection.reason);
+          setIsAuthLoading(false);
+          setDbSyncStatus("error");
+          return;
         }
-      } catch (err) {
-        console.error("Failed to sync with cloud", err);
-        setDbSyncStatus("error");
-      }
-    }
 
-    syncWithCloud();
+        // 2. Load Local Storage for instant UI response while cloud is syncing
+        const savedFavorites = localStorage.getItem("prompt_favorites");
+        let localFavorites: number[] = [];
+        if (savedFavorites) {
+          try {
+            localFavorites = JSON.parse(savedFavorites);
+            setFavorites(localFavorites);
+          } catch (e) {
+            console.error("Failed to parse favorites", e);
+          }
+        }
+
+        const savedCustom = localStorage.getItem("prompt_custom_items");
+        let localCustomItems: PromptItem[] = [];
+        if (savedCustom) {
+          try {
+            localCustomItems = JSON.parse(savedCustom);
+          } catch (e) {
+            console.error("Failed to parse custom prompts", e);
+          }
+        }
+
+        const savedTier = localStorage.getItem("prompt_subscription_tier");
+        let localTier = "Free";
+        if (savedTier) {
+          localTier = savedTier;
+          setSubscriptionTier(localTier);
+        }
+
+        const savedAccessed = localStorage.getItem("prompt_accessed_ids");
+        let localAccessed: number[] = [];
+        if (savedAccessed) {
+          try {
+            localAccessed = JSON.parse(savedAccessed);
+            setAccessedPromptIds(localAccessed);
+          } catch (e) {
+            console.error("Failed to parse accessed IDs", e);
+          }
+        }
+
+        setPrompts([...promptsData, ...localCustomItems]);
+
+        // 3. Synchronize with Cloud Firestore
+        try {
+          setDbSyncStatus("connecting");
+          const cloudData = await fetchUserData();
+
+          if (cloudData) {
+            // Check if user is suspended in Firestore document
+            if (cloudData.isSuspended) {
+              setIsSuspended(true);
+              setSuspensionReason(cloudData.suspensionReason || "unauthorized_activity_detected");
+              setIsAuthLoading(false);
+              setDbSyncStatus("error");
+              return;
+            }
+
+            // Sync Favorites: Merge or prefer Cloud data
+            if (cloudData.favorites) {
+              setFavorites(cloudData.favorites);
+              localStorage.setItem("prompt_favorites", JSON.stringify(cloudData.favorites));
+            }
+            // Sync Subscription Tier
+            if (cloudData.subscriptionTier) {
+              setSubscriptionTier(cloudData.subscriptionTier);
+              localStorage.setItem("prompt_subscription_tier", cloudData.subscriptionTier);
+            }
+            // Sync Accessed Prompt IDs
+            if (cloudData.accessedPromptIds) {
+              setAccessedPromptIds(cloudData.accessedPromptIds);
+              localStorage.setItem("prompt_accessed_ids", JSON.stringify(cloudData.accessedPromptIds));
+            }
+            // Sync Custom Prompts
+            if (cloudData.customPrompts) {
+              localStorage.setItem("prompt_custom_items", JSON.stringify(cloudData.customPrompts));
+              setPrompts([...promptsData, ...cloudData.customPrompts]);
+            }
+            setDbSyncStatus("synced");
+          } else {
+            // Create user document in firestore
+            await saveUserData({
+              subscriptionTier: localTier,
+              favorites: localFavorites,
+              customPrompts: localCustomItems,
+              accessedPromptIds: localAccessed,
+              email: currentUser.email || "",
+              displayName: currentUser.displayName || "User",
+              photoURL: currentUser.photoURL || "",
+              isSuspended: false,
+              suspensionReason: ""
+            });
+            setDbSyncStatus("synced");
+          }
+        } catch (err) {
+          console.error("Failed to sync with cloud", err);
+          setDbSyncStatus("error");
+        }
+      } else {
+        // User logged out
+        setUser(null);
+        setIsSuspended(false);
+        setSuspensionReason("");
+        setFavorites([]);
+        setSubscriptionTier("Free");
+        setAccessedPromptIds([]);
+        setPrompts(promptsData);
+        setDbSyncStatus("connecting");
+      }
+      setIsAuthLoading(false);
+    });
+
+    return () => unsubscribe();
   }, []);
 
   // Update favorites in localStorage & sync to Firestore
@@ -350,6 +403,41 @@ export default function App() {
     }
   };
 
+  if (isAuthLoading) {
+    return (
+      <div className="min-h-screen bg-slate-50 flex flex-col items-center justify-center p-4">
+        <div className="flex flex-col items-center gap-4 text-center">
+          <div className="w-10 h-10 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin" />
+          <p className="text-sm font-medium text-slate-600">নিরাপদ ডেটা সিঙ্ক হচ্ছে... অনুগ্রহ করে অপেক্ষা করুন</p>
+        </div>
+      </div>
+    );
+  }
+
+  if (isSuspended) {
+    return (
+      <SuspensionScreen
+        reason={suspensionReason}
+        userEmail={user?.email || undefined}
+        onLogout={() => {
+          setUser(null);
+          setIsSuspended(false);
+          setSuspensionReason("");
+        }}
+      />
+    );
+  }
+
+  if (!user) {
+    return (
+      <AuthScreen
+        onAuthSuccess={() => {
+          // Handled via onAuthStateChanged
+        }}
+      />
+    );
+  }
+
   return (
     <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col antialiased font-sans">
       {/* Header Navigation */}
@@ -371,7 +459,7 @@ export default function App() {
                 {dbSyncStatus === "synced" ? "Cloud Synced ✓" : dbSyncStatus === "connecting" ? "Syncing..." : "Offline"}
               </div>
             </div>
-            <p className="text-[10px] font-mono text-slate-400 tracking-wider">CRITICAL THINKING HUB • ythoqe@gmail.com</p>
+            <p className="text-[10px] font-mono text-slate-400 tracking-wider">CRITICAL THINKING HUB • {user?.email || "anonymous"}</p>
           </div>
         </div>
 
@@ -454,6 +542,23 @@ export default function App() {
             title="সমস্ত কাস্টম ডেটা ও ফেভারিট তালিকা রিসেট করুন"
           >
             রিসেট করুন
+          </button>
+
+          <button
+            onClick={async () => {
+              if (window.confirm("আপনি কি নিশ্চিতভাবে লগআউট করতে চান?")) {
+                try {
+                  await signOut(auth);
+                } catch (e) {
+                  console.error("Sign out failed", e);
+                }
+              }
+            }}
+            className="px-4 py-2 bg-rose-50 hover:bg-rose-100 text-rose-600 rounded-md text-xs font-bold tracking-wider transition-all cursor-pointer flex items-center gap-1.5 shadow-xs active:scale-95"
+            title="লগআউট করুন"
+          >
+            <LogOut className="w-3.5 h-3.5" />
+            লগআউট
           </button>
         </div>
       </header>
