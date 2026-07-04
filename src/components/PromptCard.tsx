@@ -127,29 +127,41 @@ export default function PromptCard({
           dot: "bg-indigo-500",
           label: "১৬. McKinsey মার্কেট রিসার্চ",
         };
+      case "ai-alternatives":
+        return {
+          bg: "bg-emerald-50 text-emerald-700 border-emerald-100",
+          dot: "bg-emerald-500",
+          label: "১৭. প্রিমিয়াম বনাম ফ্রি এআই",
+        };
+      case "life-fitness":
+        return {
+          bg: "bg-sky-50 text-sky-700 border-sky-100",
+          dot: "bg-sky-500",
+          label: "১৮. লাইফ ও ফিটনেস কোচ",
+        };
       case "grok-hustle":
         return {
           bg: "bg-amber-50 text-amber-700 border-amber-100",
           dot: "bg-amber-500",
-          label: "১৭. Grok সাইড হাসেল",
+          label: "১৯. Grok সাইড হাসেল",
         };
       case "facebook-viral":
         return {
           bg: "bg-violet-50 text-violet-700 border-violet-100",
           dot: "bg-violet-500",
-          label: "১৮. ফেসবুক ভাইরাল পেজ",
+          label: "২০. ফেসবুক ভাইরাল পেজ",
         };
       case "alex-hormozi":
         return {
           bg: "bg-rose-50 text-rose-700 border-rose-100",
           dot: "bg-rose-500",
-          label: "১৯. Alex Hormozi অফার",
+          label: "২১. Alex Hormozi অফার",
         };
       case "ai-tools-list":
         return {
           bg: "bg-teal-50 text-teal-700 border-teal-100",
           dot: "bg-teal-500",
-          label: "২০. কাজের এআই ওয়েবসাইট",
+          label: "২২. কাজের এআই ওয়েবসাইট",
         };
       default:
         return {

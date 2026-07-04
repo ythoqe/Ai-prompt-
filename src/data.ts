@@ -169,7 +169,7 @@ export const promptsData: PromptItem[] = [
     title: "First-Principles Thinking (একদম গোড়া থেকে ভাবুন)!",
     shortTitleBangla: "ফার্স্ট-প্রিন্সিপল থিংকিং",
     shortTitleEnglish: "First-Principles Thinking",
-    description: "যেকোনো জটিল समस्याকে এর মৌলিক অংশে ভেঙে ফেলুন, তারপর সেখান থেকে একদম গোড়া থেকে নতুন সমাধান তৈরি করুন।",
+    description: "যেকোনো জটিল সমস্যাকে এর মৌলিক অংশে ভেঙে ফেলুন, তারপর সেখান থেকে একদম গোড়া থেকে নতুন সমাধান তৈরি করুন।",
     category: "fundamental-logic",
     englishPrompt: "Act as a first-principles analyst. I want to solve the problem of [Your Problem]. Deconstruct this problem into its most fundamental truths and assumptions. What are the core principles of managing this effectively? From these basics, help me rebuild a completely new and effective strategy for myself.",
     placeholders: [
