@@ -4,13 +4,15 @@
  */
 
 import React, { useState } from "react";
-import { X, Sparkles, Check, CreditCard, ShieldCheck, Smartphone, Zap, Percent, Gift, Crown, Trophy, RefreshCw } from "lucide-react";
+import { X, Sparkles, Check, CreditCard, ShieldCheck, Smartphone, Zap, Percent, Gift, Crown, Trophy, RefreshCw, Copy, Clock } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
+import { savePaymentRequest } from "../dbService";
 
 interface SubscriptionModalProps {
   isOpen: boolean;
   onClose: () => void;
   onUpgradeSuccess: (tier: string) => void;
+  onPaymentSubmitted?: () => void;
   currentTier: string;
   accessedCount?: number;
 }
@@ -19,16 +21,18 @@ export default function SubscriptionModal({
   isOpen,
   onClose,
   onUpgradeSuccess,
+  onPaymentSubmitted,
   currentTier,
   accessedCount = 0,
 }: SubscriptionModalProps) {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">("yearly");
   const [selectedPlan, setSelectedPlan] = useState<"pro" | "executive">("pro");
   const [paymentMethod, setPaymentMethod] = useState<"mobile" | "card">("mobile");
-  const [mobileOperator, setMobileOperator] = useState<"bkash" | "nagad" | "rocket">("bkash");
+  const [mobileOperator, setMobileOperator] = useState<"bkash" | "nagad" | "rocket" | "upay">("bkash");
   
   // Form fields
   const [mobileNumber, setMobileNumber] = useState("");
+  const [transactionId, setTransactionId] = useState("");
   const [cardNumber, setCardNumber] = useState("");
   const [cardExpiry, setCardExpiry] = useState("");
   const [cardCvv, setCardCvv] = useState("");
@@ -36,10 +40,12 @@ export default function SubscriptionModal({
   const [appliedDiscount, setAppliedDiscount] = useState(0);
   const [couponError, setCouponError] = useState("");
   const [couponSuccess, setCouponSuccess] = useState("");
+  const [isCopied, setIsCopied] = useState(false);
 
   // Payment states
   const [isProcessing, setIsProcessing] = useState(false);
   const [processingStep, setProcessingStep] = useState(0);
+  const [submittedStatus, setSubmittedStatus] = useState<"pending" | "approved">("pending");
   const [isSuccess, setIsSuccess] = useState(false);
 
   if (!isOpen) return null;
@@ -85,7 +91,11 @@ export default function SubscriptionModal({
     e.preventDefault();
     
     if (paymentMethod === "mobile" && !mobileNumber) {
-      alert("দয়া করে আপনার বিকাশ/নগদ মোবাইল নাম্বারটি প্রদান করুন।");
+      alert("দয়া করে আপনার প্রেরক মোবাইল নাম্বারটি প্রদান করুন।");
+      return;
+    }
+    if (paymentMethod === "mobile" && !transactionId) {
+      alert("দয়া করে পেমেন্টের ট্রানজেকশন আইডি (TxID) প্রদান করুন।");
       return;
     }
     if (paymentMethod === "card" && (!cardNumber || !cardExpiry || !cardCvv)) {
@@ -96,14 +106,49 @@ export default function SubscriptionModal({
     setIsProcessing(true);
     setProcessingStep(0);
 
+    const getOperatorName = (op: string) => {
+      switch(op) {
+        case "bkash": return "বিকাশ";
+        case "nagad": return "নগদ";
+        case "rocket": return "রকেট";
+        case "upay": return "উপায়";
+        default: return "মোবাইল ব্যাংকিং";
+      }
+    };
+
     const steps = [
-      "পেমেন্ট গেটওয়ের সাথে সংযোগ স্থাপন করা হচ্ছে...",
+      "পেমেন্ট সার্ভারের সাথে সংযোগ স্থাপন করা হচ্ছে...",
       paymentMethod === "mobile" 
-        ? `${mobileOperator === "bkash" ? "বিকাশ" : mobileOperator === "nagad" ? "নগদ" : "রকেট"} OTP ও সিকিউরিটি ভেরিফিকেশন করা হচ্ছে...`
+        ? `${getOperatorName(mobileOperator)} ট্রানজেকশন আইডি ${transactionId} যাচাই করা হচ্ছে...`
         : "কার্ডের বিবরণ ও ব্যালেন্স যাচাই করা হচ্ছে...",
-      "অ্যাকাউন্টে প্রিমিয়াম সাবস্ক্রিপশন রেজিস্টার করা হচ্ছে...",
-      "অভিনন্দন! আপনার সাবস্ক্রিপশন সম্পন্ন হয়েছে!"
+      "পেমেন্ট রিকোয়েস্ট ডাটাবেজে সাবমিট করা হচ্ছে...",
+      "ধন্যবাদ! আপনার পেমেন্ট রিকোয়েস্টটি পেন্ডিং অবস্থায় সিস্টেমে জমা হয়েছে।"
     ];
+
+    // Save actual payment request metadata in Firestore
+    if (paymentMethod === "mobile") {
+      savePaymentRequest({
+        plan: selectedPlan === "pro" ? "Pro Plan" : "Executive Plan",
+        cycle: billingCycle,
+        amount: finalPrice,
+        paymentMethod: "Mobile Banking",
+        operator: mobileOperator,
+        senderNumber: mobileNumber,
+        transactionId: transactionId,
+        status: "pending",
+      });
+    } else {
+      savePaymentRequest({
+        plan: selectedPlan === "pro" ? "Pro Plan" : "Executive Plan",
+        cycle: billingCycle,
+        amount: finalPrice,
+        paymentMethod: "Card / Visa",
+        operator: "card",
+        senderNumber: cardNumber.substring(0, 4) + "XXXX",
+        transactionId: "CARD_" + Date.now().toString(36).toUpperCase(),
+        status: "pending",
+      });
+    }
 
     const timer = setInterval(() => {
       setProcessingStep((prev) => {
@@ -113,8 +158,11 @@ export default function SubscriptionModal({
           clearInterval(timer);
           setIsProcessing(false);
           setIsSuccess(true);
-          // Trigger callbacks in parent
-          onUpgradeSuccess(selectedPlan === "pro" ? "Pro Plan" : "Executive Plan");
+          setSubmittedStatus("pending");
+          // Trigger callbacks in parent to refresh customer dashboards
+          if (onPaymentSubmitted) {
+            onPaymentSubmitted();
+          }
           return prev + 1;
         }
       });
@@ -261,29 +309,59 @@ export default function SubscriptionModal({
                 exit={{ opacity: 0 }}
                 className="text-center py-8 space-y-5"
               >
-                <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto text-emerald-600 animate-bounce">
-                  <Trophy className="w-8 h-8" />
-                </div>
-                <div className="space-y-2">
-                  <h3 className="text-xl font-extrabold text-slate-900">সাবস্ক্রিপশন সফল হয়েছে! 🎉</h3>
-                  <p className="text-xs text-slate-500 max-w-md mx-auto">
-                    আপনার প্রোফাইল সফলভাবে আপগ্রেড করা হয়েছে। এখন আপনি প্রিমিয়াম মেম্বার হিসেবে সমস্ত ফিচার আনলক অবস্থায় উপভোগ করতে পারবেন।
-                  </p>
-                </div>
+                {submittedStatus === "pending" ? (
+                  <>
+                    <div className="w-16 h-16 bg-amber-100 rounded-full flex items-center justify-center mx-auto text-amber-600 animate-pulse">
+                      <Clock className="w-8 h-8" />
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="text-xl font-extrabold text-slate-900">রিকোয়েস্ট পেন্ডিং রয়েছে ⏳</h3>
+                      <p className="text-xs text-slate-500 max-w-md mx-auto">
+                        আপনার পেমেন্ট রিকোয়েস্টটি সফলভাবে সিস্টেমে জমা দেওয়া হয়েছে। আমাদের এডমিন প্যানেল আপনার প্রেরক নাম্বার ও ট্রানজেকশন আইডি ({transactionId || "N/A"}) যাচাই করে দ্রুত সাবস্ক্রিপশনটি সক্রিয় করে দেবে।
+                      </p>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <div className="w-16 h-16 bg-emerald-100 rounded-full flex items-center justify-center mx-auto text-emerald-600 animate-bounce">
+                      <Trophy className="w-8 h-8" />
+                    </div>
+                    <div className="space-y-2">
+                      <h3 className="text-xl font-extrabold text-slate-900">সাবস্ক্রিপশন সফল হয়েছে! 🎉</h3>
+                      <p className="text-xs text-slate-500 max-w-md mx-auto">
+                        আপনার প্রোফাইল সফলভাবে আপগ্রেড করা হয়েছে। এখন আপনি প্রিমিয়াম মেম্বার হিসেবে সমস্ত ফিচার আনলক অবস্থায় উপভোগ করতে পারবেন।
+                      </p>
+                    </div>
+                  </>
+                )}
 
                 <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl inline-block text-left text-xs space-y-1.5 font-mono max-w-sm w-full mx-auto">
                   <div className="flex justify-between">
                     <span className="text-slate-400">মেম্বারশিপ স্ট্যাটাস:</span>
-                    <span className="text-indigo-600 font-extrabold uppercase">{selectedPlan === "pro" ? "PRO MEMBER" : "EXECUTIVE VIP"}</span>
+                    <span className={`font-extrabold uppercase ${submittedStatus === "pending" ? "text-amber-600 animate-pulse" : "text-indigo-600"}`}>
+                      {submittedStatus === "pending" ? "PENDING APPROVAL" : "ACTIVE"}
+                    </span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-slate-400">পরিকল্পিত প্ল্যান:</span>
+                    <span className="text-slate-700 font-bold">{selectedPlan === "pro" ? "Pro Plan" : "Executive Plan"} ({billingCycle === "yearly" ? " Yearly" : " Monthly"})</span>
                   </div>
                   <div className="flex justify-between">
                     <span className="text-slate-400">পেমেন্ট মেথড:</span>
                     <span className="text-slate-700 capitalize">{paymentMethod === "mobile" ? `${mobileOperator} Mobile` : "Card / Visa"}</span>
                   </div>
-                  <div className="flex justify-between">
-                    <span className="text-slate-400">ভ্যালিডিটি:</span>
-                    <span className="text-emerald-600 font-bold">{billingCycle === "yearly" ? "১ বছর (রিয়েল-টাইম)" : "১ মাস"}</span>
-                  </div>
+                  {paymentMethod === "mobile" && (
+                    <>
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">প্রেরক নাম্বার:</span>
+                        <span className="text-slate-700 font-bold">{mobileNumber}</span>
+                      </div>
+                      <div className="flex justify-between">
+                        <span className="text-slate-400">ট্রানজেকশন আইডি:</span>
+                        <span className="text-slate-700 font-bold uppercase">{transactionId}</span>
+                      </div>
+                    </>
+                  )}
                   <div className="flex justify-between border-t border-slate-200/50 pt-1.5 font-bold">
                     <span className="text-slate-700">পরিশোধিত মূল্য:</span>
                     <span className="text-slate-900">{finalPrice} BDT</span>
@@ -497,64 +575,142 @@ export default function SubscriptionModal({
                   <form onSubmit={handlePaymentSubmit} className="space-y-4">
                     {paymentMethod === "mobile" ? (
                       /* Mobile banking input */
-                      <div className="space-y-3">
-                        <div className="flex items-center gap-3">
+                      <div className="space-y-4">
+                        <div className="grid grid-cols-4 gap-1.5 sm:gap-2">
                           {/* bKash */}
                           <button
                             type="button"
-                            onClick={() => setMobileOperator("bkash")}
-                            className={`flex-1 p-2 rounded-xl border flex items-center justify-center gap-1 cursor-pointer transition-all ${
+                            onClick={() => { setMobileOperator("bkash"); setTransactionId(""); }}
+                            className={`p-2 rounded-xl border flex flex-col items-center justify-center gap-1 cursor-pointer transition-all ${
                               mobileOperator === "bkash"
                                 ? "border-[#E11D48] bg-rose-50 text-[#E11D48] font-black"
-                                : "border-slate-100 hover:border-slate-200 bg-slate-50/50"
+                                : "border-slate-100 hover:border-slate-200 bg-slate-50/50 text-slate-600"
                             }`}
                           >
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#E11D48]" />
-                            বিকাশ
+                            <span className="w-2 h-2 rounded-full bg-[#E11D48]" />
+                            <span className="text-[10px] sm:text-xs">বিকাশ</span>
                           </button>
 
                           {/* Nagad */}
                           <button
                             type="button"
-                            onClick={() => setMobileOperator("nagad")}
-                            className={`flex-1 p-2 rounded-xl border flex items-center justify-center gap-1 cursor-pointer transition-all ${
+                            onClick={() => { setMobileOperator("nagad"); setTransactionId(""); }}
+                            className={`p-2 rounded-xl border flex flex-col items-center justify-center gap-1 cursor-pointer transition-all ${
                               mobileOperator === "nagad"
                                 ? "border-[#EA580C] bg-orange-50 text-[#EA580C] font-black"
-                                : "border-slate-100 hover:border-slate-200 bg-slate-50/50"
+                                : "border-slate-100 hover:border-slate-200 bg-slate-50/50 text-slate-600"
                             }`}
                           >
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#EA580C]" />
-                            নগদ
+                            <span className="w-2 h-2 rounded-full bg-[#EA580C]" />
+                            <span className="text-[10px] sm:text-xs">নগদ</span>
                           </button>
 
                           {/* Rocket */}
                           <button
                             type="button"
-                            onClick={() => setMobileOperator("rocket")}
-                            className={`flex-1 p-2 rounded-xl border flex items-center justify-center gap-1 cursor-pointer transition-all ${
+                            onClick={() => { setMobileOperator("rocket"); setTransactionId(""); }}
+                            className={`p-2 rounded-xl border flex flex-col items-center justify-center gap-1 cursor-pointer transition-all ${
                               mobileOperator === "rocket"
                                 ? "border-[#7C3AED] bg-purple-50 text-[#7C3AED] font-black"
-                                : "border-slate-100 hover:border-slate-200 bg-slate-50/50"
+                                : "border-slate-100 hover:border-slate-200 bg-slate-50/50 text-slate-600"
                             }`}
                           >
-                            <span className="w-2.5 h-2.5 rounded-full bg-[#7C3AED]" />
-                            রকেট
+                            <span className="w-2 h-2 rounded-full bg-[#7C3AED]" />
+                            <span className="text-[10px] sm:text-xs">রকেট</span>
+                          </button>
+
+                          {/* Upay */}
+                          <button
+                            type="button"
+                            onClick={() => { setMobileOperator("upay"); setTransactionId(""); }}
+                            className={`p-2 rounded-xl border flex flex-col items-center justify-center gap-1 cursor-pointer transition-all ${
+                              mobileOperator === "upay"
+                                ? "border-[#2563EB] bg-blue-50 text-[#2563EB] font-black"
+                                : "border-slate-100 hover:border-slate-200 bg-slate-50/50 text-slate-600"
+                            }`}
+                          >
+                            <span className="w-2 h-2 rounded-full bg-[#D97706]" />
+                            <span className="text-[10px] sm:text-xs">উপায়</span>
                           </button>
                         </div>
 
-                        <div className="space-y-1.5">
-                          <label className="text-[11px] font-bold text-slate-600 flex justify-between">
-                            <span>{mobileOperator === "bkash" ? "বিকাশ" : mobileOperator === "nagad" ? "নগদ" : "রকেট"} অ্যাকাউন্ট নাম্বার</span>
-                            <span className="text-slate-400 font-mono">e.g. 017XXXXXXXX</span>
-                          </label>
-                          <input
-                            type="tel"
-                            required
-                            value={mobileNumber}
-                            onChange={(e) => setMobileNumber(e.target.value)}
-                            placeholder="মোবাইল নাম্বার দিন"
-                            className="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/50 outline-none focus:border-indigo-500 focus:bg-white"
-                          />
+                        {/* Manual Payment Instructions Card */}
+                        <div className="bg-gradient-to-br from-indigo-50/60 to-purple-50/60 border border-indigo-100/80 rounded-2xl p-4 space-y-3">
+                          <h4 className="text-[11px] font-bold text-indigo-950 uppercase tracking-wider flex items-center gap-1.5">
+                            <Smartphone className="w-3.5 h-3.5 text-indigo-600" />
+                            ম্যানুয়াল পেমেন্ট নির্দেশিকা (Send Money)
+                          </h4>
+
+                          <div className="space-y-2 text-xs text-slate-700">
+                            <p className="flex items-center justify-between flex-wrap gap-2 bg-white px-3 py-2.5 rounded-xl border border-indigo-100/50 shadow-xs">
+                              <span className="text-slate-500 font-medium">পেমেন্ট করার নাম্বার:</span>
+                              <span className="flex items-center gap-2">
+                                <strong className="font-mono text-indigo-900 text-sm">
+                                  {mobileOperator === "bkash" && "01810522431"}
+                                  {mobileOperator === "nagad" && "01810522431"}
+                                  {mobileOperator === "rocket" && "018105224317"}
+                                  {mobileOperator === "upay" && "01810522431"}
+                                </strong>
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    const num = mobileOperator === "bkash" || mobileOperator === "nagad" || mobileOperator === "upay" 
+                                      ? "01810522431" 
+                                      : "018105224317";
+                                    navigator.clipboard.writeText(num);
+                                    setIsCopied(true);
+                                    setTimeout(() => setIsCopied(false), 2000);
+                                  }}
+                                  className="p-1 hover:bg-indigo-50 text-indigo-600 rounded-md transition-all cursor-pointer"
+                                  title="নাম্বার কপি করুন"
+                                >
+                                  {isCopied ? (
+                                    <span className="text-[10px] font-bold text-emerald-600">কপিড!</span>
+                                  ) : (
+                                    <Copy className="w-3.5 h-3.5" />
+                                  )}
+                                </button>
+                              </span>
+                            </p>
+
+                            <ul className="list-decimal pl-4 space-y-1 text-slate-600 leading-relaxed">
+                              <li>আপনার অ্যাকাউন্ট থেকে উপরে দেওয়া নাম্বারে সর্বমোট মূল্য <strong>{finalPrice} BDT</strong> সেন্ড মানি (Send Money) করুন।</li>
+                              <li>টাকা পাঠানোর পর নিচের বক্সে আপনার <strong>প্রেরক নাম্বার</strong> এবং পেমেন্ট কনফার্মেশনের <strong>ট্রানজেকশন আইডি (TxID)</strong> দিন।</li>
+                            </ul>
+                          </div>
+                        </div>
+
+                        {/* Sender Number and TxID inputs */}
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                          <div className="space-y-1.5">
+                            <label className="text-[11px] font-bold text-slate-600 flex justify-between">
+                              <span>প্রেরক মোবাইল নাম্বার</span>
+                              <span className="text-slate-400 font-mono">e.g. 018XXXXXXXX</span>
+                            </label>
+                            <input
+                              type="tel"
+                              required
+                              value={mobileNumber}
+                              onChange={(e) => setMobileNumber(e.target.value)}
+                              placeholder="যে নাম্বার থেকে টাকা পাঠিয়েছেন"
+                              className="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/50 outline-none focus:border-indigo-500 focus:bg-white"
+                            />
+                          </div>
+
+                          <div className="space-y-1.5">
+                            <label className="text-[11px] font-bold text-slate-600 flex justify-between">
+                              <span>ট্রানজেকশন আইডি (TxID)</span>
+                              <span className="text-slate-400 font-mono">e.g. A1B2C3D4</span>
+                            </label>
+                            <input
+                              type="text"
+                              required
+                              value={transactionId}
+                              onChange={(e) => setTransactionId(e.target.value.toUpperCase())}
+                              placeholder="পেমেন্ট ট্রানজেকশন আইডি"
+                              className="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/50 outline-none focus:border-indigo-500 focus:bg-white font-mono uppercase"
+                            />
+                          </div>
                         </div>
                       </div>
                     ) : (

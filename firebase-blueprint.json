@@ -29,12 +29,76 @@
         "customPrompts",
         "lastSyncedAt"
       ]
+    },
+    "PaymentRequest": {
+      "title": "PaymentRequest",
+      "description": "Manual payment requests submitted by users.",
+      "type": "object",
+      "properties": {
+        "plan": {
+          "type": "string",
+          "description": "The requested plan (Pro Plan, Executive Plan)."
+        },
+        "cycle": {
+          "type": "string",
+          "description": "Billing cycle (monthly, yearly)."
+        },
+        "amount": {
+          "type": "number",
+          "description": "The payment amount in BDT."
+        },
+        "paymentMethod": {
+          "type": "string",
+          "description": "Payment method used (e.g. Mobile Banking, Card)."
+        },
+        "operator": {
+          "type": "string",
+          "description": "The mobile banking operator (bkash, nagad, rocket, upay)."
+        },
+        "senderNumber": {
+          "type": "string",
+          "description": "The sender's mobile number or partial card number."
+        },
+        "transactionId": {
+          "type": "string",
+          "description": "The unique transaction ID for manual payment verification."
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the payment (pending, approved, rejected)."
+        },
+        "email": {
+          "type": "string",
+          "description": "User email associated with the payment request."
+        },
+        "timestamp": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 string of the transaction timestamp."
+        }
+      },
+      "required": [
+        "plan",
+        "cycle",
+        "amount",
+        "paymentMethod",
+        "operator",
+        "senderNumber",
+        "transactionId",
+        "status",
+        "email",
+        "timestamp"
+      ]
     }
   },
   "firestore": {
     "users/{userId}": {
       "schema": "User",
       "description": "Document for storing personalized user settings, prompt favorites, and custom created prompts."
+    },
+    "payment_requests/{requestId}": {
+      "schema": "PaymentRequest",
+      "description": "Collection storing manual bkash/nagad/rocket/upay payment requests from users."
     }
   }
 }

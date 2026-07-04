@@ -11,6 +11,7 @@ import PromptModal from "./components/PromptModal";
 import CategoryFilter from "./components/CategoryFilter";
 import AddCustomPrompt from "./components/AddCustomPrompt";
 import SubscriptionModal from "./components/SubscriptionModal";
+import Dashboards from "./components/Dashboards";
 import { CATEGORY_TYPES } from "./resourceUtils";
 import {
   fetchUserData,
@@ -42,7 +43,8 @@ import {
   Link2,
   Crown,
   Lock,
-  CloudLightning
+  CloudLightning,
+  LayoutDashboard
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -58,6 +60,8 @@ export default function App() {
   const [isSubscriptionOpen, setIsSubscriptionOpen] = useState(false);
   const [itemTypeFilter, setItemTypeFilter] = useState<"all" | "prompt" | "resource">("all");
   const [dbSyncStatus, setDbSyncStatus] = useState<"connecting" | "synced" | "error">("connecting");
+  const [currentView, setCurrentView] = useState<"library" | "dashboard">("library");
+  const [refreshDashboardTrigger, setRefreshDashboardTrigger] = useState(0);
 
   // Initialize data on load and sync with Firestore
   useEffect(() => {
@@ -375,11 +379,12 @@ export default function App() {
         <div className="flex flex-wrap items-center gap-4 text-xs sm:text-sm font-medium text-slate-500">
           <button
             onClick={() => {
+              setCurrentView("library");
               setSelectedCategory(null);
               setShowFavoritesOnly(false);
             }}
             className={`transition-colors py-1 cursor-pointer ${
-              selectedCategory === null && !showFavoritesOnly
+              currentView === "library" && !showFavoritesOnly
                 ? "text-indigo-600 border-b-2 border-indigo-600 font-bold"
                 : "hover:text-indigo-600"
             }`}
@@ -387,9 +392,25 @@ export default function App() {
             প্রম্পট লাইব্রেরি ({prompts.length})
           </button>
           <button
-            onClick={() => setShowFavoritesOnly(true)}
+            onClick={() => {
+              setCurrentView("dashboard");
+            }}
+            className={`transition-colors py-1 flex items-center gap-1.5 cursor-pointer ${
+              currentView === "dashboard"
+                ? "text-indigo-600 border-b-2 border-indigo-600 font-bold"
+                : "hover:text-indigo-600"
+            }`}
+          >
+            <LayoutDashboard className="w-3.5 h-3.5" />
+            ড্যাশবোর্ড ও এডমিন প্যানেল
+          </button>
+          <button
+            onClick={() => {
+              setCurrentView("library");
+              setShowFavoritesOnly(true);
+            }}
             className={`transition-colors py-1 flex items-center gap-1 cursor-pointer ${
-              showFavoritesOnly
+              currentView === "library" && showFavoritesOnly
                 ? "text-indigo-600 border-b-2 border-indigo-600 font-bold"
                 : "hover:text-indigo-600"
             }`}
@@ -477,7 +498,8 @@ export default function App() {
       )}
 
       {/* Main Content Area in Geometric Balance Layout */}
-      <main className="flex-1 grid grid-cols-12 gap-0">
+      {currentView === "library" ? (
+        <main className="flex-1 grid grid-cols-12 gap-0">
         {/* Sidebar Navigation */}
         <aside className="col-span-12 lg:col-span-3 border-b lg:border-b-0 lg:border-r border-slate-200 bg-white p-6 overflow-y-auto space-y-8">
           {/* Categories list section */}
@@ -797,7 +819,19 @@ export default function App() {
             </div>
           </div>
         </section>
-      </main>
+        </main>
+      ) : (
+        <Dashboards
+          currentTier={subscriptionTier}
+          onTierChanged={(tier) => {
+            setSubscriptionTier(tier);
+            localStorage.setItem("prompt_subscription_tier", tier);
+          }}
+          accessedPromptIdsCount={accessedPromptIds.length}
+          onNavigateToLibrary={() => setCurrentView("library")}
+          refreshTrigger={refreshDashboardTrigger}
+        />
+      )}
 
       {/* Interactive Customize Playground Modal */}
       <PromptModal
@@ -811,6 +845,9 @@ export default function App() {
       <SubscriptionModal
         isOpen={isSubscriptionOpen}
         onClose={() => setIsSubscriptionOpen(false)}
+        onPaymentSubmitted={() => {
+          setRefreshDashboardTrigger(prev => prev + 1);
+        }}
         onUpgradeSuccess={(tier) => {
           setSubscriptionTier(tier);
           localStorage.setItem("prompt_subscription_tier", tier);
