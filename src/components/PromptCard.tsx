@@ -5,8 +5,9 @@
 
 import React, { useState } from "react";
 import { PromptItem } from "../types";
-import { Copy, Check, Heart, ArrowRight, HelpCircle, Sparkles, Lock, Crown } from "lucide-react";
+import { Copy, Check, Heart, ArrowRight, HelpCircle, Sparkles, Lock, Crown, Link as LinkIcon, ExternalLink } from "lucide-react";
 import { motion } from "motion/react";
+import { CATEGORY_TYPES, extractUrlsAndLabels } from "../resourceUtils";
 
 interface PromptCardProps {
   prompt: PromptItem;
@@ -16,6 +17,8 @@ interface PromptCardProps {
   isPremium?: boolean;
   isLocked?: boolean;
   onUnlockClick?: () => void;
+  onAccess?: (id: number) => void;
+  isAccessed?: boolean;
 }
 
 export default function PromptCard({
@@ -26,6 +29,8 @@ export default function PromptCard({
   isPremium = false,
   isLocked = false,
   onUnlockClick,
+  onAccess,
+  isAccessed = false,
 }: PromptCardProps) {
   const [copied, setCopied] = useState(false);
 
@@ -189,12 +194,19 @@ export default function PromptCard({
     navigator.clipboard.writeText(text);
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
+
+    if (onAccess) {
+      onAccess(prompt.id);
+    }
   };
 
   const handleCardClick = () => {
     if (isLocked) {
       if (onUnlockClick) onUnlockClick();
     } else {
+      if (onAccess) {
+        onAccess(prompt.id);
+      }
       onSelect(prompt);
     }
   };
@@ -226,14 +238,37 @@ export default function PromptCard({
               <span className={`w-1.5 h-1.5 rounded-full ${cat.dot}`} />
               {cat.label}
             </span>
+            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border flex items-center gap-1 ${
+              (CATEGORY_TYPES[prompt.category] || "prompt") === "resource"
+                ? "bg-teal-50 text-teal-700 border-teal-100"
+                : "bg-indigo-50 text-indigo-700 border-indigo-100"
+            }`}>
+              {(CATEGORY_TYPES[prompt.category] || "prompt") === "resource" ? "📂 তথ্য ও লিংক" : "💬 এআই প্রম্পট"}
+            </span>
             {isPremium && (
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 border ${
                 isLocked 
                   ? "bg-amber-100 text-amber-700 border-amber-200" 
-                  : "bg-emerald-100 text-emerald-700 border-emerald-200"
+                  : isAccessed
+                    ? "bg-emerald-100 text-emerald-700 border-emerald-200"
+                    : "bg-indigo-100 text-indigo-700 border-indigo-200"
               }`}>
-                {isLocked ? <Lock className="w-2.5 h-2.5" /> : <Crown className="w-2.5 h-2.5" />}
-                {isLocked ? "প্রিমিয়াম লক" : "আনলকড"}
+                {isLocked ? (
+                  <>
+                    <Lock className="w-2.5 h-2.5" />
+                    লকড (ফ্রি লিমিট শেষ)
+                  </>
+                ) : isAccessed ? (
+                  <>
+                    <Sparkles className="w-2.5 h-2.5 text-emerald-600 animate-pulse" />
+                    ফ্রি ট্রায়াল এক্সেসড
+                  </>
+                ) : (
+                  <>
+                    <Sparkles className="w-2.5 h-2.5 text-indigo-600 animate-pulse" />
+                    ফ্রি ট্রায়াল (আনলক করুন)
+                  </>
+                )}
               </span>
             )}
           </div>
@@ -276,7 +311,7 @@ export default function PromptCard({
         {isPremium && isLocked && (
           <div className="mb-4 text-xs font-semibold text-amber-800 bg-amber-50/50 border border-amber-200/50 rounded-xl p-3 flex items-start gap-2">
             <Crown className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-            <span>McKinsey বা Alex Hormozi লেভেলের এই সিক্রেট প্রম্পটটি আনলক করতে আপগ্রেড করুন।</span>
+            <span>আপনি ইতিমধ্যেই ৫টি ফ্রি কনটেন্ট এক্সেস করেছেন। আরও দেখতে পেইড মেম্বারশিপে আপগ্রেড করুন।</span>
           </div>
         )}
 
@@ -287,6 +322,35 @@ export default function PromptCard({
             <span className="line-clamp-2 italic">{prompt.quickTipsBangla[0]}</span>
           </div>
         )}
+
+        {/* Extracted Links in Card */}
+        {(!isLocked || !isPremium) && (CATEGORY_TYPES[prompt.category] || "prompt") === "resource" && (() => {
+          const extracted = extractUrlsAndLabels(prompt.englishPrompt);
+          if (extracted.length === 0) return null;
+          return (
+            <div className="mb-4 space-y-1.5" onClick={(e) => e.stopPropagation()}>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">সরাসরি লিংকসমূহ:</span>
+              <div className="flex flex-wrap gap-1.5">
+                {extracted.slice(0, 3).map((link, idx) => (
+                  <a
+                    key={idx}
+                    href={link.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-1 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-100 rounded-lg transition-colors cursor-pointer"
+                  >
+                    <LinkIcon className="w-2.5 h-2.5" />
+                    <span className="max-w-[120px] truncate">{link.label}</span>
+                    <ExternalLink className="w-2 h-2 text-emerald-500" />
+                  </a>
+                ))}
+                {extracted.length > 3 && (
+                  <span className="text-[10px] text-slate-400 font-semibold self-center">+{extracted.length - 3}টি আরও</span>
+                )}
+              </div>
+            </div>
+          );
+        })()}
 
         {/* Action Buttons footer */}
         <div className="flex items-center justify-between pt-2 border-t border-slate-50 mt-auto">
@@ -318,7 +382,11 @@ export default function PromptCard({
           </button>
 
           <span className="flex items-center gap-1 text-xs font-semibold text-indigo-600 group-hover:translate-x-1 transition-transform">
-            {isLocked ? "আনলক করুন" : "কাস্টমাইজ ও কপি"}
+            {isLocked 
+              ? "আনলক করুন" 
+              : (CATEGORY_TYPES[prompt.category] || "prompt") === "resource"
+                ? "রিসোর্স ও লিংক" 
+                : "কাস্টমাইজ ও কপি"}
             <ArrowRight className="w-3.5 h-3.5" />
           </span>
         </div>

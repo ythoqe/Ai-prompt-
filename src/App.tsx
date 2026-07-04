@@ -11,12 +11,14 @@ import PromptModal from "./components/PromptModal";
 import CategoryFilter from "./components/CategoryFilter";
 import AddCustomPrompt from "./components/AddCustomPrompt";
 import SubscriptionModal from "./components/SubscriptionModal";
+import { CATEGORY_TYPES } from "./resourceUtils";
 import {
   fetchUserData,
   saveUserData,
   syncFavorites,
   syncSubscriptionTier,
-  syncCustomPrompts
+  syncCustomPrompts,
+  syncAccessedPromptIds
 } from "./dbService";
 import {
   Search,
@@ -52,7 +54,9 @@ export default function App() {
   const [favorites, setFavorites] = useState<number[]>([]);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [subscriptionTier, setSubscriptionTier] = useState<string>("Free");
+  const [accessedPromptIds, setAccessedPromptIds] = useState<number[]>([]);
   const [isSubscriptionOpen, setIsSubscriptionOpen] = useState(false);
+  const [itemTypeFilter, setItemTypeFilter] = useState<"all" | "prompt" | "resource">("all");
   const [dbSyncStatus, setDbSyncStatus] = useState<"connecting" | "synced" | "error">("connecting");
 
   // Initialize data on load and sync with Firestore
@@ -86,6 +90,17 @@ export default function App() {
       setSubscriptionTier(localTier);
     }
 
+    const savedAccessed = localStorage.getItem("prompt_accessed_ids");
+    let localAccessed: number[] = [];
+    if (savedAccessed) {
+      try {
+        localAccessed = JSON.parse(savedAccessed);
+        setAccessedPromptIds(localAccessed);
+      } catch (e) {
+        console.error("Failed to parse accessed IDs", e);
+      }
+    }
+
     setPrompts([...promptsData, ...localCustomItems]);
 
     // 2. Fetch and synchronize with Cloud Firestore
@@ -105,6 +120,11 @@ export default function App() {
             setSubscriptionTier(cloudData.subscriptionTier);
             localStorage.setItem("prompt_subscription_tier", cloudData.subscriptionTier);
           }
+          // Sync Accessed Prompt IDs
+          if (cloudData.accessedPromptIds) {
+            setAccessedPromptIds(cloudData.accessedPromptIds);
+            localStorage.setItem("prompt_accessed_ids", JSON.stringify(cloudData.accessedPromptIds));
+          }
           // Sync Custom Prompts
           if (cloudData.customPrompts) {
             localStorage.setItem("prompt_custom_items", JSON.stringify(cloudData.customPrompts));
@@ -117,6 +137,7 @@ export default function App() {
             subscriptionTier: localTier,
             favorites: localFavorites,
             customPrompts: localCustomItems,
+            accessedPromptIds: localAccessed,
           });
           setDbSyncStatus("synced");
         }
@@ -145,6 +166,25 @@ export default function App() {
     });
   };
 
+  // Register access of a content
+  const handleAccessPrompt = (id: number) => {
+    if (subscriptionTier === "Free" && !accessedPromptIds.includes(id)) {
+      if (accessedPromptIds.length < 5) {
+        setAccessedPromptIds((prev) => {
+          const next = [...prev, id];
+          localStorage.setItem("prompt_accessed_ids", JSON.stringify(next));
+          
+          syncAccessedPromptIds(next).then((success) => {
+            if (!success) setDbSyncStatus("error");
+            else setDbSyncStatus("synced");
+          });
+
+          return next;
+        });
+      }
+    }
+  };
+
   // Add custom prompt
   const handleAddCustomPrompt = (newPrompt: PromptItem) => {
     const updatedPrompts = [...prompts, newPrompt];
@@ -170,10 +210,12 @@ export default function App() {
 
   // Reset custom data & favorites
   const handleResetData = () => {
-    if (window.confirm("আপনি কি সমস্ত কাস্টম প্রম্পট মুছে ফেলতে এবং ফেভারিট তালিকা রিসেট করতে চান?")) {
+    if (window.confirm("আপনি কি সমস্ত কাস্টম প্রম্পট মুছে ফেলতে, ফেভারিট তালিকা এবং ফ্রি ট্রায়াল হিস্টোরি রিসেট করতে চান?")) {
       localStorage.removeItem("prompt_favorites");
       localStorage.removeItem("prompt_custom_items");
+      localStorage.removeItem("prompt_accessed_ids");
       setFavorites([]);
+      setAccessedPromptIds([]);
       setPrompts(promptsData);
       setSelectedCategory(null);
       setSearchQuery("");
@@ -183,6 +225,7 @@ export default function App() {
       saveUserData({
         favorites: [],
         customPrompts: [],
+        accessedPromptIds: [],
       }).then((success) => {
         if (!success) setDbSyncStatus("error");
         else setDbSyncStatus("synced");
@@ -226,7 +269,13 @@ export default function App() {
         return false;
       }
 
-      // 3. Search Query Filter
+      // New: 3. Item Type Filter (Prompts vs Resources)
+      const type = CATEGORY_TYPES[prompt.category] || "prompt";
+      if (itemTypeFilter !== "all" && type !== itemTypeFilter) {
+        return false;
+      }
+
+      // 4. Search Query Filter
       if (searchQuery.trim() !== "") {
         const query = searchQuery.toLowerCase();
         const matchesTitle = prompt.title.toLowerCase().includes(query);
@@ -387,6 +436,45 @@ export default function App() {
           </button>
         </div>
       </header>
+
+      {/* Metered trial limit tracking banner */}
+      {subscriptionTier === "Free" && (
+        <div className="bg-gradient-to-r from-indigo-50 via-purple-50 to-amber-50 border-b border-indigo-100 px-6 py-2.5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs shrink-0">
+          <div className="flex items-center gap-2">
+            <span className="flex h-2 w-2 relative">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-indigo-400 opacity-75"></span>
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-indigo-500"></span>
+            </span>
+            <span className="font-medium text-slate-700">
+              আপনি এখন <strong>ফ্রি মেম্বারশিপে</strong> আছেন। যেকোনো ৫টি সিক্রেট কনটেন্ট ফ্রিতে আনলক করতে পারবেন।
+            </span>
+          </div>
+          <div className="flex flex-wrap items-center gap-4 w-full sm:w-auto justify-between sm:justify-end">
+            <div className="flex items-center gap-2">
+              <span className="text-slate-500">ফ্রি ব্যবহারের লিমিট:</span>
+              <div className="bg-slate-200 rounded-full h-2 w-28 overflow-hidden inline-block relative">
+                <div 
+                  className="bg-indigo-600 h-full rounded-full transition-all duration-500" 
+                  style={{ width: `${(accessedPromptIds.length / 5) * 100}%` }}
+                />
+              </div>
+              <span className="font-bold text-slate-800 font-mono">{accessedPromptIds.length} / ৫</span>
+            </div>
+            {accessedPromptIds.length >= 5 ? (
+              <button 
+                onClick={() => setIsSubscriptionOpen(true)}
+                className="px-3 py-1 bg-amber-500 hover:bg-amber-600 text-white font-extrabold rounded text-[10px] transition-all cursor-pointer animate-pulse"
+              >
+                আনলিমিটেড আনলক করুন
+              </button>
+            ) : (
+              <span className="text-[10px] text-indigo-600 bg-indigo-100 px-1.5 py-0.5 rounded font-bold">
+                বাকি আছে {5 - accessedPromptIds.length}টি
+              </span>
+            )}
+          </div>
+        </div>
+      )}
 
       {/* Main Content Area in Geometric Balance Layout */}
       <main className="flex-1 grid grid-cols-12 gap-0">
@@ -565,6 +653,49 @@ export default function App() {
             </div>
           </div>
 
+          {/* Item Type Segment Switcher (Prevents mix-ups!) */}
+          <div className="flex border-b border-slate-200 mb-8 gap-1.5 sm:gap-6 flex-wrap">
+            <button
+              onClick={() => setItemTypeFilter("all")}
+              className={`pb-3 text-sm font-bold transition-all relative cursor-pointer px-1.5 sm:px-3 ${
+                itemTypeFilter === "all"
+                  ? "text-indigo-600 font-extrabold"
+                  : "text-slate-400 hover:text-slate-600"
+              }`}
+            >
+              <span>সব আইটেম ({prompts.length})</span>
+              {itemTypeFilter === "all" && (
+                <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600" />
+              )}
+            </button>
+            <button
+              onClick={() => setItemTypeFilter("prompt")}
+              className={`pb-3 text-sm font-bold transition-all relative cursor-pointer px-1.5 sm:px-3 flex items-center gap-1.5 ${
+                itemTypeFilter === "prompt"
+                  ? "text-indigo-600 font-extrabold"
+                  : "text-slate-400 hover:text-slate-600"
+              }`}
+            >
+              <span>💬 এআই প্রম্পট হাব ({prompts.filter(p => (CATEGORY_TYPES[p.category] || "prompt") === "prompt").length})</span>
+              {itemTypeFilter === "prompt" && (
+                <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600" />
+              )}
+            </button>
+            <button
+              onClick={() => setItemTypeFilter("resource")}
+              className={`pb-3 text-sm font-bold transition-all relative cursor-pointer px-1.5 sm:px-3 flex items-center gap-1.5 ${
+                itemTypeFilter === "resource"
+                  ? "text-indigo-600 font-extrabold"
+                  : "text-slate-400 hover:text-slate-600"
+              }`}
+            >
+              <span>📂 তথ্য ও রিসোর্স ডিরেক্টরি ({prompts.filter(p => (CATEGORY_TYPES[p.category] || "prompt") === "resource").length})</span>
+              {itemTypeFilter === "resource" && (
+                <motion.div layoutId="activeTabUnderline" className="absolute bottom-0 left-0 right-0 h-0.5 bg-indigo-600" />
+              )}
+            </button>
+          </div>
+
           {/* Prompts Dynamic Layout list */}
           <div className="space-y-10 flex-1">
             {categories
@@ -622,9 +753,11 @@ export default function App() {
                             onSelect={(p) => setSelectedPrompt(p)}
                             isFavorite={favorites.includes(prompt.id)}
                             onToggleFavorite={handleToggleFavorite}
-                            isPremium={["alex-hormozi", "market-research", "grok-hustle", "facebook-viral", "ai-tools-list"].includes(prompt.category)}
-                            isLocked={subscriptionTier === "Free" && ["alex-hormozi", "market-research", "grok-hustle", "facebook-viral", "ai-tools-list"].includes(prompt.category)}
+                            isPremium={subscriptionTier === "Free"}
+                            isLocked={subscriptionTier === "Free" && !accessedPromptIds.includes(prompt.id) && accessedPromptIds.length >= 5}
                             onUnlockClick={() => setIsSubscriptionOpen(true)}
+                            onAccess={handleAccessPrompt}
+                            isAccessed={accessedPromptIds.includes(prompt.id)}
                           />
                         </div>
                       ))}
@@ -687,6 +820,7 @@ export default function App() {
           });
         }}
         currentTier={subscriptionTier}
+        accessedCount={accessedPromptIds.length}
       />
 
       {/* Footer / Status Bar */}

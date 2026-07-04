@@ -15,6 +15,7 @@ export interface UserData {
   subscriptionTier: string;
   favorites: number[];
   customPrompts: PromptItem[];
+  accessedPromptIds?: number[];
   lastSyncedAt: string;
 }
 
@@ -85,4 +86,11 @@ export async function syncFavorites(favorites: number[]): Promise<boolean> {
  */
 export async function syncCustomPrompts(customPrompts: PromptItem[]): Promise<boolean> {
   return saveUserData({ customPrompts });
+}
+
+/**
+ * Sync the array of accessed prompt IDs
+ */
+export async function syncAccessedPromptIds(accessedPromptIds: number[]): Promise<boolean> {
+  return saveUserData({ accessedPromptIds });
 }

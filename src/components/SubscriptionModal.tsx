@@ -12,6 +12,7 @@ interface SubscriptionModalProps {
   onClose: () => void;
   onUpgradeSuccess: (tier: string) => void;
   currentTier: string;
+  accessedCount?: number;
 }
 
 export default function SubscriptionModal({
@@ -19,6 +20,7 @@ export default function SubscriptionModal({
   onClose,
   onUpgradeSuccess,
   currentTier,
+  accessedCount = 0,
 }: SubscriptionModalProps) {
   const [billingCycle, setBillingCycle] = useState<"monthly" | "yearly">("yearly");
   const [selectedPlan, setSelectedPlan] = useState<"pro" | "executive">("pro");
@@ -163,6 +165,30 @@ export default function SubscriptionModal({
             <p className="text-xs text-slate-400 leading-relaxed mb-6">
               আপনার চিন্তার গভীরতা ১০ গুণ বৃদ্ধি করুন এবং সব এক্সক্লুসিভ প্রম্পট ও কিলার বিজনেস স্ট্র্যাটেজি আনলক করুন।
             </p>
+
+            {currentTier === "Free" && (
+              <div className="mb-6 bg-slate-800/60 rounded-2xl p-4 border border-slate-700/50">
+                <div className="flex items-center justify-between text-[11px] text-slate-300 font-medium mb-1.5">
+                  <span>ফ্রি ট্রায়াল ব্যবহারের লিমিট</span>
+                  <span className="font-mono text-indigo-400 font-bold">{accessedCount} / ৫ ব্যবহৃত</span>
+                </div>
+                <div className="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden relative">
+                  <div 
+                    className="bg-indigo-50 h-full rounded-full transition-all duration-500" 
+                    style={{ width: `${(accessedCount / 5) * 100}%` }}
+                  />
+                </div>
+                {accessedCount >= 5 ? (
+                  <p className="text-[10px] text-amber-400 font-semibold mt-2">
+                    ⚠️ আপনার ৫টি ফ্রি ক্রেডিট শেষ হয়েছে। নতুন প্রম্পট ও ফিচার দেখতে আপগ্রেড করুন।
+                  </p>
+                ) : (
+                  <p className="text-[10px] text-slate-400 mt-2">
+                    আপনি আরও {5 - accessedCount}টি কিলার কনটেন্ট ফ্রিতে এক্সেস করতে পারবেন।
+                  </p>
+                )}
+              </div>
+            )}
 
             {/* List of features */}
             <div className="space-y-4">
