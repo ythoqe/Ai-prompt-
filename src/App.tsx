@@ -12,6 +12,13 @@ import CategoryFilter from "./components/CategoryFilter";
 import AddCustomPrompt from "./components/AddCustomPrompt";
 import SubscriptionModal from "./components/SubscriptionModal";
 import {
+  fetchUserData,
+  saveUserData,
+  syncFavorites,
+  syncSubscriptionTier,
+  syncCustomPrompts
+} from "./dbService";
+import {
   Search,
   Heart,
   Sparkles,
@@ -32,7 +39,8 @@ import {
   Image as ImageIcon,
   Link2,
   Crown,
-  Lock
+  Lock,
+  CloudLightning
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -45,44 +53,94 @@ export default function App() {
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
   const [subscriptionTier, setSubscriptionTier] = useState<string>("Free");
   const [isSubscriptionOpen, setIsSubscriptionOpen] = useState(false);
+  const [dbSyncStatus, setDbSyncStatus] = useState<"connecting" | "synced" | "error">("connecting");
 
-  // Initialize data on load
+  // Initialize data on load and sync with Firestore
   useEffect(() => {
-    // Load favorites
+    // 1. Load Local Storage for instant UI response
     const savedFavorites = localStorage.getItem("prompt_favorites");
+    let localFavorites: number[] = [];
     if (savedFavorites) {
       try {
-        setFavorites(JSON.parse(savedFavorites));
+        localFavorites = JSON.parse(savedFavorites);
+        setFavorites(localFavorites);
       } catch (e) {
         console.error("Failed to parse favorites", e);
       }
     }
 
-    // Load custom prompts
     const savedCustom = localStorage.getItem("prompt_custom_items");
-    let customItems: PromptItem[] = [];
+    let localCustomItems: PromptItem[] = [];
     if (savedCustom) {
       try {
-        customItems = JSON.parse(savedCustom);
+        localCustomItems = JSON.parse(savedCustom);
       } catch (e) {
         console.error("Failed to parse custom prompts", e);
       }
     }
 
-    // Load subscription tier
     const savedTier = localStorage.getItem("prompt_subscription_tier");
+    let localTier = "Free";
     if (savedTier) {
-      setSubscriptionTier(savedTier);
+      localTier = savedTier;
+      setSubscriptionTier(localTier);
     }
 
-    setPrompts([...promptsData, ...customItems]);
+    setPrompts([...promptsData, ...localCustomItems]);
+
+    // 2. Fetch and synchronize with Cloud Firestore
+    async function syncWithCloud() {
+      try {
+        setDbSyncStatus("connecting");
+        const cloudData = await fetchUserData();
+
+        if (cloudData) {
+          // Sync Favorites: Merge or prefer Cloud data
+          if (cloudData.favorites) {
+            setFavorites(cloudData.favorites);
+            localStorage.setItem("prompt_favorites", JSON.stringify(cloudData.favorites));
+          }
+          // Sync Subscription Tier
+          if (cloudData.subscriptionTier) {
+            setSubscriptionTier(cloudData.subscriptionTier);
+            localStorage.setItem("prompt_subscription_tier", cloudData.subscriptionTier);
+          }
+          // Sync Custom Prompts
+          if (cloudData.customPrompts) {
+            localStorage.setItem("prompt_custom_items", JSON.stringify(cloudData.customPrompts));
+            setPrompts([...promptsData, ...cloudData.customPrompts]);
+          }
+          setDbSyncStatus("synced");
+        } else {
+          // No cloud record yet, upload local data to provision cloud user doc
+          await saveUserData({
+            subscriptionTier: localTier,
+            favorites: localFavorites,
+            customPrompts: localCustomItems,
+          });
+          setDbSyncStatus("synced");
+        }
+      } catch (err) {
+        console.error("Failed to sync with cloud", err);
+        setDbSyncStatus("error");
+      }
+    }
+
+    syncWithCloud();
   }, []);
 
-  // Update favorites in localStorage
+  // Update favorites in localStorage & sync to Firestore
   const handleToggleFavorite = (id: number) => {
     setFavorites((prev) => {
       const next = prev.includes(id) ? prev.filter((fid) => fid !== id) : [...prev, id];
       localStorage.setItem("prompt_favorites", JSON.stringify(next));
+      
+      // Sync with Firestore asynchronously
+      syncFavorites(next).then((success) => {
+        if (!success) setDbSyncStatus("error");
+        else setDbSyncStatus("synced");
+      });
+
       return next;
     });
   };
@@ -102,6 +160,12 @@ export default function App() {
     }
     customItems.push(newPrompt);
     localStorage.setItem("prompt_custom_items", JSON.stringify(customItems));
+
+    // Sync with Firestore asynchronously
+    syncCustomPrompts(customItems).then((success) => {
+      if (!success) setDbSyncStatus("error");
+      else setDbSyncStatus("synced");
+    });
   };
 
   // Reset custom data & favorites
@@ -114,6 +178,15 @@ export default function App() {
       setSelectedCategory(null);
       setSearchQuery("");
       setShowFavoritesOnly(false);
+
+      // Sync Reset state to Firestore
+      saveUserData({
+        favorites: [],
+        customPrompts: [],
+      }).then((success) => {
+        if (!success) setDbSyncStatus("error");
+        else setDbSyncStatus("synced");
+      });
     }
   };
 
@@ -129,6 +202,12 @@ export default function App() {
           const customItems: PromptItem[] = JSON.parse(savedCustom);
           const filtered = customItems.filter((p) => p.id !== id);
           localStorage.setItem("prompt_custom_items", JSON.stringify(filtered));
+
+          // Sync filtered list to Firestore
+          syncCustomPrompts(filtered).then((success) => {
+            if (!success) setDbSyncStatus("error");
+            else setDbSyncStatus("synced");
+          });
         } catch (e) {}
       }
     }
@@ -227,8 +306,19 @@ export default function App() {
             Σ
           </div>
           <div>
-            <h1 className="text-xl font-bold tracking-tight text-slate-900">ক্রিটিক্যাল থিংকিং হাব</h1>
-            <p className="text-[10px] font-mono text-slate-400 tracking-wider">CRITICAL THINKING HUB</p>
+            <div className="flex items-center gap-2 flex-wrap sm:flex-nowrap">
+              <h1 className="text-xl font-bold tracking-tight text-slate-900">ক্রিটিক্যাল থিংকিং হাব</h1>
+              <div className={`px-1.5 py-0.5 rounded text-[8px] font-mono font-bold uppercase tracking-wider ${
+                dbSyncStatus === "synced"
+                  ? "bg-emerald-50 text-emerald-600 border border-emerald-100"
+                  : dbSyncStatus === "connecting"
+                    ? "bg-amber-50 text-amber-600 border border-amber-100 animate-pulse"
+                    : "bg-rose-50 text-rose-600 border border-rose-100"
+              }`}>
+                {dbSyncStatus === "synced" ? "Cloud Synced ✓" : dbSyncStatus === "connecting" ? "Syncing..." : "Offline"}
+              </div>
+            </div>
+            <p className="text-[10px] font-mono text-slate-400 tracking-wider">CRITICAL THINKING HUB • ythoqe@gmail.com</p>
           </div>
         </div>
 
@@ -591,6 +681,10 @@ export default function App() {
         onUpgradeSuccess={(tier) => {
           setSubscriptionTier(tier);
           localStorage.setItem("prompt_subscription_tier", tier);
+          syncSubscriptionTier(tier).then((success) => {
+            if (!success) setDbSyncStatus("error");
+            else setDbSyncStatus("synced");
+          });
         }}
         currentTier={subscriptionTier}
       />

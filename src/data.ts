@@ -2989,5 +2989,151 @@ export const promptsData: PromptItem[] = [
     quickTipsBangla: [
       "প্রি-লঞ্চ হাইপ তৈরি করা ও প্রথম ৩ দিনে ফ্রি রিভিউ কপি গিভ-অ্যাওয়ে করা অর্গানিক কাস্টমার টানার বিশ্বস্ত টেকনিক।"
     ]
+  },
+  {
+    id: 121,
+    title: "Viral Reels Hook & Loop Creator (ফেসবুক রিলস ৩-সেকেন্ড রিটেনশন হ্যাক)",
+    shortTitleBangla: "রিলস হুক ও লুপ রিটেনশন হ্যাক",
+    shortTitleEnglish: "Reels Hook & Retention Hack",
+    description: "ফেসবুক রিলস বা শর্টসের রিটেনশন বাড়াতে প্রথম ৩ সেকেন্ডের জন্য অত্যন্ত আকর্ষণীয় হুক এবং শেষে আনলিমিটেড লুপ তৈরির জাদুকরী এআই স্ক্রিপ্ট।",
+    category: "facebook-viral",
+    englishPrompt: "Act as a viral video producer. Create 5 different retention hooks and a seamless looping video script template for a Facebook Reel about '[Reel Topic]'. Each hook must target [Target Audience] and compel them to click 'See more' or keep watching. The script must end in a way that seamlessly loops back to the beginning hook for maximum loop retention.",
+    placeholders: [
+      {
+        key: "[Reel Topic]",
+        labelBangla: "রিলসের বিষয়বস্তু লিখুন",
+        labelEnglish: "Reel Topic",
+        placeholderText: "যেমন: 3 secret features in Google Gemini that feel illegal to know",
+        defaultValue: "3 secret features in Google Gemini that feel illegal to know"
+      },
+      {
+        key: "[Target Audience]",
+        labelBangla: "রিলসের টার্গেট অডিয়েন্স লিখুন",
+        labelEnglish: "Target Audience",
+        placeholderText: "যেমন: busy college students, tech enthusiasts, freelancers",
+        defaultValue: "tech enthusiasts"
+      }
+    ],
+    quickTipsBangla: [
+      "রিলসে 'See more' বা কমেন্টে রি-অ্যাক্ট বাড়ানোর জন্য লুপ স্ট্র্যাটেজি অবিশ্বাস্য কাজ করে।",
+      "ভিডিও এডিটিং সফটওয়্যারে প্রথম ও শেষ ফ্রেম এক রেখে কাটলে লুপটি মসৃণ হবে।"
+    ]
+  },
+  {
+    id: 122,
+    title: "Viral Storytelling Post Generator (পেজ রিচ বাড়াতে ইমোショナル স্টোরিটেলিং)",
+    shortTitleBangla: "ফেসবুক ইমোショナル স্টোরি পোস্ট",
+    shortTitleEnglish: "Viral Storytelling Post Creator",
+    description: "অ্যালগরিদমের রিচ বাড়ানোর জন্য কাস্টমাইজড ইমোショナル স্টোরিটেলিং ফ্রেমওয়ার্ক ব্যবহার করে হাই-এনগেজমেন্ট পোস্ট জেনারেটর।",
+    category: "facebook-viral",
+    englishPrompt: "Write a highly engaging, viral-style Facebook post using emotional storytelling around '[My Topic or Event]'. Target [Target Audience]. The post must start with a shocking or relatable headline, build tension through short paragraphs, share a vulnerable realization, and end with a conversational question to boost the comment section.",
+    placeholders: [
+      {
+        key: "[My Topic or Event]",
+        labelBangla: "আপনার গল্প বা ঘটনাটি লিখুন",
+        labelEnglish: "Your Story Niche",
+        placeholderText: "যেমন: failing my first university exam but graduating as a top coder",
+        defaultValue: "failing my first university exam but graduating as a top coder"
+      },
+      {
+        key: "[Target Audience]",
+        labelBangla: "আপনার পেজের টার্গেট অডিয়েন্স কারা?",
+        labelEnglish: "Target Audience",
+        placeholderText: "যেমন: young dreamers, students, or entrepreneurs",
+        defaultValue: "young dreamers"
+      }
+    ],
+    quickTipsBangla: [
+      "ফেসবুকে মানুষ তথ্যের চেয়ে আবেগ ও সম্পর্কের গল্পের সাথে বেশি কানেক্ট করে।",
+      "পোস্ট পাবলিশ করার পর কমেন্ট বক্সে নিজে গিয়ে প্রথম কয়েকটি উত্তরের রিপ্লাই করুন রিচ বুস্ট হবে।"
+    ]
+  },
+  {
+    id: 123,
+    title: "Hormozi $100M Grand Slam Offer Architect (অপ্রতিরোধ্য কিলার সেলস অফার মেকার)",
+    shortTitleBangla: "গ্র্যান্ড স্ল্যাম অফার জেনারেটর",
+    shortTitleEnglish: "Grand Slam Offer Creator",
+    description: "Alex Hormozi এর $100M Offers বইয়ের ফ্রেমওয়ার্ক অনুসরণ করে আপনার যেকোনো সাধারণ প্রোডাক্টের জন্য একটি অপ্রতিরোধ্য অফার তৈরি করুন।",
+    category: "alex-hormozi",
+    englishPrompt: "Act as Alex Hormozi. Take my basic product: [Product Name & Service] and architect a $100M Grand Slam Offer. Build out: 1. The Dream Outcome, 2. The Obstacles & Solutions Matrix, 3. The Value Stack (what bonuses to add), 4. The Urgency & Scarcity boosters, and 5. A risk-reversal guarantee that makes it impossible for customers to say no.",
+    placeholders: [
+      {
+        key: "[Product Name & Service]",
+        labelBangla: "আপনার প্রোডাক্ট বা সার্ভিসের বিবরণ",
+        labelEnglish: "Product/Service Details",
+        placeholderText: "যেমন: weight loss coaching, or web development services for small businesses",
+        defaultValue: "web development services for small businesses"
+      }
+    ],
+    quickTipsBangla: [
+      "গ্র্যান্ড স্ল্যাম অফারের মূল লক্ষ্য হলো আপনার সার্ভিসটিকে অনন্য করে তোলা যেন কাস্টমার মূল্যের সাথে তুলনা করতে না পারে।",
+      "সবচেয়ে বড় বাধাগুলো চিহ্নিত করে সেগুলোকে বোনাস হিসেবে সমাধান করুন।"
+    ]
+  },
+  {
+    id: 124,
+    title: "Hormozi Value Equation Maximizer (অফারের পারসিভড ভ্যালু বৃদ্ধির সমীকরণ)",
+    shortTitleBangla: "ভ্যালু ইকুয়েশন ম্যাক্সিমাইজার",
+    shortTitleEnglish: "Hormozi Value Equation Builder",
+    description: "আপনার অফারের ভ্যালু ইকুয়েশনের লজিক্যাল সমীকরণ ব্যবহার করে কাস্টমারের চোখ ফাঁকি দিয়ে পণ্যের দাম ৪ গুণ বাড়ানোর টেকনিক।",
+    category: "alex-hormozi",
+    englishPrompt: "Analyze my offer '[My Offer Name]' using Alex Hormozi's Value Equation: (Dream Outcome * Perceived Likelihood of Achievement) / (Time Delay * Effort & Sacrifice). Show me 3 highly specific ways to maximize the top factors (Dream & Likelihood) and 3 ways to drastically minimize the bottom factors (Time & Effort) to make my offer feel incredibly valuable.",
+    placeholders: [
+      {
+        key: "[My Offer Name]",
+        labelBangla: "আপনার বর্তমান অফারের নাম লিখুন",
+        labelEnglish: "Your Current Offer Name",
+        placeholderText: "যেমন: 3-month coding boot-camp, or organic skincare kit",
+        defaultValue: "3-month coding boot-camp"
+      }
+    ],
+    quickTipsBangla: [
+      "কাস্টমার সবসময় কম সময়ে ও কম পরিশ্রমে নিজের কাঙ্ক্ষিত লক্ষ্যে পৌঁছাতে চায়।",
+      "সাফল্যের সম্ভাবনা বাড়ানোর জন্য প্রশংসাপত্র বা কেস স্টাডি যুক্ত করুন।"
+    ]
+  },
+  {
+    id: 125,
+    title: "Directory of 20+ Extremely Useful Free AI Websites (২০+ জাদুকরী ফ্রি এআই টুল কালেকশন)",
+    shortTitleBangla: "২০+ অত্যন্ত কাজের ফ্রি এআই ওয়েবসাইট",
+    shortTitleEnglish: "20+ Essential Free AI Tools List",
+    description: "গান তৈরি, ইমেজ ও ভিডিও এডিট, নোট মেকিং, এবং ৩D মডেলিংয়ের সেরা সেরা ২০+ ফ্রি ওয়েবসাইট ও ডিরেক্টরি।",
+    category: "ai-tools-list",
+    englishPrompt: "Act as an AI resource curator. Compile a highly organized directory of 20+ extremely useful, modern, free AI websites across these categories: 1. Music and Audio generation (Suno, Udio, etc.), 2. Image, Vector & Art Editing (Photoroom, Microsoft Designer, Vectorizer.ai), 3. Productivity & Smart Notes (NotebookLM, Taskade, Notion Free), 4. AI Video and Animation creators (Luma Dream Machine, Kling AI, Pika), and 5. UI/UX design & Prototyping (v0.dev, Relume). Provide a brief description of what makes each site unique and how to use them for [My Goal].",
+    placeholders: [
+      {
+        key: "[My Goal]",
+        labelBangla: "আপনার প্রধান উদ্দেশ্য বা প্রজেক্টটি লিখুন",
+        labelEnglish: "Your Main Project Goal",
+        placeholderText: "যেমন: launching an independent clothing brand with zero initial budget",
+        defaultValue: "launching an independent clothing brand with zero initial budget"
+      }
+    ],
+    quickTipsBangla: [
+      "সব এআই পেইড নয়, v0 বা NotebookLM এর মতো টুলস ফ্রিতেই অসাধারণ প্রোডাক্টিভিটি দেয়।",
+      "এই ওয়েবসাইটগুলোর ডিরেক্টরি বুকমার্ক করে রাখুন।"
+    ]
+  },
+  {
+    id: 126,
+    title: "AI Music & SFX Creation Guide (ফ্রিতে হাই-কোয়ালিটি ব্যাকগ্রাউন্ড মিউজিক ও সাউন্ড ইফেক্ট)",
+    shortTitleBangla: "এআই মিউজিক ও সাউন্ড ইফেক্ট মেকার",
+    shortTitleEnglish: "AI Music & Audio Creation Guide",
+    description: "কোনো কপিরাইট ঝামেলা ছাড়াই সুনো বা উডিও এআই দিয়ে নিজের ভিডিওর জন্য প্রফেশনাল ব্যাকগ্রাউন্ড মিউজিক তৈরির ট্রিক।",
+    category: "ai-tools-list",
+    englishPrompt: "Explain how to utilize Suno.com and Udio.com to generate high-quality, royalty-free background music and sound effects (SFX) for my video content about [Video Niche]. Provide 5 precise prompt styles (including genres, instruments, and mood pacing) to get the best instrumental tracks.",
+    placeholders: [
+      {
+        key: "[Video Niche]",
+        labelBangla: "আপনার ভিডিও বা কন্টেন্টের ধরণ লিখুন",
+        labelEnglish: "Video Content Niche",
+        placeholderText: "যেমন: cinematic travel vlogs, or futuristic tech reviews",
+        defaultValue: "cinematic travel vlogs"
+      }
+    ],
+    quickTipsBangla: [
+      "এআই দিয়ে মিউজিক তৈরির সময় জেনরা (যেমন: Lofi, Synthwave, Cinematic) উল্লেখ করা বাধ্যতামূলক।",
+      "লাইসেন্স ও ব্যবহারের নিয়মগুলো ক্লিয়ার রাখুন।"
+    ]
   }
 ];

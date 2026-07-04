@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "User subscription preferences, favorites list, and custom prompts.",
+      "type": "object",
+      "properties": {
+        "subscriptionTier": {
+          "type": "string",
+          "description": "The user's premium tier state (Free, Pro Plan, or Executive Plan)."
+        },
+        "favorites": {
+          "type": "array",
+          "description": "List of favorite prompt IDs selected by the user."
+        },
+        "customPrompts": {
+          "type": "array",
+          "description": "List of custom prompts added by the user."
+        },
+        "lastSyncedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO 8601 string of the last cloud synchronization timestamp."
+        }
+      },
+      "required": [
+        "subscriptionTier",
+        "favorites",
+        "customPrompts",
+        "lastSyncedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "User",
+      "description": "Document for storing personalized user settings, prompt favorites, and custom created prompts."
+    }
+  }
+}
