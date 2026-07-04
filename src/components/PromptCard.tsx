@@ -1,0 +1,237 @@
+/**
+ * @license
+ * SPDX-License-Identifier: Apache-2.0
+ */
+
+import React, { useState } from "react";
+import { PromptItem } from "../types";
+import { Copy, Check, Heart, ArrowRight, HelpCircle, Sparkles } from "lucide-react";
+import { motion } from "motion/react";
+
+interface PromptCardProps {
+  prompt: PromptItem;
+  onSelect: (prompt: PromptItem) => void;
+  isFavorite: boolean;
+  onToggleFavorite: (id: number) => void;
+}
+
+export default function PromptCard({
+  prompt,
+  onSelect,
+  isFavorite,
+  onToggleFavorite,
+}: PromptCardProps) {
+  const [copied, setCopied] = useState(false);
+
+  const getCategoryStyles = (category: string) => {
+    switch (category) {
+      case "fundamental-logic":
+        return {
+          bg: "bg-blue-50 text-blue-700 border-blue-100",
+          dot: "bg-blue-500",
+          label: "১. যুক্তি ও বিশ্লেষণ",
+        };
+      case "decision-risk":
+        return {
+          bg: "bg-rose-50 text-rose-700 border-rose-100",
+          dot: "bg-rose-500",
+          label: "২. সিদ্ধান্ত ও ঝুঁকি",
+        };
+      case "problem-innovation":
+        return {
+          bg: "bg-indigo-50 text-indigo-700 border-indigo-100",
+          dot: "bg-indigo-500",
+          label: "৩. সমস্যা ও উদ্ভাবন",
+        };
+      case "debate-perspectives":
+        return {
+          bg: "bg-amber-50 text-amber-700 border-amber-100",
+          dot: "bg-amber-500",
+          label: "৪. বিকল্প দৃষ্টিকোণ",
+        };
+      case "critical-life":
+        return {
+          bg: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-100",
+          dot: "bg-fuchsia-500",
+          label: "৫. লাইফ প্রম্পট",
+        };
+      case "english-learning":
+        return {
+          bg: "bg-sky-50 text-sky-700 border-sky-100",
+          dot: "bg-sky-500",
+          label: "৬. ইংরেজি শিক্ষা",
+        };
+      case "excel-mastery":
+        return {
+          bg: "bg-emerald-50 text-emerald-700 border-emerald-100",
+          dot: "bg-emerald-500",
+          label: "৭. Excel মাস্টারি",
+        };
+      case "home-income":
+        return {
+          bg: "bg-violet-50 text-violet-700 border-violet-100",
+          dot: "bg-violet-500",
+          label: "৮. ঘরে বসে আয়",
+        };
+      case "marketing-seo":
+        return {
+          bg: "bg-pink-50 text-pink-700 border-pink-100",
+          dot: "bg-pink-500",
+          label: "৯. মার্কেটিং ও এসইও",
+        };
+      case "tools-resume":
+        return {
+          bg: "bg-orange-50 text-orange-700 border-orange-100",
+          dot: "bg-orange-500",
+          label: "১০. সিভি ও টুলস",
+        };
+      case "text-optimization":
+        return {
+          bg: "bg-teal-50 text-teal-700 border-teal-100",
+          dot: "bg-teal-500",
+          label: "১১. টেক্সট অপটিমাইজেশন",
+        };
+      case "canva-digital-products":
+        return {
+          bg: "bg-purple-50 text-purple-700 border-purple-100",
+          dot: "bg-purple-500",
+          label: "১২. ক্যানভা ও ডিজিটাল প্রোডাক্ট",
+        };
+      case "image-generation":
+        return {
+          bg: "bg-amber-50 text-amber-700 border-amber-100",
+          dot: "bg-amber-500",
+          label: "১৩. ইমেজ এডিটিং ও আর্ট",
+        };
+      case "social-media-growth":
+        return {
+          bg: "bg-rose-50 text-rose-700 border-rose-100",
+          dot: "bg-rose-500",
+          label: "১৪. সোশ্যাল মিডিয়া গ্রোথ",
+        };
+      case "free-resources":
+        return {
+          bg: "bg-blue-50 text-blue-700 border-blue-100",
+          dot: "bg-blue-500",
+          label: "১৫. ফ্রি ড্রাইভ রিসোর্স",
+        };
+      default:
+        return {
+          bg: "bg-slate-50 text-slate-700 border-slate-100",
+          dot: "bg-slate-500",
+          label: "অন্যান্য",
+        };
+    }
+  };
+
+  const cat = getCategoryStyles(prompt.category);
+
+  const handleCopyDefault = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    let text = prompt.englishPrompt;
+    // Replace placeholders with their default values for a quick copy
+    prompt.placeholders.forEach((p) => {
+      text = text.replace(p.key, p.defaultValue);
+    });
+
+    navigator.clipboard.writeText(text);
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  };
+
+  return (
+    <motion.div
+      layout
+      id={`prompt-card-${prompt.id}`}
+      initial={{ opacity: 0, y: 15 }}
+      animate={{ opacity: 1, y: 0 }}
+      exit={{ opacity: 0, scale: 0.95 }}
+      whileHover={{ y: -4 }}
+      transition={{ duration: 0.3 }}
+      className="bg-white rounded-2xl border border-slate-100 p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer"
+      onClick={() => onSelect(prompt)}
+    >
+      <div>
+        {/* Header (ID and Category) */}
+        <div className="flex items-center justify-between mb-4">
+          <div className="flex items-center gap-2">
+            <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-slate-50 border border-slate-100 text-xs font-mono font-bold text-slate-500">
+              {prompt.id}
+            </span>
+            <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium border flex items-center gap-1.5 ${cat.bg}`}>
+              <span className={`w-1.5 h-1.5 rounded-full ${cat.dot}`} />
+              {cat.label}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-1.5">
+            <button
+              onClick={(e) => {
+                e.stopPropagation();
+                onToggleFavorite(prompt.id);
+              }}
+              className={`p-2 rounded-lg transition-colors duration-200 ${
+                isFavorite
+                  ? "bg-rose-50 text-rose-500 hover:bg-rose-100"
+                  : "bg-slate-50 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
+              }`}
+              title={isFavorite ? "ফেভারিট থেকে সরান" : "ফেভারিট হিসেবে সংরক্ষণ করুন"}
+            >
+              <Heart className={`w-4 h-4 ${isFavorite ? "fill-rose-500" : ""}`} />
+            </button>
+          </div>
+        </div>
+
+        {/* Title */}
+        <h3 className="text-lg font-bold text-slate-800 leading-snug group-hover:text-indigo-600 transition-colors mb-2">
+          {prompt.title}
+        </h3>
+
+        {/* Description */}
+        <p className="text-sm text-slate-500 leading-relaxed mb-4 line-clamp-3">
+          {prompt.description}
+        </p>
+      </div>
+
+      <div>
+        {/* Quick Tips Badge */}
+        {prompt.quickTipsBangla && prompt.quickTipsBangla.length > 0 && (
+          <div className="bg-slate-50/50 rounded-xl p-3 border border-slate-100/50 mb-4 text-xs text-slate-500 flex items-start gap-2">
+            <HelpCircle className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
+            <span className="line-clamp-2 italic">{prompt.quickTipsBangla[0]}</span>
+          </div>
+        )}
+
+        {/* Action Buttons footer */}
+        <div className="flex items-center justify-between pt-2 border-t border-slate-50 mt-auto">
+          <button
+            onClick={handleCopyDefault}
+            className={`flex items-center gap-1.5 text-xs font-medium px-3 py-1.5 rounded-lg transition-all ${
+              copied
+                ? "bg-emerald-50 text-emerald-600 border border-emerald-100"
+                : "bg-slate-50 text-slate-600 border border-slate-100 hover:bg-slate-100"
+            }`}
+            title="ডিফল্ট ভ্যালুসহ প্রম্পট কপি করুন"
+          >
+            {copied ? (
+              <>
+                <Check className="w-3.5 h-3.5" />
+                কপি হয়েছে!
+              </>
+            ) : (
+              <>
+                <Copy className="w-3.5 h-3.5" />
+                কুইক কপি
+              </>
+            )}
+          </button>
+
+          <span className="flex items-center gap-1 text-xs font-semibold text-indigo-600 group-hover:translate-x-1 transition-transform">
+            কাস্টমাইজ ও কপি
+            <ArrowRight className="w-3.5 h-3.5" />
+          </span>
+        </div>
+      </div>
+    </motion.div>
+  );
+}

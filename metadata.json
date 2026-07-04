@@ -1,0 +1,6 @@
+{
+  "name": "Critical Thinking Prompt Organizer",
+  "description": "একটি সুসংগঠিত এবং ইন্টারেক্টিভ প্ল্যাটফর্ম যা সাধারণ চ্যাটজিপিটি বা জেমিনি-কে একটি দক্ষ লাইফ স্ট্র্যাটেজিস্ট, ইংরেজি টিউটর, এক্সেল এক্সপার্ট, ইমেজ এডিটর, McKinsey মার্কেট রিসার্চার, Alex Hormozi কিলার অফার ও ফেসবুক ভাইরাল গাইডসহ ১৩৫টি অত্যন্ত শক্তিশালী প্রম্পট অফার করে।",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
