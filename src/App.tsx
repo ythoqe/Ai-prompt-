@@ -10,6 +10,7 @@ import PromptCard from "./components/PromptCard";
 import PromptModal from "./components/PromptModal";
 import CategoryFilter from "./components/CategoryFilter";
 import AddCustomPrompt from "./components/AddCustomPrompt";
+import SubscriptionModal from "./components/SubscriptionModal";
 import {
   Search,
   Heart,
@@ -29,7 +30,9 @@ import {
   FileText,
   Palette,
   Image as ImageIcon,
-  Link2
+  Link2,
+  Crown,
+  Lock
 } from "lucide-react";
 import { motion, AnimatePresence } from "motion/react";
 
@@ -40,6 +43,8 @@ export default function App() {
   const [selectedPrompt, setSelectedPrompt] = useState<PromptItem | null>(null);
   const [favorites, setFavorites] = useState<number[]>([]);
   const [showFavoritesOnly, setShowFavoritesOnly] = useState(false);
+  const [subscriptionTier, setSubscriptionTier] = useState<string>("Free");
+  const [isSubscriptionOpen, setIsSubscriptionOpen] = useState(false);
 
   // Initialize data on load
   useEffect(() => {
@@ -62,6 +67,12 @@ export default function App() {
       } catch (e) {
         console.error("Failed to parse custom prompts", e);
       }
+    }
+
+    // Load subscription tier
+    const savedTier = localStorage.getItem("prompt_subscription_tier");
+    if (savedTier) {
+      setSubscriptionTier(savedTier);
     }
 
     setPrompts([...promptsData, ...customItems]);
@@ -251,14 +262,40 @@ export default function App() {
           <span className="hidden sm:inline text-slate-400 font-mono text-xs">AI COGNITIVE FRAMEWORK</span>
         </div>
 
-        {/* Action Button */}
-        <button
-          onClick={handleResetData}
-          className="px-4 py-2 bg-slate-900 hover:bg-slate-800 text-white rounded-md text-xs font-semibold tracking-wider transition-all cursor-pointer shadow-xs active:scale-95"
-          title="সমস্ত কাস্টম ডেটা ও ফেভারিট তালিকা রিসেট করুন"
-        >
-          রিসেট করুন
-        </button>
+        {/* Action Buttons */}
+        <div className="flex items-center gap-2 shrink-0">
+          {/* Subscription Button */}
+          {subscriptionTier === "Free" ? (
+            <button
+              onClick={() => setIsSubscriptionOpen(true)}
+              className="px-4 py-2 bg-gradient-to-r from-amber-500 to-indigo-600 hover:from-amber-600 hover:to-indigo-700 text-white rounded-md text-xs font-bold tracking-wider transition-all flex items-center gap-1.5 shadow-md shadow-indigo-600/10 active:scale-95 cursor-pointer"
+            >
+              <Crown className="w-3.5 h-3.5 text-amber-200 animate-pulse" />
+              আপগ্রেড করুন
+            </button>
+          ) : (
+            <button
+              onClick={() => setIsSubscriptionOpen(true)}
+              className={`px-4 py-2 rounded-md text-xs font-extrabold tracking-wider transition-all flex items-center gap-1.5 cursor-pointer text-white shadow-xs ${
+                subscriptionTier === "Executive Plan"
+                  ? "bg-gradient-to-r from-fuchsia-600 to-indigo-600 hover:brightness-110"
+                  : "bg-gradient-to-r from-amber-500 to-rose-500 hover:brightness-110"
+              }`}
+              title="মেম্বারশিপ সেটিংস পরিবর্তন করুন"
+            >
+              <Crown className="w-3.5 h-3.5 text-yellow-200 animate-bounce" />
+              {subscriptionTier === "Executive Plan" ? "EXECUTIVE VIP" : "PRO MEMBER"}
+            </button>
+          )}
+
+          <button
+            onClick={handleResetData}
+            className="px-4 py-2 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-md text-xs font-semibold tracking-wider transition-all cursor-pointer shadow-xs active:scale-95"
+            title="সমস্ত কাস্টম ডেটা ও ফেভারিট তালিকা রিসেট করুন"
+          >
+            রিসেট করুন
+          </button>
+        </div>
       </header>
 
       {/* Main Content Area in Geometric Balance Layout */}
@@ -331,6 +368,48 @@ export default function App() {
                 <p className="text-xs text-slate-400 italic">কোনো সংরক্ষিত প্রম্পট নেই। প্রম্পট কার্ডের হার্ট আইকনে ক্লিক করে সংরক্ষণ করুন।</p>
               )}
             </div>
+          </div>
+
+          {/* Subscription Panel */}
+          <div className={`p-4 rounded-xl border space-y-3 transition-all ${
+            subscriptionTier === "Free"
+              ? "bg-amber-50/40 border-amber-100"
+              : subscriptionTier === "Executive Plan"
+                ? "bg-indigo-50/40 border-indigo-100"
+                : "bg-emerald-50/40 border-emerald-100"
+          }`}>
+            <h3 className="text-xs font-bold text-slate-850 flex items-center gap-1.5">
+              <Crown className={`w-4 h-4 ${subscriptionTier === "Free" ? "text-amber-500" : "text-indigo-600 animate-pulse"}`} />
+              মেম্বারশিপ: <span className="font-extrabold uppercase font-mono text-[11px] text-indigo-700">
+                {subscriptionTier === "Free" ? "ফ্রি ট্রায়াল" : subscriptionTier === "Executive Plan" ? "EXECUTIVE VIP" : "PRO"}
+              </span>
+            </h3>
+            
+            {subscriptionTier === "Free" ? (
+              <div className="space-y-2">
+                <p className="text-[11px] text-slate-500 leading-normal">
+                  আপনার মেম্বারশিপটি বর্তমানে ফ্রি ট্রায়ালে আছে। McKinsey মার্কেট রিসার্চ ও Alex Hormozi অফার প্রম্পটগুলো আনলক করুন।
+                </p>
+                <button
+                  onClick={() => setIsSubscriptionOpen(true)}
+                  className="w-full py-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-xs font-bold transition-all shadow-xs active:scale-[0.98] text-center block cursor-pointer"
+                >
+                  প্রো মেম্বারশিপ নিন ⚡
+                </button>
+              </div>
+            ) : (
+              <div className="space-y-2">
+                <p className="text-[11px] text-emerald-700 leading-normal flex items-center gap-1 font-semibold">
+                  <span>✓</span> ১৩৫টি সুপার কগনিটিভ প্রম্পট সম্পূর্ণ আনলকড!
+                </p>
+                <button
+                  onClick={() => setIsSubscriptionOpen(true)}
+                  className="w-full py-1.5 bg-white border border-slate-200 hover:border-indigo-200 text-slate-700 hover:text-indigo-600 rounded-lg text-[11px] font-bold transition-all text-center block cursor-pointer"
+                >
+                  পদ্ধতি পরিবর্তন / ক্যানসেল
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Quick usage info block */}
@@ -453,6 +532,9 @@ export default function App() {
                             onSelect={(p) => setSelectedPrompt(p)}
                             isFavorite={favorites.includes(prompt.id)}
                             onToggleFavorite={handleToggleFavorite}
+                            isPremium={["alex-hormozi", "market-research", "grok-hustle", "facebook-viral", "ai-tools-list"].includes(prompt.category)}
+                            isLocked={subscriptionTier === "Free" && ["alex-hormozi", "market-research", "grok-hustle", "facebook-viral", "ai-tools-list"].includes(prompt.category)}
+                            onUnlockClick={() => setIsSubscriptionOpen(true)}
                           />
                         </div>
                       ))}
@@ -500,6 +582,17 @@ export default function App() {
         onClose={() => setSelectedPrompt(null)}
         onToggleFavorite={handleToggleFavorite}
         isFavorite={selectedPrompt ? favorites.includes(selectedPrompt.id) : false}
+      />
+
+      {/* Subscription Checkout Portal Modal */}
+      <SubscriptionModal
+        isOpen={isSubscriptionOpen}
+        onClose={() => setIsSubscriptionOpen(false)}
+        onUpgradeSuccess={(tier) => {
+          setSubscriptionTier(tier);
+          localStorage.setItem("prompt_subscription_tier", tier);
+        }}
+        currentTier={subscriptionTier}
       />
 
       {/* Footer / Status Bar */}

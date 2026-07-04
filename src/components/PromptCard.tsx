@@ -5,7 +5,7 @@
 
 import React, { useState } from "react";
 import { PromptItem } from "../types";
-import { Copy, Check, Heart, ArrowRight, HelpCircle, Sparkles } from "lucide-react";
+import { Copy, Check, Heart, ArrowRight, HelpCircle, Sparkles, Lock, Crown } from "lucide-react";
 import { motion } from "motion/react";
 
 interface PromptCardProps {
@@ -13,6 +13,9 @@ interface PromptCardProps {
   onSelect: (prompt: PromptItem) => void;
   isFavorite: boolean;
   onToggleFavorite: (id: number) => void;
+  isPremium?: boolean;
+  isLocked?: boolean;
+  onUnlockClick?: () => void;
 }
 
 export default function PromptCard({
@@ -20,6 +23,9 @@ export default function PromptCard({
   onSelect,
   isFavorite,
   onToggleFavorite,
+  isPremium = false,
+  isLocked = false,
+  onUnlockClick,
 }: PromptCardProps) {
   const [copied, setCopied] = useState(false);
 
@@ -115,6 +121,36 @@ export default function PromptCard({
           dot: "bg-blue-500",
           label: "১৫. ফ্রি ড্রাইভ রিসোর্স",
         };
+      case "market-research":
+        return {
+          bg: "bg-indigo-50 text-indigo-700 border-indigo-100",
+          dot: "bg-indigo-500",
+          label: "১৬. McKinsey মার্কেট রিসার্চ",
+        };
+      case "grok-hustle":
+        return {
+          bg: "bg-amber-50 text-amber-700 border-amber-100",
+          dot: "bg-amber-500",
+          label: "১৭. Grok সাইড হাসেল",
+        };
+      case "facebook-viral":
+        return {
+          bg: "bg-violet-50 text-violet-700 border-violet-100",
+          dot: "bg-violet-500",
+          label: "১৮. ফেসবুক ভাইরাল পেজ",
+        };
+      case "alex-hormozi":
+        return {
+          bg: "bg-rose-50 text-rose-700 border-rose-100",
+          dot: "bg-rose-500",
+          label: "১৯. Alex Hormozi অফার",
+        };
+      case "ai-tools-list":
+        return {
+          bg: "bg-teal-50 text-teal-700 border-teal-100",
+          dot: "bg-teal-500",
+          label: "২০. কাজের এআই ওয়েবসাইট",
+        };
       default:
         return {
           bg: "bg-slate-50 text-slate-700 border-slate-100",
@@ -128,6 +164,10 @@ export default function PromptCard({
 
   const handleCopyDefault = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (isLocked) {
+      if (onUnlockClick) onUnlockClick();
+      return;
+    }
     let text = prompt.englishPrompt;
     // Replace placeholders with their default values for a quick copy
     prompt.placeholders.forEach((p) => {
@@ -139,6 +179,14 @@ export default function PromptCard({
     setTimeout(() => setCopied(false), 2000);
   };
 
+  const handleCardClick = () => {
+    if (isLocked) {
+      if (onUnlockClick) onUnlockClick();
+    } else {
+      onSelect(prompt);
+    }
+  };
+
   return (
     <motion.div
       layout
@@ -148,27 +196,45 @@ export default function PromptCard({
       exit={{ opacity: 0, scale: 0.95 }}
       whileHover={{ y: -4 }}
       transition={{ duration: 0.3 }}
-      className="bg-white rounded-2xl border border-slate-100 p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer"
-      onClick={() => onSelect(prompt)}
+      className={`bg-white rounded-2xl border p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer ${
+        isLocked 
+          ? "border-amber-200 bg-gradient-to-b from-amber-50/10 to-transparent hover:border-amber-400" 
+          : "border-slate-100"
+      }`}
+      onClick={handleCardClick}
     >
       <div>
         {/* Header (ID and Category) */}
         <div className="flex items-center justify-between mb-4">
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 flex-wrap">
             <span className="flex items-center justify-center w-7 h-7 rounded-lg bg-slate-50 border border-slate-100 text-xs font-mono font-bold text-slate-500">
               {prompt.id}
             </span>
-            <span className={`px-2.5 py-0.5 rounded-full text-xs font-medium border flex items-center gap-1.5 ${cat.bg}`}>
+            <span className={`px-2.5 py-0.5 rounded-full text-[11px] font-medium border flex items-center gap-1.5 ${cat.bg}`}>
               <span className={`w-1.5 h-1.5 rounded-full ${cat.dot}`} />
               {cat.label}
             </span>
+            {isPremium && (
+              <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 border ${
+                isLocked 
+                  ? "bg-amber-100 text-amber-700 border-amber-200" 
+                  : "bg-emerald-100 text-emerald-700 border-emerald-200"
+              }`}>
+                {isLocked ? <Lock className="w-2.5 h-2.5" /> : <Crown className="w-2.5 h-2.5" />}
+                {isLocked ? "প্রিমিয়াম লক" : "আনলকড"}
+              </span>
+            )}
           </div>
 
           <div className="flex items-center gap-1.5">
             <button
               onClick={(e) => {
                 e.stopPropagation();
-                onToggleFavorite(prompt.id);
+                if (isLocked) {
+                  if (onUnlockClick) onUnlockClick();
+                } else {
+                  onToggleFavorite(prompt.id);
+                }
               }}
               className={`p-2 rounded-lg transition-colors duration-200 ${
                 isFavorite
@@ -194,8 +260,16 @@ export default function PromptCard({
       </div>
 
       <div>
+        {/* Premium lock info block */}
+        {isPremium && isLocked && (
+          <div className="mb-4 text-xs font-semibold text-amber-800 bg-amber-50/50 border border-amber-200/50 rounded-xl p-3 flex items-start gap-2">
+            <Crown className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+            <span>McKinsey বা Alex Hormozi লেভেলের এই সিক্রেট প্রম্পটটি আনলক করতে আপগ্রেড করুন।</span>
+          </div>
+        )}
+
         {/* Quick Tips Badge */}
-        {prompt.quickTipsBangla && prompt.quickTipsBangla.length > 0 && (
+        {(!isLocked || !isPremium) && prompt.quickTipsBangla && prompt.quickTipsBangla.length > 0 && (
           <div className="bg-slate-50/50 rounded-xl p-3 border border-slate-100/50 mb-4 text-xs text-slate-500 flex items-start gap-2">
             <HelpCircle className="w-3.5 h-3.5 text-slate-400 shrink-0 mt-0.5" />
             <span className="line-clamp-2 italic">{prompt.quickTipsBangla[0]}</span>
@@ -211,12 +285,17 @@ export default function PromptCard({
                 ? "bg-emerald-50 text-emerald-600 border border-emerald-100"
                 : "bg-slate-50 text-slate-600 border border-slate-100 hover:bg-slate-100"
             }`}
-            title="ডিফল্ট ভ্যালুসহ প্রম্পট কপি করুন"
+            title={isLocked ? "আনলক করতে ক্লিক করুন" : "ডিফল্ট ভ্যালুসহ প্রম্পট কপি করুন"}
           >
             {copied ? (
               <>
                 <Check className="w-3.5 h-3.5" />
                 কপি হয়েছে!
+              </>
+            ) : isLocked ? (
+              <>
+                <Lock className="w-3.5 h-3.5 text-amber-500" />
+                লকড প্রম্পট
               </>
             ) : (
               <>
@@ -227,7 +306,7 @@ export default function PromptCard({
           </button>
 
           <span className="flex items-center gap-1 text-xs font-semibold text-indigo-600 group-hover:translate-x-1 transition-transform">
-            কাস্টমাইজ ও কপি
+            {isLocked ? "আনলক করুন" : "কাস্টমাইজ ও কপি"}
             <ArrowRight className="w-3.5 h-3.5" />
           </span>
         </div>
