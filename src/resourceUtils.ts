@@ -13,6 +13,7 @@ export const CATEGORY_TYPES: Record<string, "prompt" | "resource"> = {
   "excel-mastery": "prompt",
   "home-income": "prompt",
   "marketing-seo": "resource",
+  "ai-seo-tools": "resource",
   "tools-resume": "resource",
   "text-optimization": "prompt",
   "canva-digital-products": "resource",

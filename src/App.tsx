@@ -489,6 +489,8 @@ export default function App() {
         return <TrendingUp className={className} />;
       case "alex-hormozi":
         return <Brain className={className} />;
+      case "ai-seo-tools":
+        return <Link2 className={className} />;
       case "ai-tools-list":
         return <Link2 className={className} />;
       default:

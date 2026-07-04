@@ -90,6 +90,12 @@ export default function PromptCard({
           dot: "bg-pink-500",
           label: "৯. মার্কেটিং ও এসইও",
         };
+      case "ai-seo-tools":
+        return {
+          bg: "bg-teal-50 text-teal-700 border-teal-100",
+          dot: "bg-teal-500",
+          label: "১০. ফ্রি AI-Driven SEO টুলস",
+        };
       case "tools-resume":
         return {
           bg: "bg-orange-50 text-orange-700 border-orange-100",

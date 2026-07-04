@@ -68,6 +68,13 @@ export const categories: CategoryInfo[] = [
     titleEnglish: "Home Income & Side Hustles",
     descriptionBangla: "২০২৬ সালে ঘরে বসে উচ্চ চাহিদাসম্পন্ন কাজ বা সাইড হাসল শুরু করে আয় বাড়ানোর ১০টি বৈপ্লবিক প্রম্পট",
     iconName: "Briefcase"
+  },
+  {
+    id: "ai-seo-tools",
+    titleBangla: "১০. ফ্রি AI-Driven SEO টুলস",
+    titleEnglish: "Free AI-Driven SEO Tools",
+    descriptionBangla: "২০২৬ সালের আধুনিক AI-driven SEO করার জন্য ৯টি অত্যন্ত কার্যকরী ফ্রি ওয়েবসাইট ও প্ল্যাটফর্ম",
+    iconName: "Link2"
   }
 ];
 
@@ -1348,6 +1355,132 @@ export const promptsData: PromptItem[] = [
     quickTipsBangla: [
       "এটি কোনো জাদুকরী রাতারাতি বড়লোক হওয়ার উপায় নয়, বরং ধৈর্যের সাথে লেগে থেকে পর্যায়ক্রমে আয়ের ধারা বড় করার মেথড।",
       "শুরুতেই বড় লক্ষ্য না রেখে প্রথমে ১০ হাজার, তারপর ৫০ হাজার এবং ধাপে ধাপে ১ লাখের প্রজেকশন ঠিক করুন।"
+    ]
+  },
+  {
+    id: 74,
+    title: "NeuronWriter",
+    shortTitleBangla: "৭৪। NeuronWriter (ফ্রি প্ল্যান)",
+    shortTitleEnglish: "NeuronWriter",
+    description: "SEO + Content Optimization — একসাথে করে দেয় পুরো ব্লগ অপটিমাইজ।",
+    category: "ai-seo-tools",
+    englishPrompt: "Link (NeuronWriter): https://neuronwriter.com\nNeuronWriter offers AI-driven content optimization and NLP-based SEO recommendations to rank higher on search engines.",
+    placeholders: [],
+    quickTipsBangla: [
+      "২০২৬ সালের আধুনিক SEO এর অন্যতম শক্তিশালী একটি NLP বেসড রাইটিং টুল।",
+      "এটি দিয়ে খুব দ্রুত কন্টেন্টের রিডেবিলিটি ও এসইও স্কোর অপটিমাইজ করা যায়।"
+    ]
+  },
+  {
+    id: 75,
+    title: "SEOWriting.ai",
+    shortTitleBangla: "৭৫। SEOWriting.ai (ফ্রি ট্রায়াল)",
+    shortTitleEnglish: "SEOWriting.ai",
+    description: "এক ক্লিকেই SEO-অপটিমাইজড ব্লগ, হেডলাইন, আর মেটা ডিসক্রিপশন লিখে দেয়।",
+    category: "ai-seo-tools",
+    englishPrompt: "Link (SEOWriting.ai): https://seowriting.ai\nSEOWriting.ai is an advanced AI copywriter designed specifically to generate high-ranking articles in one click.",
+    placeholders: [],
+    quickTipsBangla: [
+      "কম সময়ে বাল্ক বা বড় কন্টেন্ট লিখে ব্লগে ট্রাফিক বাড়ানোর জন্য এটি অত্যন্ত দরকারী।",
+      "সার্চ ইঞ্জিন ফ্রেন্ডলি মেটা ডাটা এবং এফএকিউ (FAQ) সেকশন সহজেই তৈরি করতে পারবেন।"
+    ]
+  },
+  {
+    id: 76,
+    title: "Surfer SEO",
+    shortTitleBangla: "৭৬। Surfer SEO (ফ্রি ট্রায়াল)",
+    shortTitleEnglish: "Surfer SEO",
+    description: "AI দিয়ে Content Score, Keyword Map আর Optimization Guide বানায়।",
+    category: "ai-seo-tools",
+    englishPrompt: "Link (Surfer SEO): https://surferseo.com\nSurfer SEO guides you on how to optimize your blog post using precise, real-time keyword densities and structures.",
+    placeholders: [],
+    quickTipsBangla: [
+      "গুগলের প্রথম পেজের ওয়েবসাইটগুলোর ডাটা বিশ্লেষণ করে এটি অপটিমাইজেশন গাইড দেয়।",
+      "টুলের কন্টেন্ট স্কোর (Content Score) ৮০ এর উপর রাখার চেষ্টা করলে রেংক করার সম্ভাবনা বাড়ে।"
+    ]
+  },
+  {
+    id: 77,
+    title: "Frase.io",
+    shortTitleBangla: "৭৭। Frase.io (ফ্রি ট্রায়াল)",
+    shortTitleEnglish: "Frase.io",
+    description: "AI নিজেই প্রশ্ন করে, SEO outline বানায়, আর কনটেন্ট অপটিমাইজ করে দেয়।",
+    category: "ai-seo-tools",
+    englishPrompt: "Link (Frase.io): https://frase.io\nFrase.io uses intelligent AI algorithms to research, write, and optimize SEO content briefs and outlines.",
+    placeholders: [],
+    quickTipsBangla: [
+      "কম্পিটিটর অ্যানালাইসিস করে খুব নিখুঁত কন্টেন্ট আউটলাইন (Content Outline) তৈরি করতে এটি সেরা।",
+      "অডিয়েন্স গুগলে কী কী প্রশ্ন লিখে সার্চ করে, তা খুঁজে বের করতে এটি অনেক সাহায্য করে।"
+    ]
+  },
+  {
+    id: 78,
+    title: "Keywordtool.io",
+    shortTitleBangla: "৭৮। Keywordtool.io (ফ্রি সংস্করণ)",
+    shortTitleEnglish: "Keywordtool.io",
+    description: "Google, YouTube, Instagram, Amazon — সব প্ল্যাটফর্মের রিয়েল সার্চ কীওয়ার্ড দেয়।",
+    category: "ai-seo-tools",
+    englishPrompt: "Link (Keywordtool.io): https://keywordtool.io\nKeywordtool.io is a popular keyword research tool that generates thousands of search terms from search autocomplete engines.",
+    placeholders: [],
+    quickTipsBangla: [
+      "শুধুমাত্র গুগল নয়, ইউটিউব এবং সোশ্যাল মিডিয়া সার্চ ট্রেন্ড বোঝার জন্য এটি চমৎকার।",
+      "লং-টেইল এবং কোশ্চেন-বেসড কীওয়ার্ড খুঁজে পেতে সাহায্য করে।"
+    ]
+  },
+  {
+    id: 79,
+    title: "LowFruits.io",
+    shortTitleBangla: "৭৯। LowFruits.io (ফ্রি ক্রেডিট)",
+    shortTitleEnglish: "LowFruits.io",
+    description: "লং-টেইল কীওয়ার্ড রিসার্চের জন্য দুর্দান্ত। কম প্রতিযোগিতার SEO সুযোগ দেখায়।",
+    category: "ai-seo-tools",
+    englishPrompt: "Link (LowFruits.io): https://lowfruits.io\nLowFruits helps you analyze search engine results (SERPs) to find low-competition keywords dominated by forums and weak sites.",
+    placeholders: [],
+    quickTipsBangla: [
+      "নতুন ব্লগ সাইটের জন্য কম কম্পিটিশনের কীওয়ার্ড খুঁজে বের করার জন্য এটি একটি জাদুকরী টুল।",
+      "এটি দিয়ে খুব সহজেই নিশ্চিত রেংকিং পাওয়ার মতো সুবর্ণ সুযোগগুলো চেনা যায়।"
+    ]
+  },
+  {
+    id: 80,
+    title: "Detailed SEO Extension",
+    shortTitleBangla: "৮০। Detailed SEO Extension (ফ্রি)",
+    shortTitleEnglish: "Detailed SEO Extension",
+    description: "Chrome এক্সটেনশন — এক ক্লিকে যে কোনো ওয়েবসাইটের SEO বিশ্লেষণ।",
+    category: "ai-seo-tools",
+    englishPrompt: "Link (Detailed SEO): https://detailed.com/\nDetailed SEO Extension brings rich, structural SEO metrics of any website directly to your Chrome browser header.",
+    placeholders: [],
+    quickTipsBangla: [
+      "প্রতিযোগীদের ওয়েবসাইটের স্ট্রাকচার, হেডিং ট্যাগ এবং ক্যানোনিকাল ট্যাগ দেখতে এটি অত্যন্ত সাহায্য করে।",
+      "একটি সিঙ্গেল ক্লিকেই পুরো পেজের অন-পেজ এসইও ওভারভিউ পাওয়া যায়।"
+    ]
+  },
+  {
+    id: 81,
+    title: "Outranking.io",
+    shortTitleBangla: "৮১। Outranking.io (ফ্রি টিয়ার)",
+    shortTitleEnglish: "Outranking.io",
+    description: "AI SEO Assistant যা আপনার ব্লগকে Google Rank-এর জন্য সাজিয়ে দেয়।",
+    category: "ai-seo-tools",
+    englishPrompt: "Link (Outranking.io): https://outranking.io\nOutranking is an advanced AI assistant that handles content strategy, planning, and optimization dynamically.",
+    placeholders: [],
+    quickTipsBangla: [
+      "সার্চ ইনটেন্ট অনুযায়ী কন্টেন্ট স্ট্রাকচার করতে এটি চমৎকার ডাটা-ড্রিভেন গাইডলাইন দেয়।",
+      "আপনার কম্পিটিটরদের চেয়ে এক কদম এগিয়ে থাকতে এই টুলটি খুবই উপকারী।"
+    ]
+  },
+  {
+    id: 82,
+    title: "Ahrefs Webmaster Tools",
+    shortTitleBangla: "৮২। Ahrefs Webmaster Tools (ফ্রি)",
+    shortTitleEnglish: "Ahrefs Webmaster Tools",
+    description: "ফ্রি ভার্সনেই ওয়েবসাইট অ্যানালাইসিস, ব্যাকলিংক চেক আর কীওয়ার্ড ইনসাইটস।",
+    category: "ai-seo-tools",
+    englishPrompt: "Link (Ahrefs Webmaster): https://ahrefs.com/webmaster-tools\nAhrefs Webmaster Tools allows website owners to monitor health, audit backlinks, and find search engine traffic opportunities for free.",
+    placeholders: [],
+    quickTipsBangla: [
+      "গুগল সার্চ কনসোলের সাথে এটি কানেক্ট করে সাইটের টেকনিক্যাল এসইও ভুলগুলো চেনা যায়।",
+      "আপনার কোন কোন পোস্টে কীওয়ার্ডের রেংক কমছে বা বাড়ছে, তা ট্র্যাক করার জন্য এটি সেরা ফ্রি অপশন।"
     ]
   }
 ];

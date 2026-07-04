@@ -79,6 +79,7 @@ export default function CategoryFilter({
       case "excel-mastery": return "text-emerald-500";
       case "home-income": return "text-violet-500";
       case "marketing-seo": return "text-pink-500";
+      case "ai-seo-tools": return "text-teal-500";
       case "tools-resume": return "text-orange-500";
       case "text-optimization": return "text-teal-500";
       case "canva-digital-products": return "text-purple-500";
