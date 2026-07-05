@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-export const CATEGORY_TYPES: Record<string, "prompt" | "resource"> = {
+export const CATEGORY_TYPES: Record<string, "prompt" | "info" | "links"> = {
   "fundamental-logic": "prompt",
   "decision-risk": "prompt",
   "problem-innovation": "prompt",
@@ -12,21 +12,21 @@ export const CATEGORY_TYPES: Record<string, "prompt" | "resource"> = {
   "english-learning": "prompt",
   "excel-mastery": "prompt",
   "home-income": "prompt",
-  "marketing-seo": "resource",
-  "ai-seo-tools": "resource",
-  "tools-resume": "resource",
+  "marketing-seo": "prompt",
+  "ai-seo-tools": "links",
+  "tools-resume": "info",
   "text-optimization": "prompt",
-  "canva-digital-products": "resource",
+  "canva-digital-products": "info",
   "image-generation": "prompt",
   "social-media-growth": "prompt",
-  "free-resources": "resource",
+  "free-resources": "info",
   "market-research": "prompt",
-  "ai-alternatives": "resource",
+  "ai-alternatives": "links",
   "life-fitness": "prompt",
   "grok-hustle": "prompt",
-  "facebook-viral": "resource",
+  "facebook-viral": "info",
   "alex-hormozi": "prompt",
-  "ai-tools-list": "resource",
+  "ai-tools-list": "links",
 };
 
 export interface ExtractedLink {

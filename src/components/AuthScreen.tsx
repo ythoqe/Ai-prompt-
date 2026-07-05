@@ -9,7 +9,7 @@ import {
 } from "firebase/auth";
 import { doc, setDoc } from "firebase/firestore";
 import { isSuspiciousSignup, setMockActiveUser } from "../dbService";
-import { Mail, Lock, User, LogIn, UserPlus, ShieldAlert, Sparkles, AlertTriangle } from "lucide-react";
+import { Mail, Lock, User, LogIn, UserPlus, ShieldAlert, Sparkles, AlertTriangle, HelpCircle, ExternalLink, ChevronDown, ChevronUp } from "lucide-react";
 import { motion } from "motion/react";
 
 interface AuthScreenProps {
@@ -24,6 +24,7 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
   const [name, setName] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [showSocialGuide, setShowSocialGuide] = useState(false);
 
   const handleGoogleLogin = async () => {
     try {
@@ -52,10 +53,9 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
       }
       onAuthSuccess();
     } catch (err: any) {
-      console.warn("Google login failed, falling back to local demo mode", err);
-      // Auto fallback to local demo mode using the user's active email so they can proceed immediately
-      setMockActiveUser("ythoqe@gmail.com", "Google User (Demo)");
-      onAuthSuccess();
+      console.warn("Google login failed", err);
+      setError(`Google Sign-In failed: ${err.message || err}. Please ensure Google provider is enabled in your Firebase Console and this domain is added to Authorized Domains.`);
+      setShowSocialGuide(true);
     } finally {
       setLoading(false);
     }
@@ -88,10 +88,9 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
       }
       onAuthSuccess();
     } catch (err: any) {
-      console.warn("Facebook login failed, falling back to local demo mode", err);
-      // Auto fallback to local demo mode
-      setMockActiveUser("customer@thinkhub.com", "Facebook User (Demo)");
-      onAuthSuccess();
+      console.warn("Facebook login failed", err);
+      setError(`Facebook Sign-In failed: ${err.message || err}. Please ensure Facebook provider is configured with App ID and Client Secret in Firebase and this domain is added to Authorized Domains.`);
+      setShowSocialGuide(true);
     } finally {
       setLoading(false);
     }
@@ -102,28 +101,28 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
     setError("");
 
     if (!email || !password) {
-      setError("সবগুলো ঘর সঠিকভাবে পূরণ করুন!");
+      setError("Please fill in all fields correctly!");
       return;
     }
 
     if (isSignUp) {
       if (!name) {
-        setError("আপনার নাম লিখুন!");
+        setError("Please enter your name!");
         return;
       }
       if (password !== confirmPassword) {
-        setError("পাসওয়ার্ড দুটি মেলেনি!");
+        setError("Passwords do not match!");
         return;
       }
       if (password.length < 6) {
-        setError("নিরাপত্তার স্বার্থে পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে!");
+        setError("For security, password must be at least 6 characters!");
         return;
       }
 
       // Check disposable/temp email immediately before creation
       const suspensionCheck = isSuspiciousSignup(email);
       if (suspensionCheck.suspicious) {
-        setError("সতর্কতা: আপনার প্রদানকৃত ইমেইলটি সাময়িকভাবে নিষিদ্ধ (Disposable/Temp Mail)। এই ইমেইল দিয়ে অ্যাকাউন্ট তৈরি করলে তা সরাসরি সাসপেন্ড করা হবে।");
+        setError("Warning: The provided email is temporarily banned (Disposable/Temp Mail). Accounts created with this email will be suspended immediately.");
       }
 
       try {
@@ -152,9 +151,9 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
       } catch (err: any) {
         console.warn("Sign up error, falling back to local demo mode:", err);
         if (err.code === "auth/email-already-in-use") {
-          setError("এই ইমেইলটি ইতিমধ্যে ব্যবহৃত হচ্ছে!");
+          setError("This email is already in use!");
         } else if (err.code === "auth/invalid-email") {
-          setError("অনুগ্রহ করে একটি সঠিক ইমেইল ঠিকানা দিন!");
+          setError("Please provide a valid email address!");
         } else {
           // Auto fallback to local demo mode for any other Firebase config, network, or server-side issues
           setMockActiveUser(email, name || "Demo User");
@@ -197,7 +196,7 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
       } catch (err: any) {
         console.warn("Sign in error, falling back to local demo mode:", err);
         if (err.code === "auth/user-not-found" || err.code === "auth/wrong-password" || err.code === "auth/invalid-credential") {
-          setError("ভুল ইমেইল অথবা পাসওয়ার্ড দিয়েছেন!");
+          setError("Incorrect email or password!");
         } else {
           // Auto fallback to local demo mode for any other Firebase config, network, or server-side issues
           setMockActiveUser(email, email.toLowerCase().trim() === "ythoqe@gmail.com" ? "Admin User" : "Demo Customer");
@@ -227,9 +226,9 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
           <div className="inline-flex w-12 h-12 bg-indigo-600 rounded-xl items-center justify-center text-white font-extrabold text-2xl select-none shadow-md shadow-indigo-600/20">
             Σ
           </div>
-          <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">ক্রিটিক্যাল থিংকিং হাব</h2>
+          <h2 className="text-2xl font-extrabold text-slate-900 tracking-tight">Critical Thinking Hub</h2>
           <p className="text-xs text-slate-500 font-medium">
-            {isSignUp ? "নতুন অ্যাকাউন্ট তৈরি করুন" : "আপনার অ্যাকাউন্টে লগইন করুন"}
+            {isSignUp ? "Create a new account" : "Login to your account"}
           </p>
         </div>
 
@@ -245,10 +244,10 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
               <span className="font-semibold leading-relaxed">{error}</span>
             </div>
             
-            {(error.includes("সচল") || error.includes("not-allowed") || error.includes("ব্যর্থ")) && (
+            {(error.includes("bypass") || error.includes("Firebase") || error.includes("Firebase Config") || error.includes("not-allowed") || error.includes("failed") || error.includes("credential") || error.includes("Incorrect")) && (
               <div className="mt-1 pt-2 border-t border-rose-100/70 flex flex-col gap-1.5">
                 <p className="text-[10px] text-rose-600 font-medium">
-                  ফায়ারবেস কনফিগারেশনে জটিলতা দেখা দিলে, নিচের বাটনগুলোতে ক্লিক করে সরাসরি "স্থানীয় ডেমো মোড" এ প্রবেশ করতে পারেন:
+                  If Firebase configuration issues occur, you can bypass directly using local demo mode below:
                 </p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
@@ -259,7 +258,7 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
                     }}
                     className="py-1.5 px-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[10px] font-bold text-center transition-colors cursor-pointer"
                   >
-                    এডমিন হিসেবে প্রবেশ
+                    Enter as Admin
                   </button>
                   <button
                     type="button"
@@ -269,7 +268,7 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
                     }}
                     className="py-1.5 px-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-[10px] font-bold text-center transition-colors cursor-pointer"
                   >
-                    গ্রাহক হিসেবে প্রবেশ
+                    Enter as Customer
                   </button>
                 </div>
               </div>
@@ -281,14 +280,14 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
         <form onSubmit={handleSubmit} className="space-y-4">
           {isSignUp && (
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-600 block">আপনার নাম</label>
+              <label className="text-xs font-semibold text-slate-600 block">Your Name</label>
               <div className="relative">
                 <span className="absolute left-3 top-2.5 text-slate-400">
                   <User className="w-4 h-4" />
                 </span>
                 <input
                   type="text"
-                  placeholder="যেমন: আবরার রহমান"
+                  placeholder="e.g., Abrar Rahman"
                   value={name}
                   onChange={(e) => setName(e.target.value)}
                   className="w-full pl-9 pr-4 py-2 text-sm bg-slate-50/50 border border-slate-200 rounded-lg focus:outline-hidden focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-colors"
@@ -298,7 +297,7 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
           )}
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-600 block">ইমেইল এড্রেস</label>
+            <label className="text-xs font-semibold text-slate-600 block">Email Address</label>
             <div className="relative">
               <span className="absolute left-3 top-2.5 text-slate-400">
                 <Mail className="w-4 h-4" />
@@ -315,7 +314,7 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
           </div>
 
           <div className="space-y-1.5">
-            <label className="text-xs font-semibold text-slate-600 block">পাসওয়ার্ড</label>
+            <label className="text-xs font-semibold text-slate-600 block">Password</label>
             <div className="relative">
               <span className="absolute left-3 top-2.5 text-slate-400">
                 <Lock className="w-4 h-4" />
@@ -333,7 +332,7 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
 
           {isSignUp && (
             <div className="space-y-1.5">
-              <label className="text-xs font-semibold text-slate-600 block">পাসওয়ার্ড নিশ্চিত করুন</label>
+              <label className="text-xs font-semibold text-slate-600 block">Confirm Password</label>
               <div className="relative">
                 <span className="absolute left-3 top-2.5 text-slate-400">
                   <Lock className="w-4 h-4" />
@@ -361,12 +360,12 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
             ) : isSignUp ? (
               <>
                 <UserPlus className="w-4 h-4" />
-                সাইন আপ করুন
+                Sign Up
               </>
             ) : (
               <>
                 <LogIn className="w-4 h-4" />
-                লগইন করুন
+                Login
               </>
             )}
           </button>
@@ -377,10 +376,10 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
           <div className="bg-indigo-50/70 rounded-xl p-3.5 border border-indigo-100 space-y-2 text-left">
             <div className="flex items-center gap-1.5 text-xs font-bold text-indigo-700">
               <Sparkles className="w-3.5 h-3.5 text-indigo-500" />
-              টেস্টিং এডমিন অ্যাকাউন্ট (Admin Credentials)
+              Testing Admin Account (Admin Credentials)
             </div>
             <p className="text-[11px] text-slate-500 leading-normal">
-              এডমিন প্যানেল পরীক্ষা করতে নিচের বক্সে ক্লিক করে সরাসরি ফর্ম পূরণ করতে পারেন:
+              To test the admin panel, you can click the box below to auto-fill the credentials:
             </p>
             <button
               type="button"
@@ -394,11 +393,11 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
                 <span className="font-semibold text-slate-600">Email: <span className="text-indigo-600">ythoqe@gmail.com</span></span>
                 <span className="text-slate-400">Pass: @hoq@95036042HM</span>
               </div>
-              <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md shrink-0">ক্লিক করুন</span>
+              <span className="text-[10px] font-bold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md shrink-0">Click here</span>
             </button>
 
             <div className="pt-2.5 border-t border-indigo-100/60 flex flex-col gap-1.5">
-              <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider block">সহজ অ্যাক্সেস (Bypass Auth):</span>
+              <span className="text-[10px] font-bold text-indigo-600 uppercase tracking-wider block">Bypass Auth (Quick Access):</span>
               <div className="grid grid-cols-2 gap-2">
                 <button
                   type="button"
@@ -408,7 +407,7 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
                   }}
                   className="py-2 px-2 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg text-[10px] font-bold text-center transition-all cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-95"
                 >
-                  এডমিন প্যানেলে যান
+                  Go to Admin Panel
                 </button>
                 <button
                   type="button"
@@ -418,7 +417,7 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
                   }}
                   className="py-2 px-2 bg-slate-700 hover:bg-slate-800 text-white rounded-lg text-[10px] font-bold text-center transition-all cursor-pointer shadow-2xs hover:scale-[1.02] active:scale-95"
                 >
-                  গ্রাহক প্যানেলে যান
+                  Go to Customer Dashboard
                 </button>
               </div>
             </div>
@@ -431,7 +430,7 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
             <span className="w-full border-t border-slate-200" />
           </div>
           <div className="relative flex justify-center text-xs text-slate-400 uppercase">
-            <span className="bg-white px-2 font-semibold">অথবা সোশ্যাল সাইন-আপ</span>
+            <span className="bg-white px-2 font-semibold">Or Sign Up with Socials</span>
           </div>
         </div>
 
@@ -459,11 +458,95 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
           </button>
         </div>
 
+        {/* Social Setup Guide */}
+        <div className="border border-slate-100 rounded-xl bg-slate-50 p-3.5 space-y-2 text-left">
+          <button
+            type="button"
+            onClick={() => setShowSocialGuide(!showSocialGuide)}
+            className="w-full flex items-center justify-between text-xs font-bold text-slate-700 hover:text-indigo-600 transition-colors cursor-pointer"
+          >
+            <div className="flex items-center gap-1.5">
+              <HelpCircle className="w-4 h-4 text-slate-500 shrink-0" />
+              <span>Google & Facebook Sign-In Guide</span>
+            </div>
+            {showSocialGuide ? (
+              <ChevronUp className="w-4 h-4 text-slate-500 shrink-0" />
+            ) : (
+              <ChevronDown className="w-4 h-4 text-slate-500 shrink-0" />
+            )}
+          </button>
+
+          {showSocialGuide && (
+            <motion.div
+              initial={{ opacity: 0, height: 0 }}
+              animate={{ opacity: 1, height: "auto" }}
+              className="text-[11px] text-slate-600 space-y-3 pt-2 border-t border-slate-200/60 leading-normal"
+            >
+              <div>
+                <p className="font-bold text-slate-800 mb-1 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full" />
+                  1. Enable Providers in Firebase Console
+                </p>
+                <p>
+                  Go to{" "}
+                  <a
+                    href="https://console.firebase.google.com/project/gen-lang-client-0196493200/authentication/providers"
+                    target="_blank"
+                    rel="noreferrer"
+                    className="text-indigo-600 font-bold hover:underline inline-flex items-center gap-0.5"
+                  >
+                    Firebase Auth Console
+                    <ExternalLink className="w-3 h-3 inline" />
+                  </a>{" "}
+                  and enable <span className="font-semibold text-slate-800">Google</span> and/or <span className="font-semibold text-slate-800">Facebook</span>.
+                </p>
+                <p className="text-[10px] text-slate-500 mt-1">
+                  * Note: Facebook login requires setting up an App on Meta Developers Portal and pasting the App ID / App Secret into Firebase.
+                </p>
+              </div>
+
+              <div>
+                <p className="font-bold text-slate-800 mb-1 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full" />
+                  2. Add Authorized Domains (Iframe Support)
+                </p>
+                <p>
+                  Because this app runs in an iframe on dynamic Cloud Run domains, you must add these domains in your Firebase Console (Authentication Settings &gt; Authorized Domains):
+                </p>
+                <div className="bg-white p-2 rounded-lg font-mono text-[9px] text-slate-700 mt-1.5 space-y-1 select-all border border-slate-200 select-text">
+                  <div>ais-dev-qfrqmiprrukgrpgztihjxy-626625194498.asia-southeast1.run.app</div>
+                  <div>ais-pre-qfrqmiprrukgrpgztihjxy-626625194498.asia-southeast1.run.app</div>
+                </div>
+              </div>
+
+              <div>
+                <p className="font-bold text-slate-800 mb-1 flex items-center gap-1">
+                  <span className="w-1.5 h-1.5 bg-indigo-500 rounded-full" />
+                  3. Facebook OAuth Redirect URI
+                </p>
+                <p>
+                  If using Facebook login, configure the OAuth redirect URI in Facebook Login settings:
+                </p>
+                <div className="bg-white p-2 rounded-lg font-mono text-[9px] text-slate-700 mt-1.5 select-all border border-slate-200 break-all select-text">
+                  https://gen-lang-client-0196493200.firebaseapp.com/__/auth/handler
+                </div>
+              </div>
+
+              <div className="pt-2 border-t border-slate-200/50 flex gap-1 bg-indigo-50 p-2 rounded-lg border border-indigo-100 text-[10px] text-indigo-700">
+                <Sparkles className="w-3.5 h-3.5 text-indigo-500 shrink-0 mt-0.5" />
+                <p>
+                  <strong>Testing Tip:</strong> Use the bypass buttons at the top of the login screen to enter instantly as Admin or Customer!
+                </p>
+              </div>
+            </motion.div>
+          )}
+        </div>
+
         {/* Toggle Mode */}
         <div className="text-center text-xs text-slate-500">
           {isSignUp ? (
             <p>
-              ইতিমধ্যে অ্যাকাউন্ট আছে?{" "}
+              Already have an account?{" "}
               <button
                 onClick={() => {
                   setIsSignUp(false);
@@ -471,12 +554,12 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
                 }}
                 className="text-indigo-600 font-bold hover:underline cursor-pointer"
               >
-                লগইন করুন
+                Login
               </button>
             </p>
           ) : (
             <p>
-              নতুন ব্যবহারকারী?{" "}
+              New user?{" "}
               <button
                 onClick={() => {
                   setIsSignUp(true);
@@ -484,7 +567,7 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
                 }}
                 className="text-indigo-600 font-bold hover:underline cursor-pointer"
               >
-                এখানে অ্যাকাউন্ট তৈরি করুন
+                Create an account here
               </button>
             </p>
           )}
@@ -494,7 +577,7 @@ export default function AuthScreen({ onAuthSuccess }: AuthScreenProps) {
         <div className="pt-2 border-t border-slate-100 flex items-start gap-1.5 text-[10px] text-slate-400 leading-relaxed font-medium">
           <ShieldAlert className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
           <p>
-            টেম্প মেইল (Disposable email) অথবা অননুমোদিত থার্ড-পার্টি সাইন-আপ মেথড ব্যবহারের কারণে আপনার অ্যাকাউন্টটি যেকোনো সময় স্থায়ীভাবে স্থগিত করা হতে পারে।
+            Accounts using disposable emails or unauthorized third-party sign-up methods may be permanently suspended at any time.
           </p>
         </div>
       </motion.div>

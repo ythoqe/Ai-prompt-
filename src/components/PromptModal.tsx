@@ -40,7 +40,8 @@ export default function PromptModal({
 
   if (!prompt) return null;
 
-  const isResource = (CATEGORY_TYPES[prompt.category] || "prompt") === "resource";
+  const catType = CATEGORY_TYPES[prompt.category] || "prompt";
+  const isResource = catType === "info" || catType === "links";
 
   // Generate final prompt text
   const getFinalPromptText = () => {
@@ -154,13 +155,13 @@ export default function PromptModal({
                 >
                   <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
                 </svg>
-                {isFavorite ? "ফেভারিট করা আছে" : "ফেভারিট করুন"}
+                {isFavorite ? "Favorited" : "Favorite"}
               </button>
 
               <button
                 onClick={onClose}
                 className="p-2 rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-600 transition-colors"
-                aria-label="বন্ধ করুন"
+                aria-label="Close"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -173,7 +174,7 @@ export default function PromptModal({
             <div className="bg-slate-50 border border-slate-100 rounded-2xl p-5">
               <h3 className="text-md font-bold text-slate-800 mb-2 flex items-center gap-2">
                 <Info className="w-4.5 h-4.5 text-indigo-500 shrink-0" />
-                কগনিটিভ টুলের পরিচয় ও উদ্দেশ্য
+                Introduction & Purpose
               </h3>
               <p className="text-slate-600 text-sm leading-relaxed">
                 {prompt.description}
@@ -191,10 +192,10 @@ export default function PromptModal({
                   <div className="bg-slate-50 border border-slate-100 rounded-2xl p-5 space-y-4">
                     <h4 className="text-xs font-bold text-slate-500 uppercase tracking-wider flex items-center gap-1.5">
                       <Info className="w-4 h-4 text-slate-400" />
-                      রিসোর্সের বিস্তারিত তথ্য
+                      Resource Information
                     </h4>
                     <p className="text-xs text-slate-600 leading-relaxed">
-                      এই রিসোর্স ডিরেক্টরিটি আপনাকে গুরুত্বপূর্ণ ডাউনলোড লিংক, ডকুমেন্টেশন ও এক্সেল স্প্রেডশিটের সরাসরি লাইভ কানেকশন প্রদান করে। নিচের বাটনগুলোতে ক্লিক করে ফাইলগুলো সংগ্রহ করতে পারবেন।
+                      This resource directory provides important download links, documentation, and live Google Sheets connections. Click the buttons to fetch the files.
                     </p>
                   </div>
 
@@ -202,7 +203,7 @@ export default function PromptModal({
                     <div className="bg-amber-50/50 border border-amber-100/50 rounded-2xl p-4 text-xs text-amber-900 space-y-2">
                       <div className="flex items-center gap-1.5 font-bold text-amber-800">
                         <HelpCircle className="w-4 h-4 text-amber-600 shrink-0" />
-                        ব্যবহারের সহায়ক টিপস:
+                        Quick Usage Tips:
                       </div>
                       <ul className="list-disc list-inside space-y-1 pl-1 text-amber-900/80 leading-relaxed">
                         {prompt.quickTipsBangla.map((tip, idx) => (
@@ -218,10 +219,10 @@ export default function PromptModal({
                   <div className="flex items-center justify-between">
                     <span className="text-xs font-bold text-slate-450 uppercase tracking-wider flex items-center gap-1.5">
                       <BookOpen className="w-4 h-4 text-indigo-500" />
-                      উপলব্ধ ফাইল ও ডাউনলোড লিংকসমূহ
+                      Available Files & Links
                     </span>
                     <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
-                      সরাসরি লিংক রেডি
+                      Direct Link Ready
                     </span>
                   </div>
 
@@ -230,7 +231,7 @@ export default function PromptModal({
                     if (links.length === 0) {
                       return (
                         <div className="bg-slate-50 border border-dashed border-slate-200 rounded-2xl p-8 text-center text-slate-400 text-sm">
-                          কোনো নির্দিষ্ট ডাউনলোড লিংক সংযুক্ত নেই।
+                          No specific download links attached.
                         </div>
                       );
                     }
@@ -239,20 +240,20 @@ export default function PromptModal({
                         {links.map((link, idx) => {
                           let typeBg = "bg-rose-50/40 text-rose-700 border-rose-100/50 hover:bg-rose-50 hover:border-rose-200";
                           let icon = <Download className="w-4.5 h-4.5 text-rose-500" />;
-                          let typeLabel = "গুগল ড্রাইভ ফাইল";
+                          let typeLabel = "Google Drive File";
 
                           if (link.type === "sheet") {
                             typeBg = "bg-emerald-50/40 text-emerald-700 border-emerald-100/50 hover:bg-emerald-50 hover:border-emerald-200";
                             icon = <FileSpreadsheet className="w-4.5 h-4.5 text-emerald-500" />;
-                            typeLabel = "গুগল শিট / এক্সেল";
+                            typeLabel = "Google Sheet / Excel";
                           } else if (link.type === "youtube") {
                             typeBg = "bg-red-50/40 text-red-700 border-red-100/50 hover:bg-red-50 hover:border-red-200";
                             icon = <Youtube className="w-4.5 h-4.5 text-red-500" />;
-                            typeLabel = "ইউটিউব ভিডিও";
+                            typeLabel = "YouTube Video";
                           } else if (link.type === "web") {
                             typeBg = "bg-blue-50/40 text-blue-700 border-blue-100/50 hover:bg-blue-50 hover:border-blue-200";
                             icon = <Globe className="w-4.5 h-4.5 text-blue-500" />;
-                            typeLabel = "ওয়েবসাইট লিংক";
+                            typeLabel = "Website Link";
                           }
 
                           return (
@@ -280,7 +281,7 @@ export default function PromptModal({
                                 </p>
                               </div>
                               <div className="flex items-center gap-1.5 text-xs font-bold self-end bg-indigo-600 text-white hover:bg-indigo-700 px-3 py-1.5 rounded-xl shadow-xs">
-                                <span>সংগ্রহ করুন</span>
+                                <span>Get Access</span>
                                 <ExternalLink className="w-3.5 h-3.5" />
                               </div>
                             </a>
@@ -294,7 +295,7 @@ export default function PromptModal({
                   {prompt.englishPrompt && (
                     <div className="bg-slate-900 text-slate-100 rounded-2xl p-5 border border-slate-800 font-mono text-xs leading-relaxed relative flex flex-col justify-between shadow-inner">
                       <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block mb-3 border-b border-slate-800 pb-2">
-                        সম্পূর্ণ বিবরণ ও রিসোর্স গাইডলাইনস
+                        Detailed Description & Guidelines
                       </span>
                       <div className="leading-relaxed whitespace-pre-wrap max-h-[160px] overflow-y-auto mb-4 pr-1 text-slate-300">
                         {prompt.englishPrompt}
@@ -302,7 +303,7 @@ export default function PromptModal({
 
                       <div className="flex items-center justify-between mt-2 pt-3 border-t border-slate-800">
                         <span className="text-[10px] text-slate-400">
-                          রেফারেন্স টেক্সটটি কপি করতে পারেন
+                          Copy the reference text
                         </span>
 
                         <button
@@ -316,12 +317,12 @@ export default function PromptModal({
                           {copied ? (
                             <>
                               <Check className="w-3.5 h-3.5 animate-bounce" />
-                              কপি হয়েছে!
+                              Copied!
                             </>
                           ) : (
                             <>
                               <Copy className="w-3.5 h-3.5" />
-                              কপি টেক্সট
+                              Copy Text
                             </>
                           )}
                         </button>
@@ -338,17 +339,17 @@ export default function PromptModal({
                   <div className="flex items-center gap-2 mb-1">
                     <Lightbulb className="w-4 h-4 text-amber-500" />
                     <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                      প্যারামিটার পরিবর্তন করুন
+                      Adjust Parameters
                     </span>
                   </div>
 
                   {prompt.placeholders.length === 0 ? (
                     <div className="bg-slate-50 border border-slate-100 rounded-2xl p-4 text-xs text-slate-650 space-y-1.5 leading-relaxed">
                       <p className="font-bold text-slate-800 flex items-center gap-1">
-                        <span className="text-emerald-500">✓</span> প্রম্পটটি সরাসরি ব্যবহারের জন্য প্রস্তুত
+                        <span className="text-emerald-500">✓</span> Prompt is ready for direct use
                       </p>
                       <p>
-                        এই বিশেষ মাইন্ডসেট প্রম্পটটির কোনো নির্দিষ্ট ইনপুট বা প্যারামিটার পরিবর্তনের প্রয়োজন নেই। ডানপাশের বক্স থেকে প্রম্পটটি কপি করে সরাসরি চ্যাটজিপিটি বা জেমিনি-তে ব্যবহার করুন।
+                        This particular mindset prompt does not require custom parameter adjustments. Simply copy the prompt from the right box and use it directly with ChatGPT, Claude, or Gemini.
                       </p>
                     </div>
                   ) : (
@@ -382,7 +383,7 @@ export default function PromptModal({
                     <div className="bg-amber-50/50 border border-amber-100/50 rounded-2xl p-4 text-xs text-amber-900 space-y-2">
                       <div className="flex items-center gap-1.5 font-bold text-amber-800">
                         <HelpCircle className="w-4 h-4 text-amber-600 shrink-0" />
-                        কার্যকর ব্যবহারের টিপস:
+                        Tips for Effective Use:
                       </div>
                       <ul className="list-disc list-inside space-y-1 pl-1 text-amber-900/80 leading-relaxed">
                         {prompt.quickTipsBangla.map((tip, idx) => (
@@ -399,12 +400,12 @@ export default function PromptModal({
                     <div className="flex items-center gap-2">
                       <BookOpen className="w-4 h-4 text-indigo-500" />
                       <span className="text-xs font-bold text-slate-400 uppercase tracking-wider">
-                        প্রম্পটের লাইভ ইংলিশ ভিউ (AI-তে ব্যবহারের জন্য)
+                        Live English Prompt Preview (Use with AI)
                       </span>
                     </div>
 
                     <span className="text-[10px] font-semibold text-emerald-600 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-100">
-                      ইংরেজি প্রম্পট রেডি
+                      English Prompt Ready
                     </span>
                   </div>
 
@@ -415,7 +416,7 @@ export default function PromptModal({
                     <div className="flex items-center justify-between mt-6 pt-3 border-t border-slate-800">
                       <span className="text-xs text-slate-400 flex items-center gap-1">
                         <Info className="w-3.5 h-3.5 text-slate-500" />
-                        উপরে আপনার পরিবর্তন লাইভ দেখা যাচ্ছে
+                        Your parameters are dynamically updated above
                       </span>
 
                       <button
@@ -429,12 +430,12 @@ export default function PromptModal({
                         {copied ? (
                           <>
                             <Check className="w-4 h-4 animate-bounce" />
-                            কপি করা হয়েছে!
+                            Copied!
                           </>
                         ) : (
                           <>
                             <Copy className="w-4 h-4" />
-                            প্রম্পট কপি করুন
+                            Copy Prompt
                           </>
                         )}
                       </button>
@@ -447,9 +448,9 @@ export default function PromptModal({
                       💡
                     </span>
                     <div>
-                      <h4 className="font-bold text-indigo-900 mb-0.5">পরবর্তী ধাপ কী?</h4>
+                      <h4 className="font-bold text-indigo-900 mb-0.5">What is the next step?</h4>
                       <p className="leading-relaxed text-indigo-900/80">
-                        উপরের <b>"প্রম্পট কপি করুন"</b> বাটনে ক্লিক করুন। তারপর এটি <b>ChatGPT</b>, <b>Gemini</b>, অথবা আপনার পছন্দের যেকোনো এআই চ্যাটবক্সে পেস্ট করে রান করুন। এটি এআই-কে একজন দক্ষ ক্রিটিক্যাল পার্টনারে রূপান্তরিত করবে!
+                        Click the <b>"Copy Prompt"</b> button above. Then, paste and run it in <b>ChatGPT</b>, <b>Gemini</b>, <b>Claude</b>, or your favorite AI assistant to transform it into your expert critical partner!
                       </p>
                     </div>
                   </div>

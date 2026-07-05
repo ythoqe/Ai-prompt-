@@ -40,72 +40,72 @@ const alternativeTools = [
     category: "💬 AI Chat & Writing",
     premium: "ChatGPT Plus / Claude Pro",
     premiumCost: 20, // USD/month
-    premiumCostText: "$20/মাস (আনুমানিক ২৪০০ টাকা)",
+    premiumCostText: "$20/month (Approx. 2400 BDT)",
     free: "DeepSeek-V3 / Gemini Free",
     freeUrl: "https://chat.deepseek.com",
-    savings: "বছরে প্রায় ২৮,৮০০ টাকা",
-    pros: "বাংলা ও কোডিংয়ে অত্যন্ত পারদর্শী, নো-লিমিট ডিপ থিংকিং মোড সম্পূর্ণ ফ্রী।",
-    tip: "রিসার্চ ও কোডিংয়ের জন্য DeepSeek-V3 এর ডিপ থিংকিং এবং সাধারণ আলোচনার জন্য Gemini সেরা।"
+    savings: "Approx. 28,800 BDT/year",
+    pros: "Highly skilled in English, Bengali, and Coding. Unlimited Deep Thinking Mode is completely free.",
+    tip: "Use DeepSeek-V3's Deep Thinking mode for research & coding, and Gemini for general discussions."
   },
   {
     id: "design",
     category: "🎨 Graphic Design & Art",
     premium: "Canva Pro / Photoshop",
     premiumCost: 15,
-    premiumCostText: "$15/মাস (আনুমানিক ১৮০০ টাকা)",
+    premiumCostText: "$15/month (Approx. 1800 BDT)",
     free: "Microsoft Designer / Photopea",
     freeUrl: "https://designer.microsoft.com",
-    savings: "বছরে প্রায় ২১,৬০০ টাকা",
-    pros: "মাইক্রোসফট ডিজাইনারে আনলিমিটেড ফ্রী এআই ইমেজ জেনারেশন ও সোশ্যাল মিডিয়া টেমপ্লেট রয়েছে।",
-    tip: "রেডিমেড ডিজাইনের জন্য Microsoft Designer এবং লেয়ার-বেইজড প্রফেশনাল কাজের জন্য Photopea.com ব্যবহার করুন।"
+    savings: "Approx. 21,600 BDT/year",
+    pros: "Microsoft Designer provides unlimited free AI image generation and social media templates.",
+    tip: "Use Microsoft Designer for templates and social posts, and Photopea.com for layer-based advanced photo editing."
   },
   {
     id: "auto",
     category: "⚡ Workflow Automation",
     premium: "Zapier Pro",
     premiumCost: 30,
-    premiumCostText: "$30/মাস (আনুমানিক ৩৬০০ টাকা)",
+    premiumCostText: "$30/month (Approx. 3600 BDT)",
     free: "Make.com (Free Tier) / Activepieces",
     freeUrl: "https://www.make.com",
-    savings: "বছরে প্রায় ৪৩,২০০ টাকা",
-    pros: "প্রতি মাসে ১০০০টি সম্পূর্ণ ফ্রী অ্যাকশন রান করার সুবিধা এবং ভিজ্যুয়াল ড্র্যাগ-অ্যান্ড-ড্রপ ফ্লো বিল্ডার।",
-    tip: "জ্যাপিয়ারের ফ্রী টায়ারের তুলনায় মেক ডট কম-এ অনেক বেশি ফ্রী কানেকশন ও মাল্টি-স্টেপ অটোমেশন করা সম্ভব।"
+    savings: "Approx. 43,200 BDT/year",
+    pros: "Includes 1,000 completely free actions per month and an intuitive visual drag-and-drop workflow builder.",
+    tip: "Make.com offers far more free steps and complex multi-step automated routing compared to Zapier's free tier."
   },
   {
     id: "productivity",
     category: "📂 Productivity & Tasks",
     premium: "Notion Premium AI",
     premiumCost: 10,
-    premiumCostText: "$10/মাস (আনুমানিক ১২০০ টাকা)",
+    premiumCostText: "$10/month (Approx. 1200 BDT)",
     free: "Taskade (Free Tier) / Obsidian",
     freeUrl: "https://www.taskade.com",
-    savings: "বছরে প্রায় ১৪,৪০০ টাকা",
-    pros: "টাস্কএডে চমৎকার এআই মাইন্ড ম্যাপ, টাস্ক লিস্ট ও টিম কোলাবোরেশন সুবিধা ফ্রী টায়ারে উপলব্ধ।",
-    tip: "অফলাইন এবং শতভাগ প্রাইভেট ডাটা ব্যাকআপের জন্য Obsidian ব্যবহার করতে পারেন যা চিরকাল ফ্রী।"
+    savings: "Approx. 14,400 BDT/year",
+    pros: "Taskade offers excellent AI mind maps, task lists, and team collaboration tools on its free tier.",
+    tip: "For local, fully offline and 100% private markdown notes, Obsidian is free forever."
   },
   {
     id: "meeting",
     category: "📅 Meeting Scheduling",
     premium: "Calendly Premium",
     premiumCost: 12,
-    premiumCostText: "$12/মাস (আনুমানিক ১৪৪০ টাকা)",
+    premiumCostText: "$12/month (Approx. 1440 BDT)",
     free: "Cal.com (100% Free for Individuals)",
     freeUrl: "https://cal.com",
-    savings: "বছরে প্রায় ১৭,২৮০ টাকা",
-    pros: "সব প্রিমিয়াম ফিচার (মাল্টিপল ইভেন্ট টাইপ, পেমেন্ট গেটওয়ে) ফ্রীতেই আনলিমিটেড ব্যবহার করা যায়।",
-    tip: "Cal.com-এ কোনো ফ্রী ট্রায়াল লিমিটেশন নেই, এটি শতভাগ ফ্রী ও ওপেন সোর্স।"
+    savings: "Approx. 17,280 BDT/year",
+    pros: "All premium features (multiple event types, payment gateways) are completely free for individuals.",
+    tip: "Cal.com has zero trial limitations and is 100% free and open-source."
   },
   {
     id: "photo",
     category: "📸 Photo Grading & RAW",
     premium: "Adobe Lightroom",
     premiumCost: 10,
-    premiumCostText: "$10/মাস (আনুমানিক ১২০০ টাকা)",
+    premiumCostText: "$10/month (Approx. 1200 BDT)",
     free: "Darktable / RawTherapee",
     freeUrl: "https://www.darktable.org",
-    savings: "বছরে প্রায় ১৪,৪০০ টাকা",
-    pros: "র-ইমেজ (RAW files) প্রফেশনাল কালার গ্রেডিং ও এডিটিংয়ের জন্য অত্যন্ত অ্যাডভান্সড ওপেন সোর্স সফটওয়্যার।",
-    tip: "ডার্কটেবিল ইন্টারফেস লাইটরুমের মতোই এবং এতে কোনো ওয়াটারমার্ক ছাড়াই ফুল রেজোলিউশনে এক্সপোর্ট করা যায়।"
+    savings: "Approx. 14,400 BDT/year",
+    pros: "Highly advanced open-source software for professional RAW image color grading and editing.",
+    tip: "Darktable's UI is highly comparable to Lightroom with no watermark full resolution exports."
   }
 ];
 
@@ -113,46 +113,46 @@ const alternativeTools = [
 const routineRoles = [
   {
     key: "creator",
-    label: "🎥 কনটেন্ট ক্রিয়েটর",
-    description: "ভিডিও স্ক্রিপ্ট রাইটিং, এডিটিং, থাম্বনেইল ডিজাইন ও সোশ্যাল মিডিয়া পাবলিশিংয়ের স্বয়ংক্রিয় পদ্ধতি।",
+    label: "🎥 Content Creator",
+    description: "Automated methods for video scriptwriting, thumbnail generation, video editing, and social media scheduling.",
     schedule: [
-      { time: "সকাল ০৯:০০ - ১০:০০ (স্ক্রিপ্টিং)", tool: "Claude.ai", task: "ডিপ হিউম্যান টোনে ভিডিওর স্ক্রিপ্ট, হুক এবং ফুল সোশ্যাল মিডিয়া আউটলাইন তৈরি করা।", savings: "২ ঘণ্টা স্ক্রিপ্টিং টাইম বাঁচায়" },
-      { time: "সকাল ১০:৩০ - ১১:৩০ (থাম্বনেইল)", tool: "Gemini", task: "ভিডিওর জন্য আকর্ষণীয় এবং রিয়েলিস্টিক থাম্বনেইল আর্ট ও ইমেজ ব্যাকগ্রাউন্ড জেনারেট করা।", savings: "ডিজাইন কস্ট ১০০% ফ্রী" },
-      { time: "দুপুর ১২:০০ - ০২:০০ (শর্টস ভিডিও)", tool: "OpusClip", task: "১টি বড় ভিডিও বা পডকাস্ট ফাইল আপলোড করে অটোমেশন পদ্ধতিতে সেরা ১০টি ভাইরাল শর্টস/রিলস বের করা।", savings: "এডিটিং ও সাবটাইটেল তৈরির ৫ ঘণ্টা সাশ্রয়" },
-      { time: "বিকাল ০৪:০০ - ০৫:০০ (রিসার্চ)", tool: "Grok", task: "টুইটারের রিয়েল-টাইম ট্রেন্ড ও ডাটা সার্চ করে পরবর্তী ভাইরাল ভিডিওর আইডিয়া ও ফ্যাক্টস চেক করা।", savings: "রিসার্চের সময় অর্ধেক করে দেয়" }
+      { time: "09:00 AM - 10:00 AM (Scripting)", tool: "Claude.ai", task: "Generate human-like scripts, hooks, and full multi-platform distribution outlines.", savings: "Saves 2 hours of writing time" },
+      { time: "10:30 AM - 11:30 AM (Thumbnail)", tool: "Gemini", task: "Generate catchy and high-fidelity thumbnail art and backgrounds.", savings: "Saves 100% design cost" },
+      { time: "12:00 PM - 02:00 PM (Shorts Video)", tool: "OpusClip", task: "Upload a long-form video to automatically extract 10 highly engaging viral shorts with captions.", savings: "Saves 5 hours of editing" },
+      { time: "04:00 PM - 05:00 PM (Research)", tool: "Grok", task: "Scan real-time X (Twitter) trends and search live data for next video ideas.", savings: "Cuts research time by half" }
     ]
   },
   {
     key: "freelancer",
-    label: "💼 ফ্রিল্যান্সার / কোডার",
-    description: "ক্লায়েন্ট কমিউনিকেশন, প্রজেক্ট প্রপোজাল তৈরি এবং ফাস্ট কোডিং সলিউশন।",
+    label: "💼 Freelancer / Coder",
+    description: "Client communication, project proposals, and fast bug-fixing solutions.",
     schedule: [
-      { time: "সকাল ০৯:০০ - ০৯:৩০ (কমিউনিকেশন)", tool: "Wispr", task: "মুখে দ্রুত কথা বলে টাইপিং ছাড়াই ক্লায়েন্টদের জন্য ইমেইল ও মেসেজ ড্রাফট কমপ্লিট করা।", savings: "টাইপিং স্পিড ৫ গুণ বাড়ায়" },
-      { time: "সকাল ১০:০০ - ১২:০০ (প্রপোজাল)", tool: "Gamma.app", task: "১টি প্রম্পট দিয়ে প্রজেক্টের জন্য চমৎকার ভিজ্যুয়াল পোর্টফোলিও বা প্রপোজাল স্লাইড জেনারেট করা।", savings: "ডিজাইনে ৩ ঘণ্টা বাঁচায়" },
-      { time: "দুপুর ০২:০০ - ০৫:০০ (মিটিং ট্র্যাকিং)", tool: "Granola.ai", task: "ক্লায়েন্টের সাথে মিটিং চলাকালীন ব্যাকগ্রাউন্ডে সমস্ত ডিসকাশন ট্র্যাক করে অটো-নোটস রেডি করা।", savings: "মিটিং নোট তৈরির ঝামেলা চিরতরে শেষ" },
-      { time: "রাত ০৮:০০ - ১০:০০ (ডেভেলপমেন্ট)", tool: "Claude.ai", task: "জটিল বাগ ফিক্সিং, কোড আর্কিটেকচার অপ্টিমাইজেশন এবং ডিরেক্টরি স্ট্রাকচার তৈরি করা।", savings: "বাগ ফিক্সিংয়ে ঘণ্টার পর ঘণ্টা সাশ্রয়" }
+      { time: "09:00 AM - 09:30 AM (Comms)", tool: "Wispr", task: "Instantly dictate client updates and emails with high-accuracy voice typing.", savings: "Speeds up typing by 5x" },
+      { time: "10:00 AM - 12:00 PM (Proposal)", tool: "Gamma.app", task: "Input a brief prompt to generate gorgeous presentation decks and visual portfolios.", savings: "Saves 3 hours of design work" },
+      { time: "02:00 PM - 05:00 PM (Meeting Track)", tool: "Granola.ai", task: "Keep in background during client meetings to auto-summarize and generate action items.", savings: "Saves hours of manual follow-up logs" },
+      { time: "08:00 PM - 10:00 PM (Dev)", tool: "Claude.ai", task: "Solve complex debugging issues, architecture optimization, and directory layouts.", savings: "Saves hours of troubleshooting" }
     ]
   },
   {
     key: "student",
-    label: "🎓 ছাত্র ও রিসার্চার",
-    description: "পড়াশোনার বিষয়ের সহজ এআই নোটস, অ্যাসাইনমেন্ট স্লাইড এবং পিডিএফ সামারি তৈরি।",
+    label: "🎓 Student & Researcher",
+    description: "Simplifying academic topics, automatic study guides, and visual slide preparation.",
     schedule: [
-      { time: "সকাল ০৮:০০ - ০৯:৩০ (পিডিএফ অ্যানালাইসিস)", tool: "NotebookLM", task: "৩-৪টি বড় অ্যাসাইনমেন্ট বা রিসার্চ পিডিএফ আপলোড করে তা থেকে অডিও পডকাস্ট সামারি তৈরি করা।", savings: "পড়ার সময় ৮০% বাঁচায়" },
-      { time: "সকাল ১০:০০ - ১১:৩০ (কঠিন টপিক)", tool: "Claude.ai", task: "যেকোনো জটিল বৈজ্ঞানিক থিওরি বা কোড অত্যন্ত সহজ ভাষায় বাস্তব জীবনের উদাহরণ দিয়ে ব্যাখ্যা নেওয়া।", savings: "টিউটর ছাড়াই পড়া সহজ করে" },
-      { time: "দুপুর ০২:০০ - ০৩:৩০ (স্লাইড মেকিং)", tool: "Gamma.app", task: "শ্রেণিকক্ষের প্রেজেন্টেশনের জন্য মুহূর্তের মধ্যে একটি প্রফেশনাল পাওয়ারপয়েন্ট স্লাইড ডেক তৈরি করা।", savings: "স্লাইড গোছানোর ৩ ঘণ্টা সাশ্রয়" },
-      { time: "বিকাল ০৫:০০ - ০৬:০০ (ভিজ্যুয়াল লার্নিং)", tool: "Gemini", task: "কোনো ঐতিহাসিক ঘটনা বা জীববিজ্ঞানের ডায়াগ্রামের ভিজ্যুয়াল রিপ্রেজেন্টেশন তৈরি করা।", savings: "সহজে মুখস্থ করতে সাহায্য করে" }
+      { time: "08:00 AM - 09:30 AM (Analysis)", tool: "NotebookLM", task: "Upload assignment PDFs or textbooks to generate deep study guides or audio podcasts.", savings: "Cuts reading time by 80%" },
+      { time: "10:00 AM - 11:30 AM (Tough Topics)", tool: "Claude.ai", task: "Explain complex scientific equations or code blocks using simple analogies.", savings: "Your own 24/7 personalized tutor" },
+      { time: "02:00 PM - 03:30 PM (Slides)", tool: "Gamma.app", task: "Generate sleek presentation slides for classroom assignments in seconds.", savings: "Saves 3 hours of manual formatting" },
+      { time: "05:00 PM - 06:00 PM (Visuals)", tool: "Gemini", task: "Create conceptual diagrams, charts, and historical maps to visually understand complex concepts.", savings: "Boosts memory retention" }
     ]
   },
   {
     key: "founder",
-    label: "🚀 চাকরিজীবী ও উদ্যোক্তা",
-    description: "সেলস ডেক প্রিপারেশন, ডেটা অ্যানালাইসিস এবং প্রফেশনাল মিটিং নোটস ট্র্যাকিং।",
+    label: "🚀 Employee & Founder",
+    description: "Drafting sales pitches, executive summaries, data analytics, and team sync notes.",
     schedule: [
-      { time: "সকাল ০৯:০০ - ১০:০০ (মেইল অটো-ফিড)", tool: "Wispr", task: "কোনো কিবোর্ড ব্যবহার ছাড়া সম্পূর্ণ ভয়েস টাইপিংয়ে দীর্ঘ মেইল ও কোম্পানির নোটিশ লিখে ফেলা।", savings: "টাইপিং ক্লান্তি দূর করে" },
-      { time: "সকাল ১০:৩০ - ১২:৩০ (রিপোর্ট রিডিং)", tool: "NotebookLM", task: "কোম্পানির বার্ষিক সেলস রিপোর্ট বা বিশাল পিডিএফ আপলোড করে সেটির ইনসাইট ও গ্রাফিক্স অ্যানালাইসিস করা।", savings: "রিপোর্ট স্টাডির সময় ৯০% কমায়" },
-      { time: "দুপুর ০২:০০ - ০৪:০০ (মিটিং অটো-নোটস)", tool: "Granola.ai", task: "সমস্ত গুরুত্বপূর্ণ বোর্ড মিটিংয়ের নোটস ও পরবর্তী করনীয় কাজের তালিকা নিজে নিজেই জেনারেট করা।", savings: "ম্যানুয়াল নোট রাইটিং বন্ধ" },
-      { time: "বিকাল ০৪:৩০ - ০৫:৩০ (পিচ ডেক)", tool: "Gamma.app", task: "ইনভেস্টর বা পার্টনারদের দেখানোর জন্য চমৎকার পিচ ডেক স্লাইড মুহূর্তের মধ্যে প্রম্পট দিয়ে তৈরি করা।", savings: "ডিজাইনার নিয়োগের খরচ বাঁচায়" }
+      { time: "09:00 AM - 10:00 AM (Mails)", tool: "Wispr", task: "Hands-free voice typing to write corporate announcements and replies instantly.", savings: "Reduces daily typing fatigue" },
+      { time: "10:30 AM - 12:30 PM (Reports)", tool: "NotebookLM", task: "Analyze annual reports, data sheets, and market spreadsheets for key business insights.", savings: "Reduces reading overhead by 90%" },
+      { time: "02:00 PM - 04:00 PM (Sync Notes)", tool: "Granola.ai", task: "Automatically generate board meeting minutes, decisions, and follow-up emails.", savings: "Zero manual note-taking" },
+      { time: "04:30 PM - 05:30 PM (Pitch Deck)", tool: "Gamma.app", task: "Generate professional investor pitch decks or business cases on the fly.", savings: "Saves high external designer costs" }
     ]
   }
 ];
@@ -161,31 +161,31 @@ const routineRoles = [
 const matchCategories = [
   {
     id: "all",
-    label: "সব ক্যাটাগরি"
+    label: "All Categories"
   },
   {
     id: "automation",
-    label: "⚡ অটোমেশন"
+    label: "⚡ Automation"
   },
   {
     id: "chatbot",
-    label: "💬 চ্যাটবট"
+    label: "💬 Chatbots"
   },
   {
     id: "coding",
-    label: "💻 কোডিং"
+    label: "💻 Coding"
   },
   {
     id: "design",
-    label: "🎨 ডিজাইন ও ইমেজ"
+    label: "🎨 Design & Image"
   },
   {
     id: "presentation",
-    label: "📊 প্রেজেন্টেশন"
+    label: "📊 Presentations"
   },
   {
     id: "video",
-    label: "🎥 ভিডিও এডিটিং"
+    label: "🎥 Video Editing"
   }
 ];
 
@@ -194,67 +194,67 @@ const matchesData = [
     category: "automation",
     title: "Zapier vs Make.com",
     paidTool: "Zapier Premium",
-    paidCost: "$30/মাস",
+    paidCost: "$30/mo",
     freeTool: "Make.com (Free Tier)",
-    verdict: "Make.com বিজয়ী!",
-    reason: "Make-এর ফ্রী সংস্করণে প্রতি মাসে ১০০০টি অ্যাকশন এবং জটিল মাল্টি-স্টেপ অটোমেশন করা সম্ভব, যেখানে জ্যাপিয়ারে মাত্র ১০০টি অ্যাকশন এবং সিঙ্গেল-স্টেপ ফ্রী ট্রায়াল দেওয়া হয়। মেক এর ভিজ্যুয়াল ইন্টারফেসও অনেক চমৎকার।",
-    limitations: "Make-এ এপিআই রেট লিমিটেশন এবং কিছু প্রিমিয়াম কানেকশনে ৫ মিনিটের ডিলে কাজ করতে পারে।",
+    verdict: "Make.com wins!",
+    reason: "Make's free tier provides 1000 free operations per month and allows complex multi-step automated routing, whereas Zapier only gives 100 tasks and single-step free trial rules. Make's visual drag-and-drop map is also outstanding.",
+    limitations: "API rate limits on free plans, and some premium connections may run on a 5-minute interval delay.",
     freeUrl: "https://www.make.com"
   },
   {
     category: "chatbot",
     title: "ChatGPT Plus vs Gemini / Claude Free",
     paidTool: "ChatGPT Plus ($20/mo)",
-    paidCost: "$20/মাস",
+    paidCost: "$20/mo",
     freeTool: "DeepSeek-V3 / Gemini Free",
-    verdict: "DeepSeek-V3 সেরা বিকল্প!",
-    reason: "ডিপসিক থিংকিং মোড দিয়ে কোডিং এবং যেকোনো জটিল সমস্যা ফ্রিতে সমাধান করা যাচ্ছে যা চ্যাটজিপিটি প্লাসের থেকেও অনেক নির্ভুল। গুগল জেমিনি ফ্রীতে আনলিমিটেড লেটেস্ট ওয়েব সার্চ ফিচার দেয় যা প্লাস সাবস্ক্রিপশনের সমতুল্য।",
-    limitations: "ফ্রি চ্যাটবটে পিক আওয়ারে সামান্য স্লো হতে পারে এবং অনেক বড় টেক্সট ইনপুটের লিমিট থাকতে পারে।",
+    verdict: "DeepSeek-V3 wins!",
+    reason: "DeepSeek thinking mode handles advanced coding and logical inquiries with extreme precision completely for free, rivaling ChatGPT Plus. Gemini Free also includes real-time web search for free, matching paid subscription capabilities.",
+    limitations: "Free chat models might face latency during peak hours and have lower contextual input lengths.",
     freeUrl: "https://chat.deepseek.com"
   },
   {
     category: "coding",
     title: "GitHub Copilot vs Codeium",
     paidTool: "GitHub Copilot ($10/mo)",
-    paidCost: "$10/মাস",
+    paidCost: "$10/mo",
     freeTool: "Codeium (Individual: Free forever)",
     freeUrl: "https://codeium.com",
-    verdict: "Codeium বিজয়ী!",
-    reason: "ব্যক্তিগত কোডারদের জন্য কোডিয়াম ১০০% ফ্রী। এটি VS Code, JetBrains সহ প্রায় সব জনপ্রিয় কোড এডিটরে অটো-কমপ্লিশন এবং চমৎকার ইন-লাইন চ্যাট সাপোর্ট প্রদান করে যা কপাইলটের মতোই দ্রুত।",
-    limitations: "কপাইলটের তুলনায় কোডিয়ামের গিটহাব ইন্টিগ্রেশন এবং টিম শেয়ারিং ফিচার কিছুটা সীমিত।",
+    verdict: "Codeium wins!",
+    reason: "Codeium is 100% free for individual developers. It supports autocomplete and interactive chats directly within popular editors like VS Code and JetBrains, performing just as fast as Copilot.",
+    limitations: "Slightly limited enterprise Git repository management and team workspace features compared to Copilot."
   },
   {
     category: "design",
     title: "Midjourney AI vs Microsoft Designer & Leonardo",
     paidTool: "Midjourney Premium",
-    paidCost: "$10 - $30/মাস",
+    paidCost: "$10 - $30/mo",
     freeTool: "Leonardo.ai (Free credits daily) / MS Designer",
     freeUrl: "https://designer.microsoft.com",
-    verdict: "Leonardo & MS Designer টাই!",
-    reason: "মাইক্রোসফট ডিজাইনারে ডেল-ই ৩ (DALL-E 3) ইঞ্জিন ব্যবহার করে সম্পূর্ণ ফ্রীতে এইচডি ইমেজ তৈরি করা যায়। লিওনার্দো এআই-তে প্রতিদিন ১৫০টি ফ্রী ক্রেডিট দেওয়া হয় যা দিয়ে অত্যন্ত রিয়েলিস্টিক আর্ট জেনারেট করা সম্ভব।",
-    limitations: "লিওনার্দো এআই-তে প্রতিদিন ক্রেডিট শেষ হলে পরের দিন পর্যন্ত অপেক্ষা করতে হবে এবং ইমেজ জেনারেশন কিছুটা সময় নেয়।"
+    verdict: "Leonardo & MS Designer Tie!",
+    reason: "Microsoft Designer utilizes the DALL-E 3 engine to generate high-definition artwork completely free. Leonardo.ai provides 150 daily free credits, which are capable of creating stunning, photorealistic render styles.",
+    limitations: "Leonardo daily credits require 24 hours to refresh, and image queue processing can occasionally be delayed."
   },
   {
     category: "presentation",
     title: "Decktopus vs Gamma App",
     paidTool: "Decktopus Pro",
-    paidCost: "$15/মাস",
+    paidCost: "$15/mo",
     freeTool: "Gamma.app (Free credits on signup)",
     freeUrl: "https://gamma.app",
-    verdict: "Gamma.app বিজয়ী!",
-    reason: "গামা অ্যাপে সাইন আপ করলেই ৪০০টি ফ্রী ক্রেডিট পাওয়া যায় যা দিয়ে মুহূর্তের মধ্যে প্রফেশনাল পিডিএফ, প্রেজেন্টেশন স্লাইড ও মাইক্রোসাইট তৈরি করা যায়। এটি স্লাইডের মাঝে ছবি ও চার্ট চমৎকারভাবে সাজাতে পারে।",
-    limitations: "ফ্রী সংস্করণে প্রতিটি স্লাইডের নিচে 'Made with Gamma' ওয়াটারমার্ক থাকে এবং ক্রেডিট ফুরিয়ে গেলে কাস্টম প্রম্পট রান করা যায় না।"
+    verdict: "Gamma.app wins!",
+    reason: "Gamma provides 400 free credits upon signing up, which is enough to generate high-quality slides, PDF documents, and microsites in a single click. It automatically positions images, layout grids, and interactive graphics beautifully.",
+    limitations: "Free version includes a 'Made with Gamma' watermark banner and requires premium credits for subsequent runs."
   },
   {
     category: "video",
     title: "RunwayML vs CapCut Desktop & DaVinci",
     paidTool: "RunwayML ($15/mo)",
-    paidCost: "$15/মাস",
+    paidCost: "$15/mo",
     freeTool: "CapCut (Desktop) / DaVinci Resolve (Free)",
     freeUrl: "https://www.capcut.com",
-    verdict: "CapCut ও DaVinci বিজয়ী!",
-    reason: "ক্যাপকাট ডেক্সটপে জটিল ভিডিও এডিটিং, এআই সাবটাইটেল, ভয়েস চেঞ্জার এবং অটোমেশন ট্র্যাকিং সম্পূর্ণ ফ্রীতে করা যায়। এছাড়া প্রফেশনাল কালার গ্রেডিংয়ের জন্য ড্যাভিঞ্চি রিজলভ একটি বিশ্বমানের সম্পূর্ণ ফ্রী সফটওয়্যার।",
-    limitations: "ক্যাপকাটের কিছু প্রিমিয়াম এআই ট্রানজিশন ব্যবহারের জন্য পেইড সাবস্ক্রিপশন প্রয়োজন হতে পারে।"
+    verdict: "CapCut & DaVinci Win!",
+    reason: "CapCut Desktop provides professional-grade timeline video editing, AI auto-captions, voice changers, and tracking completely free. DaVinci Resolve is an industry-standard, world-class video coloring and production program available for free.",
+    limitations: "CapCut may hide certain specialized transition filters under a paid subscription banner."
   }
 ];
 
@@ -309,15 +309,15 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
           <div className="relative z-10 space-y-4">
             <div className="flex items-center gap-2 text-indigo-400">
               <Sparkles className="w-5 h-5 animate-pulse" />
-              <span className="text-xs font-bold uppercase tracking-wider">স্মার্ট এআই সেভিংস ক্যালকুলেটর</span>
+              <span className="text-xs font-bold uppercase tracking-wider">Smart AI Savings Calculator</span>
             </div>
             
             <h3 className="text-xl sm:text-2xl font-extrabold leading-snug">
-              আপনি কত টাকা অপচয় থেকে বাঁচাতে পারবেন?
+              How much money can you save from AI subscriptions?
             </h3>
             
             <p className="text-sm text-slate-300 max-w-xl leading-relaxed">
-              নিচের টুলগুলো সিলেক্ট করুন যা আপনি পেইড সাবস্ক্রিপশনের বদলে ফ্রী অল্টারনেটিভ দিয়ে রিপ্লেস করতে চান। ম্যাজিক দেখুন!
+              Select the tools below that you want to replace with free alternatives instead of paying for premium plans. Let's see the magic!
             </p>
 
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-3">
@@ -335,7 +335,7 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
                   >
                     <div className="text-[10px] font-bold truncate opacity-85 mb-1">{tool.category}</div>
                     <div className="text-xs font-bold truncate">{tool.premium.split(" ")[0]}</div>
-                    <div className="text-[10px] text-emerald-400 font-bold mt-1.5">+${tool.premiumCost}/মাস বাঁচবে</div>
+                    <div className="text-[10px] text-emerald-400 font-bold mt-1.5">+${tool.premiumCost}/mo saved</div>
                     {isSelected && (
                       <div className="absolute top-2 right-2 bg-indigo-500 text-white rounded-full p-0.5">
                         <Check className="w-2.5 h-2.5" />
@@ -349,19 +349,19 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
             {/* Total Savings Display */}
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between border-t border-slate-800 pt-5 mt-4 gap-4">
               <div>
-                <div className="text-xs text-slate-400 font-semibold mb-1">মোট প্রতি মাসে আনুমানিক সাশ্রয়:</div>
+                <div className="text-xs text-slate-400 font-semibold mb-1">Estimated Monthly Savings:</div>
                 <div className="text-2xl sm:text-3xl font-black text-emerald-400 flex items-baseline gap-1">
                   <span>${totalSavedMonthly}</span>
-                  <span className="text-sm font-semibold text-slate-300">/মাস</span>
+                  <span className="text-sm font-semibold text-slate-300">/month</span>
                 </div>
               </div>
               
               <div className="bg-emerald-500/15 border border-emerald-500/25 px-5 py-3 rounded-2xl flex items-center gap-3 w-full sm:w-auto">
                 <Flame className="w-8 h-8 text-emerald-400 shrink-0 animate-bounce" />
                 <div>
-                  <div className="text-[10px] text-emerald-300 font-extrabold uppercase tracking-wider">বার্ষিক মোট সাশ্রয় (টাকায়)</div>
+                  <div className="text-[10px] text-emerald-300 font-extrabold uppercase tracking-wider">Annual Estimated Savings</div>
                   <div className="text-lg sm:text-xl font-black text-white">
-                    ৳ {totalSavedYearlyTaka.toLocaleString("bn-BD")} টাকা!
+                    ৳ {totalSavedYearlyTaka.toLocaleString("en-US")} BDT!
                   </div>
                 </div>
               </div>
@@ -372,15 +372,15 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
         {/* Directory Header with Search */}
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
           <div>
-            <h4 className="text-sm font-bold text-slate-800">সেরা ফ্রি অল্টারনেটিভ ডিরেক্টরি তালিকা</h4>
-            <p className="text-xs text-slate-400">সহজেই পেইড টুলের চমৎকার ফ্রী ও ওপেন সোর্স বিকল্পসমূহ খুঁজুন</p>
+            <h4 className="text-sm font-bold text-slate-800">Best Free Alternatives Directory</h4>
+            <p className="text-xs text-slate-400">Easily find excellent free & open-source options for paid tools</p>
           </div>
 
           <div className="relative w-full sm:w-72">
             <Search className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              placeholder="টুল বা ক্যাটাগরি খুঁজুন..."
+              placeholder="Search tools or categories..."
               value={searchQuery}
               onChange={(e) => setSearchQuery(e.target.value)}
               className="w-full pl-10 pr-4 py-2.5 text-xs rounded-xl border border-slate-200 bg-white focus:border-indigo-500 focus:ring-2 focus:ring-indigo-100 outline-none transition-all"
@@ -398,13 +398,13 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
                     {tool.category}
                   </span>
                   <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-md">
-                    ৳ {tool.savings} সাশ্রয়
+                    Saves {tool.savings}
                   </span>
                 </div>
 
                 <div className="grid grid-cols-11 items-center gap-1 mb-4">
                   <div className="col-span-5 bg-slate-50 border border-slate-100 rounded-xl p-2.5 text-center">
-                    <span className="text-[10px] text-slate-400 font-bold block mb-1">পেইড সাবস্ক্রিপশন</span>
+                    <span className="text-[10px] text-slate-400 font-bold block mb-1">Paid Subscription</span>
                     <h5 className="text-xs font-black text-rose-600 line-clamp-1">{tool.premium}</h5>
                     <span className="text-[10px] text-slate-400 font-mono mt-0.5 block">{tool.premiumCostText}</span>
                   </div>
@@ -412,19 +412,19 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
                   <div className="col-span-1 text-center font-bold text-slate-350 text-xs">VS</div>
                   
                   <div className="col-span-5 bg-emerald-50/50 border border-emerald-100/60 rounded-xl p-2.5 text-center">
-                    <span className="text-[10px] text-emerald-600 font-bold block mb-1">সেরা ফ্রি অল্টারনেটিভ</span>
+                    <span className="text-[10px] text-emerald-600 font-bold block mb-1">Best Free Alternative</span>
                     <h5 className="text-xs font-black text-emerald-700 line-clamp-1">{tool.free}</h5>
-                    <span className="text-[10px] text-emerald-500 font-extrabold mt-0.5 block">১০০% ফ্রী / ওপেন-সোর্স</span>
+                    <span className="text-[10px] text-emerald-500 font-extrabold mt-0.5 block">100% Free / Open-Source</span>
                   </div>
                 </div>
 
                 <div className="space-y-2 mb-4">
                   <div className="bg-slate-50/50 rounded-xl p-3 border border-slate-100 text-xs leading-relaxed text-slate-700">
-                    <span className="font-bold text-slate-800 block text-[10px] uppercase mb-0.5">কেন এটি সেরা:</span>
+                    <span className="font-bold text-slate-800 block text-[10px] uppercase mb-0.5">Why it wins:</span>
                     {tool.pros}
                   </div>
                   <div className="bg-amber-50/40 rounded-xl p-3 border border-amber-100/40 text-xs leading-relaxed text-amber-900">
-                    <span className="font-bold text-amber-800 block text-[10px] uppercase mb-0.5">মাস্টার প্রো-টিপ:</span>
+                    <span className="font-bold text-amber-800 block text-[10px] uppercase mb-0.5">Master Pro-Tip:</span>
                     {tool.tip}
                   </div>
                 </div>
@@ -437,7 +437,7 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
                   rel="noreferrer"
                   className="flex-1 inline-flex items-center justify-center gap-1.5 text-xs font-bold py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-xs transition-all cursor-pointer"
                 >
-                  <span>টুলটিতে ভিজিট করুন</span>
+                  <span>Visit Tool Website</span>
                   <ExternalLink className="w-3.5 h-3.5" />
                 </a>
 
@@ -448,7 +448,7 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
                       ? "bg-emerald-50 border-emerald-200 text-emerald-600" 
                       : "bg-slate-50 border-slate-150 hover:bg-slate-100 text-slate-500"
                   }`}
-                  title="গাইড কপি করুন"
+                  title="Copy Guide"
                 >
                   {copiedIndex === index ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                 </button>
@@ -469,8 +469,8 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
         {/* Role Selector Header */}
         <div className="bg-slate-50 border border-slate-100 p-5 rounded-3xl space-y-4">
           <div>
-            <h4 className="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-1.5">আপনার কাজের ক্ষেত্র নির্বাচন করুন:</h4>
-            <p className="text-xs text-slate-500">আপনার পেশা অনুযায়ী এআই টুলগুলোকে রুটিনে ফিট করে দেওয়া হয়েছে</p>
+            <h4 className="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-1.5">Select your profession/role:</h4>
+            <p className="text-xs text-slate-500">Discover how to slot these key AI tools perfectly into your daily routine</p>
           </div>
           
           <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
@@ -486,15 +486,14 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
                       : "bg-white text-slate-600 border-slate-150 hover:bg-slate-50 hover:text-slate-800"
                   }`}
                 >
-                  <span className="text-md">{role.label.split(" ")[0]}</span>
-                  <span className="font-bold">{role.label.split(" ")[1]}</span>
+                  <span className="font-bold">{role.label}</span>
                 </button>
               );
             })}
           </div>
 
           <div className="border-t border-slate-200/50 pt-3 text-xs leading-relaxed text-slate-600">
-            <span className="font-bold text-slate-800">পেশার প্রোফাইল:</span> {roleData.description}
+            <span className="font-bold text-slate-800">Profession Profile:</span> {roleData.description}
           </div>
         </div>
 
@@ -502,10 +501,10 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
         <div className="flex items-center justify-between">
           <h4 className="text-xs font-bold text-slate-400 uppercase tracking-wider flex items-center gap-1.5">
             <Clock className="w-4 h-4 text-indigo-500" />
-            দৈনিক এআই-পাওয়ার্ড রুটিন পাইপলাইন (প্রতিদিন ২০+ ঘণ্টা সেভ করুন)
+            Daily AI-Powered Pipeline (Save 20+ hours weekly)
           </h4>
           <span className="text-[10px] font-bold text-emerald-600 bg-emerald-50 border border-emerald-100 px-2 py-0.5 rounded-full">
-            ১০০% কার্যকারী শিডিউল
+            100% Actionable Schedule
           </span>
         </div>
 
@@ -537,7 +536,7 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
                     </span>
 
                     <div className="flex items-center gap-1.5 self-start sm:self-center">
-                      <span className="text-[10px] font-bold text-slate-400">ব্যবহৃত এআই:</span>
+                      <span className="text-[10px] font-bold text-slate-400">AI Tool Used:</span>
                       <a 
                         href={toolUrl} 
                         target="_blank" 
@@ -550,7 +549,7 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
                     </div>
                   </div>
 
-                  <h5 className="text-sm font-bold text-slate-800 mb-2">নির্দিষ্ট কাজ ও কর্মপদ্ধতি:</h5>
+                  <h5 className="text-sm font-bold text-slate-800 mb-2">Specific Workflow & Steps:</h5>
                   <p className="text-xs text-slate-600 leading-relaxed mb-4">
                     {item.task}
                   </p>
@@ -558,7 +557,7 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
                   <div className="bg-emerald-50/50 border border-emerald-100/50 rounded-xl p-3 text-xs text-emerald-800 flex items-center justify-between">
                     <div className="flex items-center gap-1.5 font-bold">
                       <CheckCircle2 className="w-4 h-4 text-emerald-500 shrink-0" />
-                      সময় সাশ্রয়ী আউটপুট:
+                      Time Saved / Output:
                     </div>
                     <span className="font-extrabold">{item.savings}</span>
                   </div>
@@ -572,19 +571,19 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
         <div className="bg-slate-900 text-white rounded-3xl p-6 space-y-4">
           <h4 className="text-sm font-extrabold flex items-center gap-2 text-indigo-400 border-b border-slate-800 pb-3">
             <Layers className="w-4.5 h-4.5 text-indigo-400" />
-            এই ৮টি প্রফেশনাল এআই টুলের সরাসরি লিঙ্ক ও পরিচিতি
+            Direct Links & Overviews for these 8 Essential AI Tools
           </h4>
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {[
-              { name: "Claude.ai", desc: "সেরা হিউম্যান-লাইক টেক্সট ও কোড রাইটার", url: "https://claude.ai" },
-              { name: "Gamma.app", desc: "১ ক্লিকে প্রেজেন্টেশন ও স্লাইড ডেক মেকার", url: "https://gamma.app" },
-              { name: "NotebookLM", desc: "গুগলের পিডিএফ স্টাডি এবং পডকাস্ট জেনারেটর", url: "https://notebooklm.google.com" },
-              { name: "Grok AI", desc: "টুইটারের এক্সক্লুসিভ লাইভ ডাটা সার্চ এআই", url: "https://x.com/i/grok" },
-              { name: "Gemini Image", desc: "গুগলের হাই-কোয়ালিটি নিখুঁত ইমেজ জেনারেটর", url: "https://gemini.google.com" },
-              { name: "OpusClip", desc: "লং ভিডিও থেকে ১ ক্লিকে ভাইরাল শর্টস মেকার", url: "https://www.opus.pro" },
-              { name: "Granola.ai", desc: "ব্যাকগ্রাউন্ডে মিটিংয়ের অটোমেটিক নোটস ট্র্যাকার", url: "https://granola.ai" },
-              { name: "Wispr Flow", desc: "উইস্পার চালিত ৫ গুণ দ্রুত ভয়েস টাইপিং", url: "https://www.flowy.com" }
+              { name: "Claude.ai", desc: "Best human-like writing and code generation companion", url: "https://claude.ai" },
+              { name: "Gamma.app", desc: "1-click interactive presentation decks and landing pages", url: "https://gamma.app" },
+              { name: "NotebookLM", desc: "Google's revolutionary PDF study guide and voice podcast creator", url: "https://notebooklm.google.com" },
+              { name: "Grok AI", desc: "X's exclusive real-time live data and search chatbot", url: "https://x.com/i/grok" },
+              { name: "Gemini Image", desc: "Google's ultra-realistic precise image generator", url: "https://gemini.google.com" },
+              { name: "OpusClip", desc: "1-click short video clip converter with auto captions", url: "https://www.opus.pro" },
+              { name: "Granola.ai", desc: "Automatic background meeting companion and notepad tracker", url: "https://granola.ai" },
+              { name: "Wispr Flow", desc: "Whisper-powered 5x faster voice dictation and typing tool", url: "https://www.flowy.com" }
             ].map((tool, idx) => (
               <a
                 key={idx}
@@ -659,29 +658,29 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
               {/* Side-by-Side breakdown */}
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="bg-rose-50/10 border border-rose-100/40 rounded-2xl p-4">
-                  <div className="text-[10px] font-extrabold text-rose-500 uppercase tracking-wider mb-1.5">পেইড লিডার</div>
+                  <div className="text-[10px] font-extrabold text-rose-500 uppercase tracking-wider mb-1.5">Paid Standard</div>
                   <h5 className="text-sm font-bold text-slate-800">{match.paidTool}</h5>
-                  <p className="text-xs text-slate-500 mt-1">খরচ: {match.paidCost}</p>
+                  <p className="text-xs text-slate-500 mt-1">Cost: {match.paidCost}</p>
                 </div>
 
                 <div className="bg-emerald-50/15 border border-emerald-100/40 rounded-2xl p-4">
-                  <div className="text-[10px] font-extrabold text-emerald-600 uppercase tracking-wider mb-1.5">সেরা ফ্রি অল্টারনেটিভ</div>
+                  <div className="text-[10px] font-extrabold text-emerald-600 uppercase tracking-wider mb-1.5">Best Free Alternative</div>
                   <h5 className="text-sm font-bold text-slate-800">{match.freeTool}</h5>
-                  <p className="text-xs text-slate-500 mt-1">১০০% ফ্রি-টায়ার বা লাইফটাইম ফ্রি</p>
+                  <p className="text-xs text-slate-500 mt-1">100% Free / Free Tier</p>
                 </div>
               </div>
 
               {/* Detailed reason & Verdict comparison */}
               <div className="space-y-3">
                 <div className="bg-indigo-50/35 border border-indigo-100/40 rounded-2xl p-4 text-xs leading-relaxed text-slate-700">
-                  <span className="font-bold text-indigo-900 block text-[10px] uppercase mb-1">কেন ফ্রি সংস্করণটি বিজয়ী:</span>
+                  <span className="font-bold text-indigo-900 block text-[10px] uppercase mb-1">Why Free Alternative Wins:</span>
                   {match.reason}
                 </div>
 
                 <div className="bg-slate-50 rounded-2xl p-4 text-xs leading-relaxed text-slate-600 border border-slate-100 flex gap-2">
                   <AlertTriangle className="w-4 h-4 text-slate-400 shrink-0 mt-0.5" />
                   <div>
-                    <span className="font-bold text-slate-700 block text-[10px] uppercase mb-0.5">ফ্রি সংস্করণের মূল সীমাবদ্ধতা:</span>
+                    <span className="font-bold text-slate-700 block text-[10px] uppercase mb-0.5">Free Version Key Limitations:</span>
                     {match.limitations}
                   </div>
                 </div>
@@ -696,7 +695,7 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
                     rel="noreferrer"
                     className="inline-flex items-center gap-1.5 text-xs font-bold py-2 px-4 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl shadow-xs cursor-pointer"
                   >
-                    <span>ফ্রি বিকল্পটি শুরু করুন</span>
+                    <span>Start Free Alternative</span>
                     <ExternalLink className="w-3.5 h-3.5" />
                   </a>
                 </div>
@@ -718,7 +717,7 @@ export default function AiAlternativesView({ promptId }: AiAlternativesViewProps
     default:
       return (
         <div className="p-8 text-center text-slate-400 text-xs">
-          কোনো কাস্টম ইনফরমেশন মডিউল পাওয়া যায়নি।
+          No custom information module found for this prompt.
         </div>
       );
   }

@@ -72,17 +72,17 @@ export default function SubscriptionModal({
     
     if (code === "CRITICAL30") {
       setAppliedDiscount(0.3);
-      setCouponSuccess("৩০% ডিসকাউন্ট কোড সফলভাবে যুক্ত হয়েছে!");
+      setCouponSuccess("30% discount coupon applied successfully!");
     } else if (code === "FREEVIP") {
       setAppliedDiscount(1.0);
-      setCouponSuccess("১০০% ডিসকাউন্ট! কোড সফলভাবে যুক্ত হয়েছে!");
+      setCouponSuccess("100% discount! Code applied successfully!");
     } else if (code === "HURRY50") {
       setAppliedDiscount(0.5);
-      setCouponSuccess("৫০% বিশেষ ডিসকাউন্ট কোড সফলভাবে যুক্ত হয়েছে!");
+      setCouponSuccess("50% special discount coupon applied successfully!");
     } else if (!code) {
-      setCouponError("দয়া করে একটি কুপন কোড লিখুন।");
+      setCouponError("Please enter a coupon code.");
     } else {
-      setCouponError("অকার্যকর কুপন কোড! চেষ্টা করুন: CRITICAL30 বা FREEVIP");
+      setCouponError("Invalid coupon code! Try: CRITICAL30 or FREEVIP");
     }
   };
 
@@ -91,15 +91,15 @@ export default function SubscriptionModal({
     e.preventDefault();
     
     if (paymentMethod === "mobile" && !mobileNumber) {
-      alert("দয়া করে আপনার প্রেরক মোবাইল নাম্বারটি প্রদান করুন।");
+      alert("Please provide your sender mobile number.");
       return;
     }
     if (paymentMethod === "mobile" && !transactionId) {
-      alert("দয়া করে পেমেন্টের ট্রানজেকশন আইডি (TxID) প্রদান করুন।");
+      alert("Please provide the transaction ID (TxID).");
       return;
     }
     if (paymentMethod === "card" && (!cardNumber || !cardExpiry || !cardCvv)) {
-      alert("দয়া করে কার্ডের সকল তথ্য প্রদান করুন।");
+      alert("Please fill in all card details.");
       return;
     }
 
@@ -108,21 +108,21 @@ export default function SubscriptionModal({
 
     const getOperatorName = (op: string) => {
       switch(op) {
-        case "bkash": return "বিকাশ";
-        case "nagad": return "নগদ";
-        case "rocket": return "রকেট";
-        case "upay": return "উপায়";
-        default: return "মোবাইল ব্যাংকিং";
+        case "bkash": return "bKash";
+        case "nagad": return "Nagad";
+        case "rocket": return "Rocket";
+        case "upay": return "Upay";
+        default: return "Mobile Banking";
       }
     };
 
     const steps = [
-      "পেমেন্ট সার্ভারের সাথে সংযোগ স্থাপন করা হচ্ছে...",
+      "Connecting to payment gateway...",
       paymentMethod === "mobile" 
-        ? `${getOperatorName(mobileOperator)} ট্রানজেকশন আইডি ${transactionId} যাচাই করা হচ্ছে...`
-        : "কার্ডের বিবরণ ও ব্যালেন্স যাচাই করা হচ্ছে...",
-      "পেমেন্ট রিকোয়েস্ট ডাটাবেজে সাবমিট করা হচ্ছে...",
-      "ধন্যবাদ! আপনার পেমেন্ট রিকোয়েস্টটি পেন্ডিং অবস্থায় সিস্টেমে জমা হয়েছে।"
+        ? `Verifying ${getOperatorName(mobileOperator)} transaction ID ${transactionId}...`
+        : "Verifying card details and balance...",
+      "Submitting payment request to database...",
+      "Thank you! Your payment request is pending approval in our system."
     ];
 
     // Save actual payment request metadata in Firestore
@@ -169,7 +169,7 @@ export default function SubscriptionModal({
   };
 
   const handleDowngrade = () => {
-    if (window.confirm("আপনি কি নিশ্চিতভাবে ফ্রি প্ল্যানে ফিরে যেতে চান?")) {
+    if (window.confirm("Are you sure you want to downgrade to the free plan?")) {
       onUpgradeSuccess("Free");
       setIsSuccess(false);
       onClose();
@@ -180,7 +180,7 @@ export default function SubscriptionModal({
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 overflow-y-auto">
       {/* Backdrop */}
       <motion.div 
-        initial={{ opacity: 0 }}
+         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         exit={{ opacity: 0 }}
         onClick={onClose}
@@ -206,18 +206,18 @@ export default function SubscriptionModal({
           <div>
             <div className="inline-flex items-center gap-1 px-3 py-1 bg-indigo-500/10 text-indigo-300 border border-indigo-500/20 rounded-full text-xs font-semibold mb-4">
               <Crown className="w-3.5 h-3.5 text-indigo-400" />
-              প্রিমিয়াম মেম্বারশিপ পোর্টাল
+              Premium Membership Portal
             </div>
-            <h2 className="text-2xl font-black tracking-tight mb-2">ক্রিটিক্যাল থিংকিং প্রো</h2>
+            <h2 className="text-2xl font-black tracking-tight mb-2">Critical Thinking Pro</h2>
             <p className="text-xs text-slate-400 leading-relaxed mb-6">
-              আপনার চিন্তার গভীরতা ১০ গুণ বৃদ্ধি করুন এবং সব এক্সক্লুসিভ প্রম্পট ও কিলার বিজনেস স্ট্র্যাটেজি আনলক করুন।
+              Multiply your thought depth by 10x and unlock all exclusive prompts and killer business strategies.
             </p>
 
             {currentTier === "Free" && (
               <div className="mb-6 bg-slate-800/60 rounded-2xl p-4 border border-slate-700/50">
                 <div className="flex items-center justify-between text-[11px] text-slate-300 font-medium mb-1.5">
-                  <span>ফ্রি ট্রায়াল ব্যবহারের লিমিট</span>
-                  <span className="font-mono text-indigo-400 font-bold">{accessedCount} / ৫ ব্যবহৃত</span>
+                  <span>Free Trial Limit</span>
+                  <span className="font-mono text-indigo-400 font-bold">{accessedCount} / 5 Used</span>
                 </div>
                 <div className="w-full bg-slate-700 h-1.5 rounded-full overflow-hidden relative">
                   <div 
@@ -227,11 +227,11 @@ export default function SubscriptionModal({
                 </div>
                 {accessedCount >= 5 ? (
                   <p className="text-[10px] text-amber-400 font-semibold mt-2">
-                    ⚠️ আপনার ৫টি ফ্রি ক্রেডিট শেষ হয়েছে। নতুন প্রম্পট ও ফিচার দেখতে আপগ্রেড করুন।
+                    ⚠️ Your 5 free credits are exhausted. Upgrade to unlock new prompts.
                   </p>
                 ) : (
                   <p className="text-[10px] text-slate-400 mt-2">
-                    আপনি আরও {5 - accessedCount}টি কিলার কনটেন্ট ফ্রিতে এক্সেস করতে পারবেন।
+                    You can access {5 - accessedCount} more premium contents for free.
                   </p>
                 )}
               </div>
@@ -244,8 +244,8 @@ export default function SubscriptionModal({
                   <Check className="w-3 h-3 text-indigo-400" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-200">১৩৫টি সুপার কগনিティブ প্রম্পট</p>
-                  <p className="text-[10px] text-slate-400">ম্যাককিনসে, হরমোজি ও গ্রোক ক্যাটাগরির সবগুলো প্রম্পট ওপেন</p>
+                  <p className="text-xs font-bold text-slate-200">135+ Super Cognitive Prompts</p>
+                  <p className="text-[10px] text-slate-400">Unlock all prompts from McKinsey, Hormozi, and Grok categories</p>
                 </div>
               </div>
 
@@ -254,8 +254,8 @@ export default function SubscriptionModal({
                   <Check className="w-3 h-3 text-indigo-400" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-200">এক্সক্লুসিভ স্ট্যাটাস ব্যাজ</p>
-                  <p className="text-[10px] text-slate-400">আপনার ইউজার প্রোফাইলে গোল্ডেন বা প্ল্যাটিনাম মেম্বার ব্যাজ</p>
+                  <p className="text-xs font-bold text-slate-200">Exclusive Status Badge</p>
+                  <p className="text-[10px] text-slate-400">Get a golden or platinum premium member badge on your profile</p>
                 </div>
               </div>
 
@@ -264,8 +264,8 @@ export default function SubscriptionModal({
                   <Check className="w-3 h-3 text-indigo-400" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-200">কাস্টম প্যারামিটার জেনারেটর</p>
-                  <p className="text-[10px] text-slate-400">যেকোনো জটিল প্রম্পটকে মুহূর্তের মধ্যে মডিফাই করে কপি করার সুবিধা</p>
+                  <p className="text-xs font-bold text-slate-200">Custom Parameter Generator</p>
+                  <p className="text-[10px] text-slate-400">Modify any complex prompt on the fly with live custom forms</p>
                 </div>
               </div>
 
@@ -274,8 +274,8 @@ export default function SubscriptionModal({
                   <Check className="w-3 h-3 text-indigo-400" />
                 </div>
                 <div>
-                  <p className="text-xs font-bold text-slate-200">কোনো রিনিউয়াল ফি নেই</p>
-                  <p className="text-[10px] text-slate-400">একবার অ্যাক্টিভেট করলেই সম্পূর্ণ প্যাকেজ আনলক</p>
+                  <p className="text-xs font-bold text-slate-200">No Renewal Fees</p>
+                  <p className="text-[10px] text-slate-400">Lifetime access to the current bundle once activated</p>
                 </div>
               </div>
             </div>
@@ -291,7 +291,7 @@ export default function SubscriptionModal({
                 onClick={handleDowngrade}
                 className="text-[10px] text-left text-red-400 hover:text-red-300 underline cursor-pointer hover:no-underline font-semibold mt-2"
               >
-                ফ্রি প্ল্যানে ডাউনগ্রেড করুন
+                Downgrade to Free Plan
               </button>
             )}
           </div>
@@ -314,9 +314,9 @@ export default function SubscriptionModal({
                       <Clock className="w-8 h-8" />
                     </div>
                     <div className="space-y-2">
-                      <h3 className="text-xl font-extrabold text-slate-900">রিকোয়েস্ট পেন্ডিং রয়েছে ⏳</h3>
+                      <h3 className="text-xl font-extrabold text-slate-900">Request Pending ⏳</h3>
                       <p className="text-xs text-slate-500 max-w-md mx-auto">
-                        আপনার পেমেন্ট রিকোয়েস্টটি সফলভাবে সিস্টেমে জমা দেওয়া হয়েছে। আমাদের এডমিন প্যানেল আপনার প্রেরক নাম্বার ও ট্রানজেকশন আইডি ({transactionId || "N/A"}) যাচাই করে দ্রুত সাবস্ক্রিপশনটি সক্রিয় করে দেবে।
+                        Your payment request has been successfully submitted. Our admin panel will verify your sender number and transaction ID ({transactionId || "N/A"}) to activate your premium subscription soon.
                       </p>
                     </div>
                   </>
@@ -326,9 +326,9 @@ export default function SubscriptionModal({
                       <Trophy className="w-8 h-8" />
                     </div>
                     <div className="space-y-2">
-                      <h3 className="text-xl font-extrabold text-slate-900">সাবস্ক্রিপশন সফল হয়েছে! 🎉</h3>
+                      <h3 className="text-xl font-extrabold text-slate-900">Subscription Successful! 🎉</h3>
                       <p className="text-xs text-slate-500 max-w-md mx-auto">
-                        আপনার প্রোফাইল সফলভাবে আপগ্রেড করা হয়েছে। এখন আপনি প্রিমিয়াম মেম্বার হিসেবে সমস্ত ফিচার আনলক অবস্থায় উপভোগ করতে পারবেন।
+                        Your profile has been successfully upgraded. You can now enjoy all premium features unlocked.
                       </p>
                     </div>
                   </>
@@ -336,33 +336,33 @@ export default function SubscriptionModal({
 
                 <div className="p-4 bg-slate-50 border border-slate-100 rounded-xl inline-block text-left text-xs space-y-1.5 font-mono max-w-sm w-full mx-auto">
                   <div className="flex justify-between">
-                    <span className="text-slate-400">মেম্বারশিপ স্ট্যাটাস:</span>
+                    <span className="text-slate-400">Membership Status:</span>
                     <span className={`font-extrabold uppercase ${submittedStatus === "pending" ? "text-amber-600 animate-pulse" : "text-indigo-600"}`}>
                       {submittedStatus === "pending" ? "PENDING APPROVAL" : "ACTIVE"}
                     </span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">পরিকল্পিত প্ল্যান:</span>
+                    <span className="text-slate-400">Subscription Plan:</span>
                     <span className="text-slate-700 font-bold">{selectedPlan === "pro" ? "Pro Plan" : "Executive Plan"} ({billingCycle === "yearly" ? " Yearly" : " Monthly"})</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-slate-400">পেমেন্ট মেথড:</span>
+                    <span className="text-slate-400">Payment Method:</span>
                     <span className="text-slate-700 capitalize">{paymentMethod === "mobile" ? `${mobileOperator} Mobile` : "Card / Visa"}</span>
                   </div>
                   {paymentMethod === "mobile" && (
                     <>
                       <div className="flex justify-between">
-                        <span className="text-slate-400">প্রেরক নাম্বার:</span>
+                        <span className="text-slate-400">Sender Number:</span>
                         <span className="text-slate-700 font-bold">{mobileNumber}</span>
                       </div>
                       <div className="flex justify-between">
-                        <span className="text-slate-400">ট্রানজেকশন আইডি:</span>
+                        <span className="text-slate-400">Transaction ID:</span>
                         <span className="text-slate-700 font-bold uppercase">{transactionId}</span>
                       </div>
                     </>
                   )}
                   <div className="flex justify-between border-t border-slate-200/50 pt-1.5 font-bold">
-                    <span className="text-slate-700">পরিশোধিত মূল্য:</span>
+                    <span className="text-slate-700">Paid Amount:</span>
                     <span className="text-slate-900">{finalPrice} BDT</span>
                   </div>
                 </div>
@@ -372,7 +372,7 @@ export default function SubscriptionModal({
                     onClick={onClose}
                     className="px-6 py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs font-bold tracking-wider transition-all shadow-md shadow-indigo-600/10 cursor-pointer"
                   >
-                    লাইব্রেরিতে ফিরে যান
+                    Return to Library
                   </button>
                 </div>
               </motion.div>
@@ -389,18 +389,18 @@ export default function SubscriptionModal({
                   <div className="absolute inset-0 border-4 border-indigo-600 rounded-full border-t-transparent animate-spin"></div>
                 </div>
                 <div className="space-y-2">
-                  <h3 className="text-md font-extrabold text-slate-900">পেমেন্ট প্রসেসিং হচ্ছে</h3>
+                  <h3 className="text-md font-extrabold text-slate-900">Payment Processing</h3>
                   <p className="text-xs text-indigo-600 font-mono animate-pulse">{[
-                    "পেমেন্ট গেটওয়ের সাথে সংযোগ স্থাপন করা হচ্ছে...",
+                    "Connecting to secure payment gateway...",
                     paymentMethod === "mobile" 
-                      ? `${mobileOperator === "bkash" ? "বিকাশ" : mobileOperator === "nagad" ? "নগদ" : "রকেট"} OTP ভেরিফিকেশন করা হচ্ছে...`
-                      : "কার্ডের বিবরণ ও ব্যালেন্স যাচাই করা হচ্ছে...",
-                    "অ্যাকাউন্টে প্রিমিয়াম সাবস্ক্রিপশন রেজিস্টার করা হচ্ছে...",
-                    "অভিনন্দন! আপনার সাবস্ক্রিপশন সম্পন্ন হয়েছে!"
+                      ? `Verifying ${mobileOperator === "bkash" ? "bKash" : mobileOperator === "nagad" ? "Nagad" : "Rocket"} OTP...`
+                      : "Verifying card details and account balance...",
+                    "Registering premium subscription to your account...",
+                    "Congratulations! Your subscription is complete!"
                   ][processingStep]}</p>
                 </div>
                 <p className="text-[10px] text-slate-400 max-w-xs mx-auto">
-                  দয়া করে ব্রাউজার উইন্ডো বন্ধ করবেন না বা রিলোড করবেন না। এই সিকিউর পেমেন্ট কয়েক সেকেন্ড সময় নিতে পারে।
+                  Please do not close this browser window or reload. This secure transaction may take a few seconds.
                 </p>
               </motion.div>
             ) : (
@@ -413,7 +413,7 @@ export default function SubscriptionModal({
               >
                 {/* Billing cycle & Toggle */}
                 <div className="flex items-center justify-between">
-                  <h3 className="text-sm font-bold text-slate-900">প্ল্যান ও বিলিং সাইকেল</h3>
+                  <h3 className="text-sm font-bold text-slate-900">Plans & Billing Cycle</h3>
                   
                   {/* Toggle */}
                   <div className="flex items-center gap-2 p-1 bg-slate-100 rounded-xl">
@@ -426,7 +426,7 @@ export default function SubscriptionModal({
                           : "text-slate-500 hover:text-slate-800"
                       }`}
                     >
-                      মাসিক
+                      Monthly
                     </button>
                     <button
                       type="button"
@@ -437,9 +437,9 @@ export default function SubscriptionModal({
                           : "text-slate-500 hover:text-slate-800"
                       }`}
                     >
-                      বার্ষিক
+                      Yearly
                       <span className="absolute -top-3.5 -right-1 bg-rose-500 text-white text-[8px] font-bold px-1.5 py-0.5 rounded-full uppercase scale-90 tracking-widest">
-                        -২০%
+                        -20%
                       </span>
                     </button>
                   </div>
@@ -463,18 +463,18 @@ export default function SubscriptionModal({
                     )}
                     <p className="text-xs font-bold text-slate-900 flex items-center gap-1">
                       <Zap className="w-3.5 h-3.5 text-indigo-600" />
-                      প্রো মেম্বারশিপ
+                      Pro Membership
                     </p>
                     <div className="mt-2">
                       <span className="text-lg font-black text-slate-900">
-                        {billingCycle === "monthly" ? "৳২৯৯" : "৳২,৮৭০"}
+                        {billingCycle === "monthly" ? "৳299" : "৳2,870"}
                       </span>
                       <span className="text-[10px] text-slate-500">
-                        /{billingCycle === "monthly" ? "মাস" : "বছর"}
+                        /{billingCycle === "monthly" ? "mo" : "yr"}
                       </span>
                     </div>
                     <p className="text-[10px] text-slate-500 mt-1 line-clamp-1">
-                      সব প্রম্পট ও কাস্টমাইজেশন টুলস আনলক করুন
+                      Unlock all prompts & customization tools
                     </p>
                   </div>
 
@@ -494,18 +494,18 @@ export default function SubscriptionModal({
                     )}
                     <p className="text-xs font-bold text-slate-900 flex items-center gap-1">
                       <Crown className="w-3.5 h-3.5 text-amber-500" />
-                      এক্সিকিউটিভ VIP
+                      Executive VIP
                     </p>
                     <div className="mt-2">
                       <span className="text-lg font-black text-slate-900">
-                        {billingCycle === "monthly" ? "৳৫৯৯" : "৳৫,৭৫০"}
+                        {billingCycle === "monthly" ? "৳599" : "৳5,750"}
                       </span>
                       <span className="text-[10px] text-slate-500">
-                        /{billingCycle === "monthly" ? "মাস" : "বছর"}
+                        /{billingCycle === "monthly" ? "mo" : "yr"}
                       </span>
                     </div>
                     <p className="text-[10px] text-slate-500 mt-1 line-clamp-1">
-                      হরমোজি ও ম্যাককিনসে লেভেলের ভিআইপি সাপোর্ট
+                      Hormozi & McKinsey level VIP support
                     </p>
                   </div>
                 </div>
@@ -514,7 +514,7 @@ export default function SubscriptionModal({
                 <div className="bg-slate-50 rounded-2xl p-4 border border-slate-100 space-y-3">
                   <div className="flex items-center gap-2">
                     <Percent className="w-4 h-4 text-indigo-600" />
-                    <span className="text-xs font-bold text-slate-800">ডিসকাউন্ট কুপন কোড</span>
+                    <span className="text-xs font-bold text-slate-800">Discount Coupon Code</span>
                   </div>
                   
                   <div className="flex gap-2">
@@ -522,7 +522,7 @@ export default function SubscriptionModal({
                       type="text"
                       value={couponCode}
                       onChange={(e) => setCouponCode(e.target.value)}
-                      placeholder="যেমন: CRITICAL30 বা FREEVIP"
+                      placeholder="e.g. CRITICAL30 or FREEVIP"
                       className="flex-1 px-3 py-1.5 text-xs rounded-lg border border-slate-200 uppercase outline-none focus:border-indigo-500 bg-white"
                     />
                     <button
@@ -530,7 +530,7 @@ export default function SubscriptionModal({
                       onClick={handleApplyCoupon}
                       className="px-4 py-1.5 bg-indigo-600 text-white text-xs font-bold rounded-lg hover:bg-indigo-700 transition-all cursor-pointer"
                     >
-                      প্রয়োগ করুন
+                      Apply
                     </button>
                   </div>
 
@@ -540,7 +540,7 @@ export default function SubscriptionModal({
 
                 {/* Choose Payment Method */}
                 <div className="space-y-3.5">
-                  <h3 className="text-sm font-bold text-slate-900">পরিশোধের মাধ্যম</h3>
+                  <h3 className="text-sm font-bold text-slate-900">Payment Method</h3>
                   
                   {/* Tab Selector */}
                   <div className="grid grid-cols-2 gap-2">
@@ -554,7 +554,7 @@ export default function SubscriptionModal({
                       }`}
                     >
                       <Smartphone className="w-4 h-4" />
-                      মোবাইল ব্যাংকিং
+                      Mobile Banking
                     </button>
                     <button
                       type="button"
@@ -566,7 +566,7 @@ export default function SubscriptionModal({
                       }`}
                     >
                       <CreditCard className="w-4 h-4" />
-                      ডেবিট / ক্রেডিট কার্ড
+                      Debit / Credit Card
                     </button>
                   </div>
 
@@ -587,7 +587,7 @@ export default function SubscriptionModal({
                             }`}
                           >
                             <span className="w-2 h-2 rounded-full bg-[#E11D48]" />
-                            <span className="text-[10px] sm:text-xs">বিকাশ</span>
+                            <span className="text-[10px] sm:text-xs">bKash</span>
                           </button>
 
                           {/* Nagad */}
@@ -601,7 +601,7 @@ export default function SubscriptionModal({
                             }`}
                           >
                             <span className="w-2 h-2 rounded-full bg-[#EA580C]" />
-                            <span className="text-[10px] sm:text-xs">নগদ</span>
+                            <span className="text-[10px] sm:text-xs">Nagad</span>
                           </button>
 
                           {/* Rocket */}
@@ -615,7 +615,7 @@ export default function SubscriptionModal({
                             }`}
                           >
                             <span className="w-2 h-2 rounded-full bg-[#7C3AED]" />
-                            <span className="text-[10px] sm:text-xs">রকেট</span>
+                            <span className="text-[10px] sm:text-xs">Rocket</span>
                           </button>
 
                           {/* Upay */}
@@ -629,7 +629,7 @@ export default function SubscriptionModal({
                             }`}
                           >
                             <span className="w-2 h-2 rounded-full bg-[#D97706]" />
-                            <span className="text-[10px] sm:text-xs">উপায়</span>
+                            <span className="text-[10px] sm:text-xs">Upay</span>
                           </button>
                         </div>
 
@@ -637,12 +637,12 @@ export default function SubscriptionModal({
                         <div className="bg-gradient-to-br from-indigo-50/60 to-purple-50/60 border border-indigo-100/80 rounded-2xl p-4 space-y-3">
                           <h4 className="text-[11px] font-bold text-indigo-950 uppercase tracking-wider flex items-center gap-1.5">
                             <Smartphone className="w-3.5 h-3.5 text-indigo-600" />
-                            ম্যানুয়াল পেমেন্ট নির্দেশিকা (Send Money)
+                            Manual Payment Instructions (Send Money)
                           </h4>
 
                           <div className="space-y-2 text-xs text-slate-700">
                             <p className="flex items-center justify-between flex-wrap gap-2 bg-white px-3 py-2.5 rounded-xl border border-indigo-100/50 shadow-xs">
-                              <span className="text-slate-500 font-medium">পেমেন্ট করার নাম্বার:</span>
+                              <span className="text-slate-500 font-medium">Recipient Number:</span>
                               <span className="flex items-center gap-2">
                                 <strong className="font-mono text-indigo-900 text-sm">
                                   {mobileOperator === "bkash" && "01810522431"}
@@ -661,10 +661,10 @@ export default function SubscriptionModal({
                                     setTimeout(() => setIsCopied(false), 2000);
                                   }}
                                   className="p-1 hover:bg-indigo-50 text-indigo-600 rounded-md transition-all cursor-pointer"
-                                  title="নাম্বার কপি করুন"
+                                  title="Copy Number"
                                 >
                                   {isCopied ? (
-                                    <span className="text-[10px] font-bold text-emerald-600">কপিড!</span>
+                                    <span className="text-[10px] font-bold text-emerald-600">Copied!</span>
                                   ) : (
                                     <Copy className="w-3.5 h-3.5" />
                                   )}
@@ -673,8 +673,8 @@ export default function SubscriptionModal({
                             </p>
 
                             <ul className="list-decimal pl-4 space-y-1 text-slate-600 leading-relaxed">
-                              <li>আপনার অ্যাকাউন্ট থেকে উপরে দেওয়া নাম্বারে সর্বমোট মূল্য <strong>{finalPrice} BDT</strong> সেন্ড মানি (Send Money) করুন।</li>
-                              <li>টাকা পাঠানোর পর নিচের বক্সে আপনার <strong>প্রেরক নাম্বার</strong> এবং পেমেন্ট কনফার্মেশনের <strong>ট্রানজেকশন আইডি (TxID)</strong> দিন।</li>
+                              <li>Send the total amount of <strong>{finalPrice} BDT</strong> via Send Money from your mobile wallet to the number above.</li>
+                              <li>After successful payment, input your <strong>Sender Number</strong> and payment confirmation <strong>Transaction ID (TxID)</strong> below.</li>
                             </ul>
                           </div>
                         </div>
@@ -683,7 +683,7 @@ export default function SubscriptionModal({
                         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                           <div className="space-y-1.5">
                             <label className="text-[11px] font-bold text-slate-600 flex justify-between">
-                              <span>প্রেরক মোবাইল নাম্বার</span>
+                              <span>Sender Mobile Number</span>
                               <span className="text-slate-400 font-mono">e.g. 018XXXXXXXX</span>
                             </label>
                             <input
@@ -691,14 +691,14 @@ export default function SubscriptionModal({
                               required
                               value={mobileNumber}
                               onChange={(e) => setMobileNumber(e.target.value)}
-                              placeholder="যে নাম্বার থেকে টাকা পাঠিয়েছেন"
+                              placeholder="Enter sender mobile number"
                               className="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/50 outline-none focus:border-indigo-500 focus:bg-white"
                             />
                           </div>
 
                           <div className="space-y-1.5">
                             <label className="text-[11px] font-bold text-slate-600 flex justify-between">
-                              <span>ট্রানজেকশন আইডি (TxID)</span>
+                              <span>Transaction ID (TxID)</span>
                               <span className="text-slate-400 font-mono">e.g. A1B2C3D4</span>
                             </label>
                             <input
@@ -706,7 +706,7 @@ export default function SubscriptionModal({
                               required
                               value={transactionId}
                               onChange={(e) => setTransactionId(e.target.value.toUpperCase())}
-                              placeholder="পেমেন্ট ট্রানজেকশন আইডি"
+                              placeholder="Enter transaction ID (TxID)"
                               className="w-full px-3 py-2.5 text-sm rounded-xl border border-slate-200 bg-slate-50/50 outline-none focus:border-indigo-500 focus:bg-white font-mono uppercase"
                             />
                           </div>
@@ -716,7 +716,7 @@ export default function SubscriptionModal({
                       /* Card Input fields */
                       <div className="space-y-3">
                         <div className="space-y-1.5">
-                          <label className="text-[11px] font-bold text-slate-600">কার্ড নাম্বার</label>
+                          <label className="text-[11px] font-bold text-slate-600">Card Number</label>
                           <input
                             type="text"
                             required
@@ -728,7 +728,7 @@ export default function SubscriptionModal({
                         </div>
                         <div className="grid grid-cols-2 gap-3">
                           <div className="space-y-1.5">
-                            <label className="text-[11px] font-bold text-slate-600">মেয়াদ উত্তীর্ণের তারিখ</label>
+                            <label className="text-[11px] font-bold text-slate-600">Expiry Date</label>
                             <input
                               type="text"
                               required
@@ -757,19 +757,19 @@ export default function SubscriptionModal({
                     {/* Order summary & Total BDT */}
                     <div className="pt-4 border-t border-slate-100/80 flex items-center justify-between text-xs sm:text-sm font-bold text-slate-800">
                       <div>
-                        <p className="text-[10px] text-slate-400 font-normal">মোট সাব-টোটাল:</p>
+                        <p className="text-[10px] text-slate-400 font-normal">Subtotal:</p>
                         <p className="text-slate-900">{currentPrice} BDT</p>
                       </div>
                       
                       {appliedDiscount > 0 && (
                         <div className="text-right">
-                          <p className="text-[10px] text-emerald-500 font-normal">কুপন ছাড় ({(appliedDiscount*100)}%):</p>
+                          <p className="text-[10px] text-emerald-500 font-normal">Coupon Discount ({(appliedDiscount*100)}%):</p>
                           <p className="text-emerald-600 font-extrabold">- {discountAmount} BDT</p>
                         </div>
                       )}
 
                       <div className="text-right">
-                        <p className="text-[10px] text-indigo-500 font-normal">সর্বমোট মূল্য:</p>
+                        <p className="text-[10px] text-indigo-500 font-normal">Total Price:</p>
                         <p className="text-xl font-black text-indigo-600">{finalPrice} BDT</p>
                       </div>
                     </div>
@@ -779,7 +779,7 @@ export default function SubscriptionModal({
                       type="submit"
                       className="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-xl text-xs sm:text-sm font-extrabold tracking-wider transition-all shadow-md shadow-indigo-600/10 cursor-pointer text-center active:scale-[0.98]"
                     >
-                      পেমেন্ট সম্পন্ন করুন ও অ্যাক্টিভেট করুন
+                      Complete Payment & Activate
                     </button>
                   </form>
                 </div>

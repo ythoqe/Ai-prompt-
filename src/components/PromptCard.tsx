@@ -40,145 +40,145 @@ export default function PromptCard({
         return {
           bg: "bg-blue-50 text-blue-700 border-blue-100",
           dot: "bg-blue-500",
-          label: "১. যুক্তি ও বিশ্লেষণ",
+          label: "1. Logic & Analysis",
         };
       case "decision-risk":
         return {
           bg: "bg-rose-50 text-rose-700 border-rose-100",
           dot: "bg-rose-500",
-          label: "২. সিদ্ধান্ত ও ঝুঁকি",
+          label: "2. Decision & Risk",
         };
       case "problem-innovation":
         return {
           bg: "bg-indigo-50 text-indigo-700 border-indigo-100",
           dot: "bg-indigo-500",
-          label: "৩. সমস্যা ও উদ্ভাবন",
+          label: "3. Problem & Innovation",
         };
       case "debate-perspectives":
         return {
           bg: "bg-amber-50 text-amber-700 border-amber-100",
           dot: "bg-amber-500",
-          label: "৪. বিকল্প দৃষ্টিকোণ",
+          label: "4. Alternative Perspectives",
         };
       case "critical-life":
         return {
           bg: "bg-fuchsia-50 text-fuchsia-700 border-fuchsia-100",
           dot: "bg-fuchsia-500",
-          label: "৫. লাইফ প্রম্পট",
+          label: "5. Life Prompts",
         };
       case "english-learning":
         return {
           bg: "bg-sky-50 text-sky-700 border-sky-100",
           dot: "bg-sky-500",
-          label: "৬. ইংরেজি শিক্ষা",
+          label: "6. English Learning",
         };
       case "excel-mastery":
         return {
           bg: "bg-emerald-50 text-emerald-700 border-emerald-100",
           dot: "bg-emerald-500",
-          label: "৭. Excel মাস্টারি",
+          label: "7. Excel Mastery",
         };
       case "home-income":
         return {
           bg: "bg-violet-50 text-violet-700 border-violet-100",
           dot: "bg-violet-500",
-          label: "৮. ঘরে বসে আয়",
+          label: "8. Work from Home",
         };
       case "marketing-seo":
         return {
           bg: "bg-pink-50 text-pink-700 border-pink-100",
           dot: "bg-pink-500",
-          label: "৯. মার্কেটিং ও এসইও",
+          label: "9. Marketing & SEO",
         };
       case "ai-seo-tools":
         return {
           bg: "bg-teal-50 text-teal-700 border-teal-100",
           dot: "bg-teal-500",
-          label: "১০. ফ্রি AI-Driven SEO টুলস",
+          label: "10. Free AI-Driven SEO Tools",
         };
       case "tools-resume":
         return {
           bg: "bg-orange-50 text-orange-700 border-orange-100",
           dot: "bg-orange-500",
-          label: "১০. সিভি ও টুলস",
+          label: "11. CV & Tools",
         };
       case "text-optimization":
         return {
           bg: "bg-teal-50 text-teal-700 border-teal-100",
           dot: "bg-teal-500",
-          label: "১১. টেক্সট অপটিমাইজেশন",
+          label: "12. Text Optimization",
         };
       case "canva-digital-products":
         return {
           bg: "bg-purple-50 text-purple-700 border-purple-100",
           dot: "bg-purple-500",
-          label: "১২. ক্যানভা ও ডিজিটাল প্রোডাক্ট",
+          label: "13. Canva & Digital Products",
         };
       case "image-generation":
         return {
           bg: "bg-amber-50 text-amber-700 border-amber-100",
           dot: "bg-amber-500",
-          label: "১৩. ইমেজ এডিটিং ও আর্ট",
+          label: "14. Image Editing & Art",
         };
       case "social-media-growth":
         return {
           bg: "bg-rose-50 text-rose-700 border-rose-100",
           dot: "bg-rose-500",
-          label: "১৪. সোশ্যাল মিডিয়া গ্রোথ",
+          label: "15. Social Media Growth",
         };
       case "free-resources":
         return {
           bg: "bg-blue-50 text-blue-700 border-blue-100",
           dot: "bg-blue-500",
-          label: "১৫. ফ্রি ড্রাইভ রিসোর্স",
+          label: "16. Free Drive Resources",
         };
       case "market-research":
         return {
           bg: "bg-indigo-50 text-indigo-700 border-indigo-100",
           dot: "bg-indigo-500",
-          label: "১৬. McKinsey মার্কেট রিসার্চ",
+          label: "17. McKinsey Market Research",
         };
       case "ai-alternatives":
         return {
           bg: "bg-emerald-50 text-emerald-700 border-emerald-100",
           dot: "bg-emerald-500",
-          label: "১৭. প্রিমিয়াম বনাম ফ্রি এআই",
+          label: "18. Premium vs Free AI",
         };
       case "life-fitness":
         return {
           bg: "bg-sky-50 text-sky-700 border-sky-100",
           dot: "bg-sky-500",
-          label: "১৮. লাইফ ও ফিটনেস কোচ",
+          label: "19. Life & Fitness Coach",
         };
       case "grok-hustle":
         return {
           bg: "bg-amber-50 text-amber-700 border-amber-100",
           dot: "bg-amber-500",
-          label: "১৯. Grok সাইড হাসেল",
+          label: "20. Grok Side Hustle",
         };
       case "facebook-viral":
         return {
           bg: "bg-violet-50 text-violet-700 border-violet-100",
           dot: "bg-violet-500",
-          label: "২০. ফেসবুক ভাইরাল পেজ",
+          label: "21. Facebook Viral Page",
         };
       case "alex-hormozi":
         return {
           bg: "bg-rose-50 text-rose-700 border-rose-100",
           dot: "bg-rose-500",
-          label: "২১. Alex Hormozi অফার",
+          label: "22. Alex Hormozi Offer",
         };
       case "ai-tools-list":
         return {
           bg: "bg-teal-50 text-teal-700 border-teal-100",
           dot: "bg-teal-500",
-          label: "২২. কাজের এআই ওয়েবসাইট",
+          label: "23. Useful AI Websites",
         };
       default:
         return {
           bg: "bg-slate-50 text-slate-700 border-slate-100",
           dot: "bg-slate-500",
-          label: "অন্যান্য",
+          label: "Others",
         };
     }
   };
@@ -224,12 +224,12 @@ export default function PromptCard({
       initial={{ opacity: 0, y: 15 }}
       animate={{ opacity: 1, y: 0 }}
       exit={{ opacity: 0, scale: 0.95 }}
-      whileHover={{ y: -4 }}
+      whileHover={{ y: -6 }}
       transition={{ duration: 0.3 }}
-      className={`bg-white rounded-2xl border p-6 shadow-xs hover:shadow-md transition-all flex flex-col justify-between group cursor-pointer ${
+      className={`bg-white rounded-2xl border p-6 shadow-xs hover:shadow-lg transition-all flex flex-col justify-between group cursor-pointer ${
         isLocked 
           ? "border-amber-200 bg-gradient-to-b from-amber-50/10 to-transparent hover:border-amber-400" 
-          : "border-slate-100"
+          : "border-slate-100 hover:border-slate-200"
       }`}
       onClick={handleCardClick}
     >
@@ -244,13 +244,28 @@ export default function PromptCard({
               <span className={`w-1.5 h-1.5 rounded-full ${cat.dot}`} />
               {cat.label}
             </span>
-            <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold border flex items-center gap-1 ${
-              (CATEGORY_TYPES[prompt.category] || "prompt") === "resource"
-                ? "bg-teal-50 text-teal-700 border-teal-100"
-                : "bg-indigo-50 text-indigo-700 border-indigo-100"
-            }`}>
-              {(CATEGORY_TYPES[prompt.category] || "prompt") === "resource" ? "📂 তথ্য ও লিংক" : "💬 এআই প্রম্পট"}
-            </span>
+            {(() => {
+              const catType = CATEGORY_TYPES[prompt.category] || "prompt";
+              if (catType === "info") {
+                return (
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold border flex items-center gap-1 border-slate-100 bg-amber-50 text-amber-700 border-amber-100">
+                    📖 Info & Guide
+                  </span>
+                );
+              } else if (catType === "links") {
+                return (
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold border flex items-center gap-1 border-slate-100 bg-teal-50 text-teal-700 border-teal-100">
+                    🔗 Useful Link
+                  </span>
+                );
+              } else {
+                return (
+                  <span className="px-2 py-0.5 rounded-full text-[10px] font-bold border flex items-center gap-1 border-slate-100 bg-indigo-50 text-indigo-700 border-indigo-100">
+                    💬 AI Prompt
+                  </span>
+                );
+              }
+            })()}
             {isPremium && (
               <span className={`px-2 py-0.5 rounded-full text-[10px] font-bold flex items-center gap-1 border ${
                 isLocked 
@@ -262,17 +277,17 @@ export default function PromptCard({
                 {isLocked ? (
                   <>
                     <Lock className="w-2.5 h-2.5" />
-                    লকড (ফ্রি লিমিট শেষ)
+                    Locked (Limit Reached)
                   </>
                 ) : isAccessed ? (
                   <>
                     <Sparkles className="w-2.5 h-2.5 text-emerald-600 animate-pulse" />
-                    ফ্রি ট্রায়াল এক্সেসড
+                    Trial Accessed
                   </>
                 ) : (
                   <>
                     <Sparkles className="w-2.5 h-2.5 text-indigo-600 animate-pulse" />
-                    ফ্রি ট্রায়াল (আনলক করুন)
+                    Free Trial (Unlock)
                   </>
                 )}
               </span>
@@ -280,6 +295,17 @@ export default function PromptCard({
           </div>
 
           <div className="flex items-center gap-1.5">
+            <button
+              onClick={handleCopyDefault}
+              className={`p-2 rounded-lg transition-all duration-200 border transition-opacity duration-200 ${
+                copied
+                  ? "bg-emerald-50 text-emerald-500 border-emerald-100 opacity-100"
+                  : "bg-slate-50 text-slate-400 border-slate-100 hover:bg-slate-100 hover:text-slate-600 hover:border-slate-200 opacity-0 group-hover/wrapper:opacity-100 group-hover:opacity-100"
+              }`}
+              title={isLocked ? "Click to unlock" : "Copy"}
+            >
+              {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+            </button>
             <button
               onClick={(e) => {
                 e.stopPropagation();
@@ -294,7 +320,7 @@ export default function PromptCard({
                   ? "bg-rose-50 text-rose-500 hover:bg-rose-100"
                   : "bg-slate-50 text-slate-400 hover:bg-slate-100 hover:text-slate-600"
               }`}
-              title={isFavorite ? "ফেভারিট থেকে সরান" : "ফেভারিট হিসেবে সংরক্ষণ করুন"}
+              title={isFavorite ? "Remove from Favorites" : "Save as Favorite"}
             >
               <Heart className={`w-4 h-4 ${isFavorite ? "fill-rose-500" : ""}`} />
             </button>
@@ -317,7 +343,7 @@ export default function PromptCard({
         {isPremium && isLocked && (
           <div className="mb-4 text-xs font-semibold text-amber-800 bg-amber-50/50 border border-amber-200/50 rounded-xl p-3 flex items-start gap-2">
             <Crown className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
-            <span>আপনি ইতিমধ্যেই ৫টি ফ্রি কনটেন্ট এক্সেস করেছেন। আরও দেখতে পেইড মেম্বারশিপে আপগ্রেড করুন।</span>
+            <span>You have already accessed 5 free items. Upgrade to paid membership to view more.</span>
           </div>
         )}
 
@@ -330,12 +356,12 @@ export default function PromptCard({
         )}
 
         {/* Extracted Links in Card */}
-        {(!isLocked || !isPremium) && (CATEGORY_TYPES[prompt.category] || "prompt") === "resource" && (() => {
+        {(!isLocked || !isPremium) && (CATEGORY_TYPES[prompt.category] || "prompt") !== "prompt" && (() => {
           const extracted = extractUrlsAndLabels(prompt.englishPrompt);
           if (extracted.length === 0) return null;
           return (
             <div className="mb-4 space-y-1.5" onClick={(e) => e.stopPropagation()}>
-              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">সরাসরি লিংকসমূহ:</span>
+              <span className="text-[10px] font-bold text-slate-400 uppercase tracking-wider block">Direct Links:</span>
               <div className="flex flex-wrap gap-1.5">
                 {extracted.slice(0, 3).map((link, idx) => (
                   <a
@@ -351,7 +377,7 @@ export default function PromptCard({
                   </a>
                 ))}
                 {extracted.length > 3 && (
-                  <span className="text-[10px] text-slate-400 font-semibold self-center">+{extracted.length - 3}টি আরও</span>
+                  <span className="text-[10px] text-slate-400 font-semibold self-center">+{extracted.length - 3} more</span>
                 )}
               </div>
             </div>
@@ -367,32 +393,32 @@ export default function PromptCard({
                 ? "bg-emerald-50 text-emerald-600 border border-emerald-100"
                 : "bg-slate-50 text-slate-600 border border-slate-100 hover:bg-slate-100"
             }`}
-            title={isLocked ? "আনলক করতে ক্লিক করুন" : "ডিফল্ট ভ্যালুসহ প্রম্পট কপি করুন"}
+            title={isLocked ? "Click to unlock" : "Copy prompt with default values"}
           >
             {copied ? (
               <>
                 <Check className="w-3.5 h-3.5" />
-                কপি হয়েছে!
+                Copied!
               </>
             ) : isLocked ? (
               <>
                 <Lock className="w-3.5 h-3.5 text-amber-500" />
-                লকড প্রম্পট
+                Locked Prompt
               </>
             ) : (
               <>
                 <Copy className="w-3.5 h-3.5" />
-                কুইক কপি
+                Quick Copy
               </>
             )}
           </button>
 
           <span className="flex items-center gap-1 text-xs font-semibold text-indigo-600 group-hover:translate-x-1 transition-transform">
             {isLocked 
-              ? "আনলক করুন" 
-              : (CATEGORY_TYPES[prompt.category] || "prompt") === "resource"
-                ? "রিসোর্স ও লিংক" 
-                : "কাস্টমাইজ ও কপি"}
+              ? "Unlock" 
+              : (CATEGORY_TYPES[prompt.category] || "prompt") !== "prompt"
+                ? "Resource & Links" 
+                : "Customize & Copy"}
             <ArrowRight className="w-3.5 h-3.5" />
           </span>
         </div>

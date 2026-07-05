@@ -28,5 +28,6 @@ export interface CategoryInfo {
   titleBangla: string;
   titleEnglish: string;
   descriptionBangla: string;
+  descriptionEnglish?: string;
   iconName: string;
 }

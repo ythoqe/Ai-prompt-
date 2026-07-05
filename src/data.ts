@@ -11,6 +11,7 @@ export const categories: CategoryInfo[] = [
     titleBangla: "১. মৌলিক বিশ্লেষণ ও চিন্তন",
     titleEnglish: "Fundamental Logic & Reasoning",
     descriptionBangla: "সমস্যার একদম গভীর থেকে বিশ্লেষণ করার জন্য ও মৌলিক ধারণাসমূহ গঠনের টুলস",
+    descriptionEnglish: "Tools for analyzing problems from their core and establishing fundamental concepts.",
     iconName: "Brain"
   },
   {
@@ -18,6 +19,7 @@ export const categories: CategoryInfo[] = [
     titleBangla: "২. ধারণা ও ঝুঁকি মূল্যায়ন",
     titleEnglish: "Assumption & Risk Assessment",
     descriptionBangla: "আপনার নিজের বা অন্যের যুক্তি ও ধারণাসমূহের দুর্বলতা বা পক্ষপাতিত্ব খুঁজে বের করার টুলস",
+    descriptionEnglish: "Tools for finding weaknesses or biases in your own or others' assumptions and arguments.",
     iconName: "ShieldAlert"
   },
   {
@@ -25,6 +27,7 @@ export const categories: CategoryInfo[] = [
     titleBangla: "৩. সমস্যা সমাধান ও ইনোভেশন",
     titleEnglish: "Problem Solving & Innovation",
     descriptionBangla: "অস্পষ্ট লক্ষ্য দূর করে ইনোভেশন ও ভিন্নধর্মী দৃষ্টিভঙ্গি তৈরির টুলস",
+    descriptionEnglish: "Tools for removing ambiguous goals to generate innovation and alternative viewpoints.",
     iconName: "Lightbulb"
   },
   {
@@ -32,6 +35,7 @@ export const categories: CategoryInfo[] = [
     titleBangla: "৪. বহুমাত্রিক দৃষ্টিকোণ ও বিতর্ক",
     titleEnglish: "Multidimensional Perspectives",
     descriptionBangla: "একই সমস্যার একাধিক দিক থেকে এবং অন্যান্য মানুষের চোখ দিয়ে মূল্যায়নের প্রম্পটস",
+    descriptionEnglish: "Prompts for evaluating the same problem from multiple angles and through others' eyes.",
     iconName: "MessageSquareDiff"
   },
   {
@@ -39,6 +43,7 @@ export const categories: CategoryInfo[] = [
     titleBangla: "৫. অপ্রতিরোধ্য মাইন্ডসেট ও লাইফ গ্রোথ",
     titleEnglish: "High-Performance & Elite Mindset",
     descriptionBangla: "আপনার অবচেতন সম্ভাবনা এবং ব্যক্তিগত বৃদ্ধির গতি বহুগুণ বাড়িয়ে দেওয়ার ৭টি অবিশ্বাস্য শক্তিশালী প্রম্পট",
+    descriptionEnglish: "7 incredibly powerful prompts to multiply your subconscious potential and personal growth rate.",
     iconName: "Zap"
   },
   {
@@ -46,6 +51,7 @@ export const categories: CategoryInfo[] = [
     titleBangla: "৬. ইংরেজি শেখার বৈপ্লবিক টুলস",
     titleEnglish: "Revolutionary English Learning",
     descriptionBangla: "Duolingo-এর বিকল্প হিসেবে Google Gemini বা ChatGPT-কে আপনার ব্যক্তিগত ইংরেজি শিক্ষক বানানোর ১০টি প্রম্পট",
+    descriptionEnglish: "10 prompts to turn Google Gemini or ChatGPT into your personal English tutor as a Duolingo alternative.",
     iconName: "Languages"
   },
   {
@@ -53,13 +59,15 @@ export const categories: CategoryInfo[] = [
     titleBangla: "৭. চাকরির জন্য এক্সেল মাস্টারি",
     titleEnglish: "Job-Ready Excel Mastery",
     descriptionBangla: "৯ দিনে অফিস ফোকাসড এক্সেল ফর্মুলা, ডাটা অ্যানালাইসিস এবং রিপোর্টিং শেখার ২০টি অতি প্রয়োজনীয় প্রম্পট",
+    descriptionEnglish: "20 essential prompts to master office-focused Excel formulas, data analysis, and reporting in 9 days.",
     iconName: "FileSpreadsheet"
   },
   {
     id: "marketing-seo",
     titleBangla: "৮. ফ্রি অর্গানিক মার্কেটিং",
     titleEnglish: "Free Organic Marketing",
-    descriptionBangla: "টাকা দিয়ে বিজ্ঞাপন ছাড়া AI কে আপনার মার্কেটিং টিম বানিয়ে অর্গানিক গ্রোথ নিশ্চিত করার ৬টি সেরা প্রম্পট",
+    descriptionBangla: "টাকা দিয়ে বিজ্ঞাপন ছাড়া AI কে আপনার মার্কেটিং টিম বানিয়ে অর্গানিক গ্রোথ নিশ্চিত করার ১৩টি সেরা প্রম্পট",
+    descriptionEnglish: "13 best prompts to turn AI into your marketing team and ensure organic growth without paid ads.",
     iconName: "TrendingUp"
   },
   {
@@ -67,6 +75,7 @@ export const categories: CategoryInfo[] = [
     titleBangla: "৯. ঘরে বসে আয় ও সাইড হাসল",
     titleEnglish: "Home Income & Side Hustles",
     descriptionBangla: "২০২৬ সালে ঘরে বসে উচ্চ চাহিদাসম্পন্ন কাজ বা সাইড হাসল শুরু করে আয় বাড়ানোর ১০টি বৈপ্লবিক প্রম্পট",
+    descriptionEnglish: "10 revolutionary prompts to start high-demand home-based work or side hustles to increase your income in 2026.",
     iconName: "Briefcase"
   },
   {
@@ -74,7 +83,32 @@ export const categories: CategoryInfo[] = [
     titleBangla: "১০. ফ্রি AI-Driven SEO টুলস",
     titleEnglish: "Free AI-Driven SEO Tools",
     descriptionBangla: "২০২৬ সালের আধুনিক AI-driven SEO করার জন্য ৯টি অত্যন্ত কার্যকরী ফ্রি ওয়েবসাইট ও প্ল্যাটফর্ম",
+    descriptionEnglish: "9 highly effective free websites and platforms for modern AI-driven SEO in 2026.",
     iconName: "Link2"
+  },
+  {
+    id: "tools-resume",
+    titleBangla: "১১. সিভি ও রেজিউমি টুলস",
+    titleEnglish: "Resume & CV Builders",
+    descriptionBangla: "মিনিটের মধ্যেই ATS-friendly এবং অত্যন্ত প্রফেশনাল রেজিউমি বানানোর ৯টি ফ্রি AI টুলস",
+    descriptionEnglish: "9 free AI tools to build ATS-friendly and highly professional resumes within minutes.",
+    iconName: "FileText"
+  },
+  {
+    id: "ai-tools-list",
+    titleBangla: "১২. কাজের এআই ওয়েবসাইট",
+    titleEnglish: "Useful AI Websites",
+    descriptionBangla: "আপনার দৈনন্দিন কাজ এবং ভিডিও প্রসেসিং সহজ করতে কার্যকরী এআই ওয়েবসাইটসমূহ",
+    descriptionEnglish: "Effective AI websites to simplify your daily work and video processing tasks.",
+    iconName: "Link2"
+  },
+  {
+    id: "text-optimization",
+    titleBangla: "১৩. রাইটিং ও টেক্সট অপটিমাইজেশন",
+    titleEnglish: "Writing & Text Optimization",
+    descriptionBangla: "আপনার লেখাকে আরও প্রফেশনাল, আকর্ষণীয় ও পড়তে সহজ করার জন্য ১০টি বৈপ্লবিক প্রম্পট",
+    descriptionEnglish: "10 revolutionary prompts to make your writing more professional, engaging, and easy to read.",
+    iconName: "FileText"
   }
 ];
 
@@ -1481,6 +1515,740 @@ export const promptsData: PromptItem[] = [
     quickTipsBangla: [
       "গুগল সার্চ কনসোলের সাথে এটি কানেক্ট করে সাইটের টেকনিক্যাল এসইও ভুলগুলো চেনা যায়।",
       "আপনার কোন কোন পোস্টে কীওয়ার্ডের রেংক কমছে বা বাড়ছে, তা ট্র্যাক করার জন্য এটি সেরা ফ্রি অপশন।"
+    ]
+  },
+  {
+    id: 83,
+    title: "Unwatermark.ai",
+    shortTitleBangla: "৮৩। Unwatermark.ai (ভিডিও ওয়াটারমার্ক রিমুভার)",
+    shortTitleEnglish: "Unwatermark.ai Video Watermark Remover",
+    description: "কোনো সাইন-আপ ছাড়াই যেকোনো ভিডিও থেকে নিখুঁতভাবে ওয়াটারমার্ক মুছে ফেলার অত্যন্ত সহজ এআই টুল।",
+    category: "ai-tools-list",
+    englishPrompt: "Link (Unwatermark.ai): https://unwatermark.ai/video-watermark-remover/\nUnwatermark.ai offers a completely free, no-signup-required utility to erase text, logos, or watermarks from any uploaded video.",
+    placeholders: [],
+    quickTipsBangla: [
+      "১. Brush-এর সাইজ প্রয়োজন অনুযায়ী ছোট করুন।",
+      "২. Watermark বা লোগোর জায়গাটি নিখুঁতভাবে সিলেক্ট করুন।",
+      "৩. Erase বাটনে চাপুন এবং প্রসেস শেষ হলে ভিডিওটি ডাউনলোড করে নিন।"
+    ]
+  },
+  {
+    id: 84,
+    title: "FlowCV",
+    shortTitleBangla: "৮৪। FlowCV (এআই রেজিউমি মেকার)",
+    shortTitleEnglish: "FlowCV Resume Builder",
+    description: "একদম ফ্রি, মিনিমাল ডিজাইনসহ অত্যন্ত সুন্দর ও প্রফেশনাল Resume বানান আর ডাউনলোড করুন PDF আকারে।",
+    category: "tools-resume",
+    englishPrompt: "Link (FlowCV): https://flowcv.io\nFlowCV is a clean, minimal, and highly customizable modern resume builder designed to help job seekers stand out.",
+    placeholders: [],
+    quickTipsBangla: [
+      "মিনিমালিস্ট ও চমৎকার ইন্টারফেসের সাহায্যে মাত্র কয়েক মিনিটে আকর্ষণীয় সিভি বানাতে পারবেন।",
+      "সম্পূর্ণ বিনামূল্যে পিডিএফ (PDF) ফরম্যাটে ডাউনলোড করার সুবিধা রয়েছে।"
+    ]
+  },
+  {
+    id: 85,
+    title: "Kickresume",
+    shortTitleBangla: "৮৫। Kickresume (এআই রাইটার সহ)",
+    shortTitleEnglish: "Kickresume Builder",
+    description: "AI আপনার প্রোফাইল বুঝে চমৎকার Resume লিখে দেয় এবং অনেক প্রিমিয়াম ডিজাইন টেমপ্লেটও ফ্রিতে ব্যবহার করা যায়।",
+    category: "tools-resume",
+    englishPrompt: "Link (Kickresume): https://kickresume.com\nKickresume uses advanced AI models to generate structured resume bullets, summaries, and cover letters matched to industry standards.",
+    placeholders: [],
+    quickTipsBangla: [
+      "AI কপিলটের মাধ্যমে নিজের স্কিল এবং এক্সপেরিয়েন্সকে প্রফেশনাল কথায় ফুটিয়ে তুলুন।",
+      "বহু প্রিমিয়াম এবং চাকরিদাতার দৃষ্টি আকর্ষণ করার মতো টেমপ্লেট ফ্রিতে ব্যবহার করতে পারবেন।"
+    ]
+  },
+  {
+    id: 86,
+    title: "Resume.io",
+    shortTitleBangla: "৮৬। Resume.io (সহজ ও দ্রুত)",
+    shortTitleEnglish: "Resume.io Builder",
+    description: "সহজ এবং সাবলীল ইন্টারফেসে মাত্র কয়েক মিনিটে বানান আকর্ষণীয় Resume এবং ফ্রিতে ডাউনলোড করুন বেসিক ফরম্যাটে।",
+    category: "tools-resume",
+    englishPrompt: "Link (Resume.io): https://resume.io\nResume.io offers a simple drag-and-drop wizard to quickly create a professionally formatted CV.",
+    placeholders: [],
+    quickTipsBangla: [
+      "ইউজার-ফ্রেন্ডলি ইন্টারফেস থাকায় নতুনদের জন্য এটি অত্যন্ত সহজ।",
+      "বেসিক বা টেক্সট ভার্সনে রেজিউমি একদম ফ্রিতে ডাউনলোড করার সুযোগ রয়েছে।"
+    ]
+  },
+  {
+    id: 87,
+    title: "Teal HQ",
+    shortTitleBangla: "৮৭। Teal HQ (জব-স্পেসিফিক সিভি)",
+    shortTitleEnglish: "Teal HQ Resume Builder",
+    description: "আপনার প্রতিটি নির্দিষ্ট জবের প্রয়োজনীয়তা অনুযায়ী Resume কে সম্পূর্ণ ফ্রিতে কাস্টমাইজ করে দেয় AI।",
+    category: "tools-resume",
+    englishPrompt: "Link (Teal HQ): https://tealhq.com\nTeal HQ features an AI-powered resume builder linked directly to a job tracker to match your resume to specific job descriptions.",
+    placeholders: [],
+    quickTipsBangla: [
+      "নির্দিষ্ট চাকরির ডেসক্রিপশনের সাথে আপনার সিভির কী-ওয়ার্ড ম্যাচ করতে এটি দুর্দান্ত সাহায্য করে।",
+      "চাকরি খোঁজার পুরো প্রসেস এবং অ্যাপ্লিকেশনগুলো এক জায়গায় ট্র্যাক করতে পারবেন।"
+    ]
+  },
+  {
+    id: 88,
+    title: "Canva Resume Builder",
+    shortTitleBangla: "৮৮। Canva Resume Builder (ডিজাইনার সিভি)",
+    shortTitleEnglish: "Canva Resume Builder",
+    description: "ড্র্যাগ-অ্যান্ড-ড্রপ ডিজাইনে আকর্ষণীয় ফ্রি টেমপ্লেট ব্যবহার করে বানান একদম ইউনিক ও দৃষ্টিনন্দন Resume।",
+    category: "tools-resume",
+    englishPrompt: "Link (Canva): https://canva.com/resumes\nCanva offers hundreds of professionally designed resume templates with powerful visual customization.",
+    placeholders: [],
+    quickTipsBangla: [
+      "যাঁরা ক্রিয়েটিভ বা ডিজাইন ফিল্ডে কাজ করেন, তাঁদের জন্য চমৎকার ও রঙিন পোর্টফোলিও স্টাইল সিভি বানাতে এটি সেরা।",
+      "সব এলিমেন্ট নিজের মতো করে কাস্টমাইজ করে ফ্রি পিডিএফ ফাইল ডাউনলোড করা যায়।"
+    ]
+  },
+  {
+    id: 89,
+    title: "Resumaker.ai",
+    shortTitleBangla: "৮৯। Resumaker.ai (সাইনআপ ছাড়া)",
+    shortTitleEnglish: "Resumaker.ai Builder",
+    description: "কোনো জটিল সাইনআপ বা অ্যাকাউন্ট তৈরি ছাড়াই AI-এর সহায়তায় খুব দ্রুত প্রফেশনাল Resume তৈরি করতে পারবেন।",
+    category: "tools-resume",
+    englishPrompt: "Link (Resumaker.ai): https://resumaker.ai\nResumaker.ai provides an easy-to-use step-by-step setup to quickly generate a resume using pre-written AI suggestions.",
+    placeholders: [],
+    quickTipsBangla: [
+      "অহেতুক ইমেইল বা অ্যাকাউন্ট খোলার ঝামেলা ছাড়াই সরাসরি কাজ শুরু করতে পারবেন।",
+      "দ্রুত ও সোজাসুজি রেজিউমি রেডি করার জন্য এটি একটি চমৎকার ইনস্ট্যান্ট টুল।"
+    ]
+  },
+  {
+    id: 90,
+    title: "NovoResume",
+    shortTitleBangla: "৯০। NovoResume (প্রফেশনাল লেআউট)",
+    shortTitleEnglish: "NovoResume Builder",
+    description: "প্রফেশনাল ও অত্যন্ত নিখুঁত করপোরেট লেআউটের সিভি বানানোর জন্য ফ্রি চমৎকার টেমপ্লেটসহ দারুণ একটি টুল।",
+    category: "tools-resume",
+    englishPrompt: "Link (NovoResume): https://novoresume.com\nNovoResume helps you build a highly professional, structurally flawless one-page resume that complies with HR standards.",
+    placeholders: [],
+    quickTipsBangla: [
+      "সিভি যেন ওয়ান-পেজ বা নির্দিষ্ট লেআউট সীমা অতিক্রম না করে, এটি চমৎকার উপায়ে সেটি নিয়ন্ত্রণ করতে দেয়।",
+      "করপোরেট বা বহুজাতিক কোম্পানিতে আবেদনের জন্য এর ওয়ান-পেজ ডিজাইনগুলো খুবই স্ট্যান্ডার্ড।"
+    ]
+  },
+  {
+    id: 91,
+    title: "Standard Resume",
+    shortTitleBangla: "৯১। Standard Resume (LinkedIn ইম্পোর্ট)",
+    shortTitleEnglish: "Standard Resume Builder",
+    description: "আপনার LinkedIn প্রোফাইল থেকে অটোমেটিক ডাটা ইম্পোর্ট করে ফ্রিতে ক্লিন এবং ATS-friendly রেজিউমি তৈরি করে।",
+    category: "tools-resume",
+    englishPrompt: "Link (Standard Resume): https://standardresume.co\nStandard Resume lets you import your LinkedIn profile to instantly construct an executive, high-converting resume.",
+    placeholders: [],
+    quickTipsBangla: [
+      "সিভি নতুন করে লেখার সময় বাঁচাতে সরাসরি লিঙ্কডইন থেকে সব তথ্য ও কাজের বিবরণী নিয়ে আসতে পারবেন।",
+      "অত্যন্ত ক্লিন এবং ফরমাল টেক্সট-হেভি লেআউট যা ATS সফটওয়্যারগুলো খুব সহজে রিড করতে পারে।"
+    ]
+  },
+  {
+    id: 92,
+    title: "Zety",
+    shortTitleBangla: "৯২। Zety (এআই কন্টেন্ট সাজেশন)",
+    shortTitleEnglish: "Zety Resume Builder",
+    description: "AI সাজেস্টেড কন্টেন্ট, ইন্ডাস্ট্রি টিপস ও লেআউট সহ চমৎকার Resume তৈরি করুন, বেসিক সংস্করণ ফ্রিতে ডাউনলোড করা যায়।",
+    category: "tools-resume",
+    englishPrompt: "Link (Zety): https://zety.com\nZety is a feature-rich resume generator that provides real-time tips and pre-written resume points for various roles.",
+    placeholders: [],
+    quickTipsBangla: [
+      "সিভি লেখার সময় পাশে রিয়েল-টাইম টিপস দিয়ে আপনাকে সঠিক শব্দ ও দক্ষতা চয়ন করতে সাহায্য করবে।",
+      "এটির এডিটর অত্যন্ত ডাইনামিক এবং সহজে পরিবর্তনযোগ্য।"
+    ]
+  },
+  {
+    id: 93,
+    title: "Determine Strengths & Interests",
+    shortTitleBangla: "৯৩। শক্তি ও আগ্রহ নির্ধারণ (Business Step 1)",
+    shortTitleEnglish: "Find Business Match",
+    description: "আপনার বয়স, ব্যাকগ্রাউন্ড, বাজেট এবং আগ্রহের উপর ভিত্তি করে AI-এর কাছ থেকে কাস্টমাইজড ব্যবসা বা সাইড হাস্টলের ১০টি চমৎকার আইডিয়া পান।",
+    category: "home-income",
+    englishPrompt: "I’m a [Age]-year-old Bangladeshi with a background in [Background] and a strong interest in [Interests]. I have a budget of [Budget] Taka to start and I’d like to build a side hustle that could eventually become full-time. Suggest 10 online business ideas I can start in 2025/2026.",
+    placeholders: [
+      {
+        key: "[Age]",
+        labelBangla: "আপনার বয়স",
+        labelEnglish: "Age",
+        placeholderText: "e.g., 22",
+        defaultValue: "22"
+      },
+      {
+        key: "[Background]",
+        labelBangla: "আপনার পূর্ব অভিজ্ঞতা/ব্যাকগ্রাউন্ড",
+        labelEnglish: "Background",
+        placeholderText: "e.g., digital marketing",
+        defaultValue: "digital marketing"
+      },
+      {
+        key: "[Interests]",
+        labelBangla: "আপনার আগ্রহের ক্ষেত্র",
+        labelEnglish: "Interests",
+        placeholderText: "e.g., health and fitness",
+        defaultValue: "health and fitness"
+      },
+      {
+        key: "[Budget]",
+        labelBangla: "আপনার বাজেট (টাকা)",
+        labelEnglish: "Budget",
+        placeholderText: "e.g., 50000",
+        defaultValue: "50000"
+      }
+    ],
+    quickTipsBangla: [
+      "AI-কে আইডিয়া দিতে বলার আগে, আপনাকে জানাতে হবে আপনি কে। যত বিস্তারিত বলবেন, তত ভালো রেজাল্ট পাবেন।",
+      "এভাবে AI এলোমেলো উত্তর দেবে না বরং আপনার বাস্তবতার সঙ্গে মিলিয়ে কাস্টমাইজড আইডিয়া দেবে।"
+    ]
+  },
+  {
+    id: 94,
+    title: "Narrow Down Business Type",
+    shortTitleBangla: "৯৪। ব্যবসার ধরন অনুযায়ী সংকুচিতকরণ (Step 2)",
+    shortTitleEnglish: "Narrow Down Business Model",
+    description: "নির্দিষ্ট ক্যাটাগরি (যেমন E-commerce, Content, Freelancing) এবং কম বাজেট অনুসারে সবচেয়ে বাস্তবসম্মত ব্যবসায়িক আইডিয়া খুঁজে বের করুন।",
+    category: "home-income",
+    englishPrompt: "Give me 10 profitable [Category] business ideas that can be run by one person with a small budget under [Budget] Taka. Prioritize ideas that [Requirement].",
+    placeholders: [
+      {
+        key: "[Category]",
+        labelBangla: "ব্যবসার ক্যাটাগরি",
+        labelEnglish: "Category",
+        placeholderText: "e.g., e-commerce",
+        defaultValue: "e-commerce"
+      },
+      {
+        key: "[Budget]",
+        labelBangla: "বাজেট সীমা (টাকা)",
+        labelEnglish: "Budget Limit",
+        placeholderText: "e.g., 100000",
+        defaultValue: "100000"
+      },
+      {
+        key: "[Requirement]",
+        labelBangla: "বিশেষ রিকোয়ারমেন্ট",
+        labelEnglish: "Requirement",
+        placeholderText: "e.g., don't require holding inventory",
+        defaultValue: "don't require holding inventory"
+      }
+    ],
+    quickTipsBangla: [
+      "যদি নিশ্চিত না হন কোন দিকে ফোকাস করবেন, তাহলে AI-কে নির্দিষ্ট ক্যাটাগরি বা সীমাবদ্ধতায় আইডিয়া দিতে বলুন।",
+      "এর ফলে আপনি dropshipping, print-on-demand বা digital products এর মতো সুনির্দিষ্ট ও লাভজনক আইডিয়া পাবেন।"
+    ]
+  },
+  {
+    id: 95,
+    title: "Market Demand & Validation",
+    shortTitleBangla: "৯৫। আইডিয়ার কার্যকারিতা যাচাই (Step 3)",
+    shortTitleEnglish: "Validate Business Ideas",
+    description: "আপনার নির্বাচিত কয়েকটি বিজনেস আইডিয়ার মধ্যে কোনটির সবচেয়ে বেশি ডিমান্ড থাকবে এবং প্রতিযোগিতা কেমন হবে, তা AI দ্বারা এনালাইসিস করে নিন।",
+    category: "home-income",
+    englishPrompt: "From the following ideas: [Ideas List], which 3 have the highest potential demand in 2025/2026? Please analyze trends, target audience, and competition level.",
+    placeholders: [
+      {
+        key: "[Ideas List]",
+        labelBangla: "আইডিয়াগুলোর লিস্ট",
+        labelEnglish: "Ideas List",
+        placeholderText: "e.g., Dropshipping, Print-on-Demand, Digital Course Selling",
+        defaultValue: "Dropshipping, Print-on-Demand, Digital Course Selling"
+      }
+    ],
+    quickTipsBangla: [
+      "একটা ব্যবসার আইডিয়া তখনই কাজে আসে যখন এর বাস্তব বাজার থাকে। সময় নষ্ট না করে AI দিয়ে আগে যাচাই করে নিন।",
+      "এতে আপনি যেকোনো আইডিয়ায় ঝাঁপিয়ে না পড়ে, সেটার সঠিক কার্যকারিতা বুঝতে পারবেন।"
+    ]
+  },
+  {
+    id: 96,
+    title: "Step-by-Step Startup Plan",
+    shortTitleBangla: "৯৬। ৩০ দিনের স্টার্টআপ অ্যাকশন প্ল্যান (Step 4)",
+    shortTitleEnglish: "30-Day Launch Blueprint",
+    description: "যেকোনো একটি নির্দিষ্ট ব্যবসার আইডিয়া বেছে নেওয়ার পর সেটি শুরু করার ও প্রথম কাস্টমার বা ক্লায়েন্ট পাওয়ার পূর্ণাঙ্গ ৩০ দিনের একটি বাস্তব রোডম্যাপ।",
+    category: "home-income",
+    englishPrompt: "I want to start a [Business Type] using [Platform]. Give me a 30-day action plan to set up my brand, attract my first [Target Followers] followers, and land my first paying client.",
+    placeholders: [
+      {
+        key: "[Business Type]",
+        labelBangla: "ব্যবসার ধরন/নাম",
+        labelEnglish: "Business Type",
+        placeholderText: "e.g., online fitness coaching business",
+        defaultValue: "online fitness coaching business"
+      },
+      {
+        key: "[Platform]",
+        labelBangla: "পছন্দের প্ল্যাটফর্ম",
+        labelEnglish: "Platform",
+        placeholderText: "e.g., social media",
+        defaultValue: "social media"
+      },
+      {
+        key: "[Target Followers]",
+        labelBangla: "টার্গেট ফলোয়ার সংখ্যা",
+        labelEnglish: "Target Followers",
+        placeholderText: "e.g., 100",
+        defaultValue: "100"
+      }
+    ],
+    quickTipsBangla: [
+      "একটা আইডিয়া বেছে নেওয়ার পর থেমে যাবেন না। বরং AI-কে বলুন প্রথম থেকেই আপনার ব্র্যান্ড তৈরির শুরুর ধাপগুলো সাজিয়ে দিতে।"
+    ]
+  },
+  {
+    id: 97,
+    title: "Continuous Scalability Brainstorming",
+    shortTitleBangla: "৯৭। ধারাবাহিক ব্যবসায়িক ব্রেইনস্টর্মিং (Step 5)",
+    shortTitleEnglish: "Scalability Follow-up Questions",
+    description: "ব্যবসাকে আরও বড় করা, ফ্রি টুলস খুঁজে বের করা এবং প্রথম ৯০ দিনের ভুলত্রুটি এড়ানোর জন্য ধারাবাহিক ফলো-আপ প্রশ্নমালা।",
+    category: "home-income",
+    englishPrompt: "I am starting a [Business Type]. \n- What free tools can I use to start this business?\n- What mistakes should I avoid in the first 90 days?\n- How can I scale this business to [Target Income]/month within a year?",
+    placeholders: [
+      {
+        key: "[Business Type]",
+        labelBangla: "ব্যবসার ধরন/নাম",
+        labelEnglish: "Business Type",
+        placeholderText: "e.g., online fitness coaching business",
+        defaultValue: "online fitness coaching business"
+      },
+      {
+        key: "[Target Income]",
+        labelBangla: "টার্গেট মাসিক আয় (টাকা)",
+        labelEnglish: "Target Income",
+        placeholderText: "e.g., 50,000 Taka",
+        defaultValue: "50,000 Taka"
+      }
+    ],
+    quickTipsBangla: [
+      "AI একবারের টুল নয়, এটি আপনার সর্বদা উপস্থিত ব্যবসায়িক পার্টনার। নিয়মিত নতুন প্রশ্ন করে আপনার আইডিয়াগুলো আরও উন্নত করুন।"
+    ]
+  },
+  {
+    id: 98,
+    title: "Clarity Rewrite",
+    shortTitleBangla: "৯৮। ক্ল্যারিটি রিরাইট (লেখা সহজ ও স্পষ্ট করা)",
+    shortTitleEnglish: "Clarity Rewrite",
+    description: "লেখাটিকে আরও পরিষ্কার ও সহজ করে বুঝিয়ে দেয়, কিন্তু এর মূল অর্থ বা টোন বদলায় না।",
+    category: "text-optimization",
+    englishPrompt: "Rewrite this text to be clearer and easier to understand, without changing the original meaning or tone:\n\n[Text]",
+    placeholders: [
+      {
+        key: "[Text]",
+        labelBangla: "আপনার টেক্সট বা লেখাটি দিন",
+        labelEnglish: "Your Text",
+        placeholderText: "এখানে আপনার লেখা পেস্ট করুন...",
+        defaultValue: "Despite the fact that there are numerous challenges inherent in the implementation of these strategic methodologies, it is nevertheless extremely vital that we proceed with the utmost dispatch."
+      }
+    ],
+    quickTipsBangla: [
+      "জতি বা আড়ষ্ট বাক্য সহজ করার জন্য এটি অত্যন্ত কার্যকর।",
+      "এটি কোনো অতিরিক্ত বা ফ্যান্সি শব্দ যোগ না করেই লেখার ভাব সহজবোধ্য করে তোলে।"
+    ]
+  },
+  {
+    id: 99,
+    title: "Professional Polish",
+    shortTitleBangla: "৯৯। প্রফেশনাল পলিশ (উন্নত ও আকর্ষণীয় লেখা)",
+    shortTitleEnglish: "Professional Polish",
+    description: "আপনার সাধারণ লেখাকে চমৎকার প্রফেশনাল ও এক্সপার্ট লেভেলের মতো করে সাজিয়ে তোলে।",
+    category: "text-optimization",
+    englishPrompt: "Edit this text so it sounds professional, polished, and well-structured, as if written by an expert:\n\n[Text]",
+    placeholders: [
+      {
+        key: "[Text]",
+        labelBangla: "আপনার টেক্সট বা লেখাটি দিন",
+        labelEnglish: "Your Text",
+        placeholderText: "এখানে আপনার লেখা পেস্ট করুন...",
+        defaultValue: "i think we should launch the product early because users want it and it will make us look cool."
+      }
+    ],
+    quickTipsBangla: [
+      "অফিসিয়াল ইমেইল, প্রস্তাবনা (Proposals), বা কভার লেটার এডিট করতে এই প্রম্পটটি দারুণ কার্যকরী।"
+    ]
+  },
+  {
+    id: 100,
+    title: "Simplify Without Losing Value",
+    shortTitleBangla: "১০০। গুরুত্ব না হারিয়ে সহজ সরল করুন",
+    shortTitleEnglish: "Simplify Text",
+    description: "সাধারণ পাঠকদের জন্য লেখাটিকে সহজ করে, কিন্তু ভেতরে থাকা কোনো দরকারি তথ্য বা পয়েন্ট বাদ দেয় না।",
+    category: "text-optimization",
+    englishPrompt: "Simplify this text for a general audience while keeping all important points intact:\n\n[Text]",
+    placeholders: [
+      {
+        key: "[Text]",
+        labelBangla: "আপনার টেক্সট বা লেখাটি দিন",
+        labelEnglish: "Your Text",
+        placeholderText: "এখানে আপনার লেখা পেস্ট করুন...",
+        defaultValue: "The utilizing of artificial intelligence algorithms allows for the optimization of resource allocation paradigms in highly dynamic distributed networks."
+      }
+    ],
+    quickTipsBangla: [
+      "টেকনিক্যাল ডকুমেন্ট বা কঠিন গবেষণামূলক লেখাকে সাধারণ মানুষের সহজে বোঝার উপযোগী করতে এটি ব্যবহার করুন।"
+    ]
+  },
+  {
+    id: 101,
+    title: "Engagement Boost",
+    shortTitleBangla: "১০১। এঙ্গেজমেন্ট বুস্ট (পাঠক আকর্ষক লেখা)",
+    shortTitleEnglish: "Engagement Boost",
+    description: "লেখাকে আরও আকর্ষণীয় এবং চমৎকার করে তোলে, কোনো অপ্রয়োজনীয় বা বাড়তি কথা যোগ না করে।",
+    category: "text-optimization",
+    englishPrompt: "Rewrite this to be more engaging and interesting, without adding unnecessary words:\n\n[Text]",
+    placeholders: [
+      {
+        key: "[Text]",
+        labelBangla: "আপনার টেক্সট বা লেখাটি দিন",
+        labelEnglish: "Your Text",
+        placeholderText: "এখানে আপনার লেখা পেস্ট করুন...",
+        defaultValue: "We have a new feature on our app that helps you organize your files easily. Try it today."
+      }
+    ],
+    quickTipsBangla: [
+      "ব্লগ পোস্টের ইন্ট্রো, মার্কেটিং টেক্সট বা হেডলাইন আকর্ষণীয় করতে এটি অসাধারণ কাজ করে।"
+    ]
+  },
+  {
+    id: 102,
+    title: "Short & Impactful",
+    shortTitleBangla: "১০২। সংক্ষিপ্ত ও প্রভাবশালী রূপান্তর",
+    shortTitleEnglish: "Short & Impactful",
+    description: "মূল মেসেজ ও প্রভাব ঠিক রেখে লেখাকে চমৎকারভাবে ছোট ও জুতসই করে তোলে।",
+    category: "text-optimization",
+    englishPrompt: "Condense this text into a shorter version that keeps the same message and impact:\n\n[Text]",
+    placeholders: [
+      {
+        key: "[Text]",
+        labelBangla: "আপনার টেক্সট বা লেখাটি দিন",
+        labelEnglish: "Your Text",
+        placeholderText: "এখানে আপনার লেখা পেস্ট করুন...",
+        defaultValue: "In order to achieve the goals we have set for ourselves in this project, we need to make sure that we are working in a highly collaborative fashion every single day."
+      }
+    ],
+    quickTipsBangla: [
+      "অফিসিয়াল লেখা বা অপ্রয়োজনীয় বাহুল্য বর্জন করে লেখার মূল কথাটি সরাসরি প্রকাশ করতে এটি ব্যবহার করুন।"
+    ]
+  },
+  {
+    id: 103,
+    title: "Tone Adjustment",
+    shortTitleBangla: "১০৩। টোন অ্যাডজাস্টমেন্ট (বন্ধুত্বপূর্ণ ও সাবলীল)",
+    shortTitleEnglish: "Tone Adjustment",
+    description: "লেখাটিকে বন্ধুসুলভ ও কথোপকথনের মতো টোনে রূপান্তর করে, কিন্তু প্রয়োজনীয় তথ্যগুলো ঠিকই বজায় রাখে।",
+    category: "text-optimization",
+    englishPrompt: "Rewrite this text in a friendly and conversational tone, while staying informative:\n\n[Text]",
+    placeholders: [
+      {
+        key: "[Text]",
+        labelBangla: "আপনার টেক্সট বা লেখাটি দিন",
+        labelEnglish: "Your Text",
+        placeholderText: "এখানে আপনার লেখা পেস্ট করুন...",
+        defaultValue: "All users must update their passwords immediately to prevent security breaches on our system."
+      }
+    ],
+    quickTipsBangla: [
+      "অতিরিক্ত গম্ভীর বা কর্কশ শোনানো লেখাকে গ্রাহক বা বন্ধুদের উপযোগী করে তুলতে এটি অনন্য।"
+    ]
+  },
+  {
+    id: 104,
+    title: "Persuasive Version",
+    shortTitleBangla: "১০৪। পারসুয়েসিভ ভার্সন (অনুরোধ বা রাজি করানো)",
+    shortTitleEnglish: "Persuasive Version",
+    description: "জোরপূর্বক বিক্রির চেষ্টা না করেও লেখাকে আরও বেশি বিশ্বাসযোগ্য, যুক্তিযুক্ত ও প্রভাবশালী করে তোলে।",
+    category: "text-optimization",
+    englishPrompt: "Rewrite this text to be more persuasive and convincing, without sounding salesy:\n\n[Text]",
+    placeholders: [
+      {
+        key: "[Text]",
+        labelBangla: "আপনার টেক্সট বা লেখাটি দিন",
+        labelEnglish: "Your Text",
+        placeholderText: "এখানে আপনার লেখা পেস্ট করুন...",
+        defaultValue: "You should buy this course because it has many videos and will teach you how to write code."
+      }
+    ],
+    quickTipsBangla: [
+      "কোনো আইডিয়া পিচ করার সময় বা কোনো অনুরোধে মানুষের সমর্থন পাওয়ার জন্য এই প্রম্পটটি সাহায্য করবে।"
+    ]
+  },
+  {
+    id: 105,
+    title: "Readability Optimization",
+    shortTitleBangla: "১০৫। রিডিবিলিটি অপটিমাইজেশন (পড়ার সাবলীলতা)",
+    shortTitleEnglish: "Readability Optimization",
+    description: "লেখার প্রবাহ ও গাথুনি এমনভাবে উন্নত করে যাতে তা পড়তে একদম স্মুথ ও স্বাভাবিক লাগে।",
+    category: "text-optimization",
+    englishPrompt: "Improve the flow and readability of this text so it feels smooth and natural to read:\n\n[Text]",
+    placeholders: [
+      {
+        key: "[Text]",
+        labelBangla: "আপনার টেক্সট বা লেখাটি দিন",
+        labelEnglish: "Your Text",
+        placeholderText: "এখানে আপনার লেখা পেস্ট করুন...",
+        defaultValue: "I went to the store. I bought some apples. They were good. I also saw a friend. We talked."
+      }
+    ],
+    quickTipsBangla: [
+      "ভাঙ্গা ভাঙ্গা বা খাপছাড়া বাক্যগুলোকে একসাথে গেঁথে একটি সুন্দর অনুচ্ছেদে রূপান্তর করে।"
+    ]
+  },
+  {
+    id: 106,
+    title: "Platform Specific Rewrite",
+    shortTitleBangla: "১০৬। প্ল্যাটফর্ম অনুযায়ী পরিবর্তন (সো্যাল মিডিয়া)",
+    shortTitleEnglish: "Platform Specific Rewrite",
+    description: "আপনার লেখাকে নির্দিষ্ট প্ল্যাটফর্মের (যেমন LinkedIn, Facebook) উপযোগী, সংক্ষিপ্ত ও দৃষ্টিনন্দন করে তোলে।",
+    category: "text-optimization",
+    englishPrompt: "Rewrite this text so it fits perfectly for [Platform Name], keeping it concise and attention grabbing:\n\n[Text]",
+    placeholders: [
+      {
+        key: "[Platform Name]",
+        labelBangla: "প্ল্যাটফর্মের নাম",
+        labelEnglish: "Platform Name",
+        placeholderText: "e.g., LinkedIn, Facebook, Twitter",
+        defaultValue: "LinkedIn"
+      },
+      {
+        key: "[Text]",
+        labelBangla: "আপনার টেক্সট বা লেখাটি দিন",
+        labelEnglish: "Your Text",
+        placeholderText: "এখানে আপনার লেখা পেস্ট করুন...",
+        defaultValue: "Our team worked very hard this month to launch our new software update. We are very proud of this release."
+      }
+    ],
+    quickTipsBangla: [
+      "সোশ্যাল মিডিয়ার হুক, হ্যাশট্যাগ ও সুন্দর স্পেসিং দিয়ে লেখাকে পোস্ট-উপযোগী সাজাতে সাহায্য করে।"
+    ]
+  },
+  {
+    id: 107,
+    title: "Final Quality Check",
+    shortTitleBangla: "১০৭। ফাইনাল কোয়ালিটি চেক (শেষবারের মতো ঘষামাজা)",
+    shortTitleEnglish: "Final Quality Check",
+    description: "মূল উদ্দেশ্য বা টোন না বদলিয়ে শেষবারের মতো লেখার ব্যাকরণ, বানান, গাথুনি ও স্পষ্টতা নিখুঁত করে তোলে।",
+    category: "text-optimization",
+    englishPrompt: "Review this text for clarity, grammar, and structure, and make final improvements without changing the original intent:\n\n[Text]",
+    placeholders: [
+      {
+        key: "[Text]",
+        labelBangla: "আপনার টেক্সট বা লেখাটি দিন",
+        labelEnglish: "Your Text",
+        placeholderText: "এখানে আপনার লেখা পেস্ট করুন...",
+        defaultValue: "There is some typos here and i want to make sure the grammar is correct and looks good before i publish it."
+      }
+    ],
+    quickTipsBangla: [
+      "যেকোনো লেখা পাবলিশ করার পূর্বে ভুলভ্রান্তি চেক করতে এই শেষ মুহূর্তের প্রম্পটটি চমৎকার পার্টনার।"
+    ]
+  },
+  {
+    id: 108,
+    title: "3x3 Grid Commercial Marketing Campaign",
+    shortTitleBangla: "১০৮। ৩×৩ কমার্শিয়াল মার্কেটিং ক্যাম্পেইন (প্রোডাক্ট গ্রিড)",
+    shortTitleEnglish: "3x3 Product Marketing Grid",
+    description: "আপনার প্রোডাক্টের ৩:৪ অ্যাসপেক্ট রেশিওতে একটি হাই-এন্ড ৯-ফ্রেমের লাক্সারি কমার্শিয়াল আর্ট ক্যাম্পেইন আইডিয়া জেনারেট করুন।",
+    category: "marketing-seo",
+    englishPrompt: "Create a 3×3 grid in 3:4 aspect ratio for a high-end commercial marketing campaign using the uploaded product [Product Name] as the central subject.\nEach frame must present a distinct visual concept while maintaining perfect product consistency across all nine images.\nGrid Concepts (one per cell):\n1. Iconic hero still life with bold composition\n2. Extreme macro detail highlighting material, surface, or texture\n3. Dynamic liquid or particle interaction surrounding the product\n4. Minimal sculptural arrangement with abstract forms\n5. Floating elements composition suggesting lightness and innovation\n6. Sensory close-up emphasizing tactility and realism\n7. Color-driven conceptual scene inspired by the product palette\n8. Ingredient or component abstraction (non-literal, symbolic)\n9. Surreal yet elegant fusion scene combining realism and imagination\nVisual Rules:\nProduct must remain 100% accurate in shape, proportions, label, typography, color, and branding\nNo distortion, deformation, or redesign of the product\nClean separation between product and background\nLighting & Style:\nSoft, controlled studio lighting\nSubtle highlights, realistic shadows\nHigh dynamic range, ultra-sharp focus\nEditorial luxury advertising aesthetic\nPremium sensory marketing look\nOverall Feel:\nModern, refined, visually cohesive\nHigh-end commercial campaign\nDesigned for brand websites, social grids, and digital billboards\nHyperreal, cinematic, polished, and aspirational",
+    placeholders: [
+      {
+        key: "[Product Name]",
+        labelBangla: "আপনার প্রোডাক্টের নাম",
+        labelEnglish: "Product Name",
+        placeholderText: "যেমন: Rolex watch, Nike shoe, Perfume bottle",
+        defaultValue: "Luxury Perfume Bottle"
+      }
+    ],
+    quickTipsBangla: [
+      "Midjourney বা যেকোনো এআই ইমেজ জেনারেটরে আপনার প্রোডাক্ট ইমেজ আপলোড করে এই প্রম্পটটি ব্যবহার করুন।",
+      "এটি আপনার প্রোডাক্টের চারপাশের ৯টি ভিন্ন কোণ এবং মোডের একটি লাক্সারি কোলাজ বা সোশাল গ্রিড তৈরি করবে।"
+    ]
+  },
+  {
+    id: 109,
+    title: "Increase Post Saves",
+    shortTitleBangla: "১০৯। লো সেভ বুস্টার (পোস্ট সেভ বাড়ানোর প্রম্পট)",
+    shortTitleEnglish: "Increase Post Saves",
+    description: "সোশ্যাল মিডিয়ায় মানুষ আপনার পোস্ট যাতে সেভ করে রাখে, সেজন্য ৫টি হাই-ভ্যালু এবং অ্যাকশনেবল পোস্ট আইডিয়া ও টিপস জেনারেট করুন।",
+    category: "marketing-seo",
+    englishPrompt: "Act as an expert content strategist. I want to create a [Platform]-specific post that provides high-value, actionable content for my audience of [Target Audience]. Generate 5 content ideas that are so useful people would want to save them for future reference. Focus on tips, tools, or frameworks that solve real problems. Keep the tone [Tone], and make each idea easy to execute.",
+    placeholders: [
+      {
+        key: "[Platform]",
+        labelBangla: "সোশ্যাল মিডিয়া প্ল্যাটফর্ম",
+        labelEnglish: "Platform",
+        placeholderText: "যেমন: Facebook, Instagram, LinkedIn",
+        defaultValue: "Instagram"
+      },
+      {
+        key: "[Target Audience]",
+        labelBangla: "টার্গেট অডিয়েন্স (কারা দেখবে)",
+        labelEnglish: "Target Audience",
+        placeholderText: "যেমন: small business owners, web developers",
+        defaultValue: "young entrepreneurs"
+      },
+      {
+        key: "[Tone]",
+        labelBangla: "লেখার টোন বা ভঙ্গি",
+        labelEnglish: "Tone",
+        placeholderText: "যেমন: friendly, authoritative, educational",
+        defaultValue: "educational and encouraging"
+      }
+    ],
+    quickTipsBangla: [
+      "সেভ বাড়ানোর জন্য চেকলিস্ট, রিসোর্স বা স্টেপ-বাই-স্টেপ গাইড জাতীয় কনটেন্ট বেশি কার্যকরী।"
+    ]
+  },
+  {
+    id: 110,
+    title: "Scroll-Stopping Hooks",
+    shortTitleBangla: "১১০। স্ক্রল-স্টপিং হুকস (ভিডিও ও পোস্টের ভিউ বাড়াতে)",
+    shortTitleEnglish: "Scroll-Stopping Hooks",
+    description: "ভিডিও বা রিলস এর প্রথম ৩ সেকেন্ডে মানুষের মনোযোগ আকর্ষণ করার জন্য ১০টি শক্তিশালী নন-ক্লিকবেইট হুক।",
+    category: "marketing-seo",
+    englishPrompt: "You’re a viral content writer. I’m creating content about [Topic], and I need 10 scroll-stopping hooks for a [Content Type] on [Platform]. The first 3 seconds must grab attention using curiosity, tension, or value. The hooks should be clear, not clickbait, and avoid generic phrases. The audience is [Target Audience].",
+    placeholders: [
+      {
+        key: "[Topic]",
+        labelBangla: "পোস্ট বা ভিডিওর বিষয়বস্তু",
+        labelEnglish: "Topic",
+        placeholderText: "যেমন: weight loss tips, coding in Python",
+        defaultValue: "digital marketing growth hacks"
+      },
+      {
+        key: "[Content Type]",
+        labelBangla: "কনটেন্টের ধরন",
+        labelEnglish: "Content Type",
+        placeholderText: "যেমন: video, reel, post, carousels",
+        defaultValue: "video"
+      },
+      {
+        key: "[Platform]",
+        labelBangla: "প্ল্যাটফর্ম",
+        labelEnglish: "Platform",
+        placeholderText: "যেমন: TikTok, YouTube Shorts, LinkedIn",
+        defaultValue: "TikTok"
+      },
+      {
+        key: "[Target Audience]",
+        labelBangla: "টার্গেট গ্রুপ",
+        labelEnglish: "Target Group",
+        placeholderText: "যেমন: busy moms, college students",
+        defaultValue: "college students"
+      }
+    ],
+    quickTipsBangla: [
+      "হুকগুলোতে কৌতূহল এবং ভ্যালুর চমৎকার ভারসাম্য রাখুন যাতে অডিয়েন্স পুরো ভিডিওটি শেষ পর্যন্ত দেখে।"
+    ]
+  },
+  {
+    id: 111,
+    title: "Relatable High-Like Content",
+    shortTitleBangla: "১১১। এনগেজমেন্ট ও লাইক বুস্টার (কানেক্টেড পোস্ট)",
+    shortTitleEnglish: "Relatable High-Like Content",
+    description: "অডিয়েন্সের সাথে ইমপ্যাথি এবং ইমিডিয়েট কানেকশন তৈরি করতে ৫টি এমন পোস্ট আইডিয়া যা পড়ে তারা লাইক দিতে বাধ্য হবে।",
+    category: "marketing-seo",
+    englishPrompt: "Act as a social media strategist. Analyze the type of content that would feel most relevant to [Target Audience]. Give me 5 content ideas that speak directly to their daily challenges or current trends. Prioritize empathy and immediacy—what would make them say, 'this is exactly what I needed today'?",
+    placeholders: [
+      {
+        key: "[Target Audience]",
+        labelBangla: "টার্গেট অডিয়েন্স",
+        labelEnglish: "Target Audience",
+        placeholderText: "যেমন: freelance designers, corporate employees",
+        defaultValue: "freelance designers"
+      }
+    ],
+    quickTipsBangla: [
+      "লাইক মূলত রিলেটেবিলিটি বা সহমর্মিতা থেকে আসে। ব্যবহারকারীর দৈনন্দিন জীবনের আসল চ্যালেঞ্জ নিয়ে কথা বলুন।"
+    ]
+  },
+  {
+    id: 112,
+    title: "Shareable Relatable Ideas",
+    shortTitleBangla: "১১২। শেয়ার বৃদ্ধিকারী আইডিয়া (Relatability Expert)",
+    shortTitleEnglish: "Shareable Relatable Ideas",
+    description: "মানুষ যাতে নিজ উদ্যোগে আপনার পোস্ট শেয়ার করে, এমন ৫টি আবেগীয়, সর্বজনীন সত্য বা হাস্যকর অভিজ্ঞতা-নির্ভর আইডিয়া জেনারেট করুন।",
+    category: "marketing-seo",
+    englishPrompt: "You’re a relatability expert. Help me create content around [Topic] that people feel compelled to share because it reflects their own experience. Generate 5 post ideas that include strong emotional cues, universal truths, or day-to-day frustrations that my audience [Target Audience] will connect with instantly.",
+    placeholders: [
+      {
+        key: "[Topic]",
+        labelBangla: "কনটেন্টের টপিক বা বিষয়",
+        labelEnglish: "Topic",
+        placeholderText: "যেমন: working from home, learning Javascript",
+        defaultValue: "working from home"
+      },
+      {
+        key: "[Target Audience]",
+        labelBangla: "টার্গেট অডিয়েন্স",
+        labelEnglish: "Target Audience",
+        placeholderText: "যেমন: remote workers, tech enthusiasts",
+        defaultValue: "remote workers"
+      }
+    ],
+    quickTipsBangla: [
+      "মানুষ মূলত এমন কিছু শেয়ার করে যা তাদের নিজস্ব ব্যক্তিসত্তা বা মতামতকে রিপ্রেজেন্ট করে।"
+    ]
+  },
+  {
+    id: 113,
+    title: "High-Conversation Comment Prompts",
+    shortTitleBangla: "১১৩। কমেন্ট ও আলোচনা জেনারেটর (Conversation Starter)",
+    shortTitleEnglish: "High-Conversation Comment Prompts",
+    description: "পোস্টের নিচে প্রাণবন্ত আলোচনা এবং অডিয়েন্সের মন্তব্য পেতে ৫টি দারুণ পোস্ট আইডিয়া ও ওপেন-এন্ডেড প্রশ্ন তৈরি করুন।",
+    category: "marketing-seo",
+    englishPrompt: "You’re a high-engagement content coach. I need 5 post ideas for [Platform] that naturally invite conversation and comments. The content should be on [Topic], and each post must include an open-ended question or a prompt that makes people want to share their thoughts. Avoid vague questions and focus on real opinions, experiences, or debates.",
+    placeholders: [
+      {
+        key: "[Platform]",
+        labelBangla: "সোশ্যাল প্ল্যাটফর্ম",
+        labelEnglish: "Platform",
+        placeholderText: "যেমন: Facebook group, Instagram post, LinkedIn thread",
+        defaultValue: "LinkedIn"
+      },
+      {
+        key: "[Topic]",
+        labelBangla: "কনটেন্ট টপিক",
+        labelEnglish: "Topic",
+        placeholderText: "যেমন: Remote vs Office work, AI in design",
+        defaultValue: "AI in design"
+      }
+    ],
+    quickTipsBangla: [
+      "সহজ এবং বিতর্কহীন কিন্তু নিজস্ব মতামত প্রকাশের সুযোগ থাকে এমন প্রশ্নে মানুষ দ্রুত মন্তব্য করে।"
+    ]
+  },
+  {
+    id: 114,
+    title: "Profile Bio & Follower Optimization",
+    shortTitleBangla: "১১৪। প্রোফাইল অপটিমাইজেশন ও ফলোয়ার গ্রোথ গাইড",
+    shortTitleEnglish: "Profile Bio & Follower Optimization",
+    description: "প্রোফাইলে আগত ভিজিটরদের সরাসরি বিশ্বস্ত ফলোয়ারে রূপান্তর করতে বায়ো, ডিপি ও পিন করা পোস্ট অপটিমাইজ করুন।",
+    category: "marketing-seo",
+    englishPrompt: "You are a top-tier brand strategist. I want to optimize my [Platform] profile to attract and convert profile visitors into followers. My niche is [Niche], and my audience is [Audience Details]. Suggest improvements for my bio, profile picture, highlight covers, and pinned content. The goal is instant clarity, credibility, and connection.",
+    placeholders: [
+      {
+        key: "[Platform]",
+        labelBangla: "সোশ্যাল প্ল্যাটফর্ম",
+        labelEnglish: "Platform",
+        placeholderText: "যেমন: Instagram, TikTok, LinkedIn, Twitter",
+        defaultValue: "LinkedIn"
+      },
+      {
+        key: "[Niche]",
+        labelBangla: "আপনার নিশ বা পেশা",
+        labelEnglish: "Niche",
+        placeholderText: "যেমন: personal finance, photography, SaaS founder",
+        defaultValue: "personal finance advice"
+      },
+      {
+        key: "[Audience Details]",
+        labelBangla: "টার্গেট অডিয়েন্স বিবরণ",
+        labelEnglish: "Audience Details",
+        placeholderText: "যেমন: young graduates looking for investing tips",
+        defaultValue: "young graduates looking for investing tips"
+      }
+    ],
+    quickTipsBangla: [
+      "একটি পরিষ্কার ডেসক্রিপশন এবং স্পষ্ট ভ্যালু প্রোপোজিশন নতুন মেম্বার বা ফলোয়ার আকর্ষণ করার চাবিকাঠি।"
     ]
   }
 ];

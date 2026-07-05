@@ -100,7 +100,7 @@ export default function CategoryFilter({
   return (
     <div className="space-y-2.5">
       <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-wider pl-1">
-        <span>ক্যাটাগরি ফিল্টার</span>
+        <span>Category Filter</span>
       </div>
 
       <div className="flex flex-wrap gap-2">
@@ -114,7 +114,7 @@ export default function CategoryFilter({
           }`}
         >
           <Layers className={`w-3.5 h-3.5 shrink-0 ${selectedCategory === null ? "text-white" : "text-slate-500"}`} />
-          <span>সব প্রম্পট ({promptsCount || 126})</span>
+          <span>All Prompts ({promptsCount || 126})</span>
         </button>
 
         {/* Dynamic Category Buttons */}

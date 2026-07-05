@@ -70,6 +70,12 @@ export interface UserData {
   displayName?: string;
   photoURL?: string;
   role?: "admin" | "customer";
+  bio?: string;
+  phone?: string;
+  occupation?: string;
+  institution?: string;
+  linkedin?: string;
+  facebook?: string;
 }
 
 export enum OperationType {

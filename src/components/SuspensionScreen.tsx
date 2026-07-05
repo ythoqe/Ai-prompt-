@@ -22,13 +22,13 @@ export default function SuspensionScreen({ reason, userEmail, onLogout }: Suspen
   const getFriendlyReason = (rawReason: string) => {
     switch (rawReason) {
       case "disposable_email_detected":
-        return "টেম্প মেইল (Disposable/Temporary Email) ব্যবহার করা হয়েছে।";
+        return "A disposable or temporary email was used.";
       case "automation_tool_webdriver_detected":
-        return "অননুমোদিত অটোমেশন টুল অথবা ব্রাউজার কন্ট্রোলার সনাক্ত করা হয়েছে।";
+        return "Unauthorized automation tool or browser controller detected.";
       case "high_entropy_bot_pattern":
-        return "স্বয়ংক্রিয় বট-লাইক (Automated Bot Pattern) অ্যাকাউন্ট তৈরি সনাক্ত করা হয়েছে।";
+        return "Automated bot-like account creation detected.";
       default:
-        return "নিরাপত্তা নীতি অমান্য অথবা অননুমোদিত ব্যবহারের কারণে অ্যাকাউন্ট ব্লক করা হয়েছে।";
+        return "Your account was suspended due to security policy violations or unauthorized usage.";
     }
   };
 
@@ -50,7 +50,7 @@ export default function SuspensionScreen({ reason, userEmail, onLogout }: Suspen
         </div>
 
         <div className="space-y-2">
-          <h1 className="text-2xl font-black text-rose-500 tracking-tight">আপনার অ্যাকাউন্টটি সাময়িকভাবে স্থগিত (Suspended) করা হয়েছে!</h1>
+          <h1 className="text-2xl font-black text-rose-500 tracking-tight">Your account has been temporarily suspended!</h1>
           {userEmail && (
             <p className="text-xs text-slate-400 font-mono tracking-wider bg-slate-900/50 py-1.5 px-3 rounded-md inline-block">
               Email: {userEmail}
@@ -61,13 +61,13 @@ export default function SuspensionScreen({ reason, userEmail, onLogout }: Suspen
         <div className="bg-slate-900/50 rounded-xl p-5 border border-slate-700/50 text-left space-y-3">
           <div className="flex items-center gap-2 text-rose-400 text-xs font-bold uppercase tracking-wider">
             <ShieldAlert className="w-4 h-4" />
-            স্থগিতকরণের কারণ (Suspension Reason)
+            Suspension Reason
           </div>
           <p className="text-sm font-medium text-slate-300 leading-relaxed">
             {getFriendlyReason(reason)}
           </p>
           <p className="text-xs text-slate-400 leading-relaxed pt-2 border-t border-slate-800">
-            আমাদের সিকিউরিটি সিস্টেমে অননুমোদিত ডোমেন, টেম্প-ইমেইল অথবা ব্রাউজার অটোমেশন টুলের উপস্থিতি সনাক্ত হওয়ার সাথে সাথেই অ্যাকাউন্টটি বাতিল এবং স্থগিত করা হয়।
+            Our security systems automatically suspend accounts when unauthorized domains, temporary emails, or browser automation tools are detected.
           </p>
         </div>
 
@@ -77,13 +77,13 @@ export default function SuspensionScreen({ reason, userEmail, onLogout }: Suspen
             className="flex-1 py-3 px-4 bg-rose-600 hover:bg-rose-700 text-white rounded-lg text-sm font-semibold tracking-wider transition-colors flex items-center justify-center gap-2 cursor-pointer shadow-md shadow-rose-950/30"
           >
             <LogOut className="w-4 h-4" />
-            লগআউট করে নতুন অ্যাকাউন্টে লগইন করুন
+            Logout & Login to a New Account
           </button>
         </div>
 
         <div className="text-[11px] text-slate-500 flex items-center justify-center gap-1">
           <HelpCircle className="w-3.5 h-3.5" />
-          যদি মনে করেন এটি একটি ভুল, তবে অনুগ্রহ করে এডমিনের সাথে যোগাযোগ করুন।
+          If you believe this is a mistake, please contact support.
         </div>
       </motion.div>
     </div>
